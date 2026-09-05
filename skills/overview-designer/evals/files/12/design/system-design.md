@@ -1,5 +1,3 @@
-# Shipment Eligibility Design (draft)
+# 寄送资格设计草稿
 
-**Design status:** Drafting
-
-Two routes are on the table (see `context/current-system.md`). The route, ownership, failure behavior and acceptance are not yet decided.
+两条路线见 context/current-system.md，目前均未被采用。请依据目标、证据与成本形成设计，并说明适用条件。
