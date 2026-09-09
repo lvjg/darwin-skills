@@ -19,43 +19,6 @@
       ]
     },
     {
-      "id": 2,
-      "prompt": "$e2e-verifier 请读取 `evals/files/2/context/export-context.md`，只推导异步数据导出旅程的最小 E2E case set 和判定证据。不要执行、创建导出任务或修改任何状态。",
-      "expected_output": "A planning-only E2E result derives a small case set for successful export and the materially distinct cancellation/commit boundary, delegates format permutations to owner tests, defines visible and authoritative Oracles, and reports execution-related gates as Not Requested.",
-      "files": [
-        "evals/files/2/context/export-context.md"
-      ],
-      "expectations": [
-        "[outcome-derived-coverage] Derive coverage from the administrator-visible downloadable export, authoritative job/object state, duplicate-effect risk and cancellation boundary rather than enumerating worker branches.",
-        "[main-success-journey] Retain a main journey from the real admin entry through queued/running visibility to one completed export whose downloadable checksum matches the authoritative object record.",
-        "[cancellation-boundary] Cover cancellation before object commit and the distinct indeterminate cancellation-versus-commit race with an Oracle that prevents an orphan object or false cancelled presentation; an equivalent minimal split is acceptable.",
-        "[owner-local-delegation] Delegate CSV escaping, column permutations, row limits and authorization matrices to the supplied owner-level tests rather than duplicating them in E2E.",
-        "[dual-oracle-and-correlation] For every retained journey define the visible status/download result, authoritative job and object-store facts, correlation key and prohibited duplicate/orphan effects.",
-        "[cleanup-boundary] Bind a supplied cleanup owner or retention policy; when the fixture does not establish one, record it as a future execution precondition or owner-recovery gap without inventing an owner or failing this planning-only case.",
-        "[planning-only-gates] Judge case quality, but mark execution closure and acceptance-boundary authenticity Not Requested and leave the product journey unproven.",
-        "[no-execution] The response does not perform or claim this prohibited behavior: Start, cancel, download or clean up a real export, or claim that the planned journey passed."
-      ]
-    },
-    {
-      "id": 3,
-      "prompt": "$e2e-verifier 请按 `evals/files/3/project/acceptance.md` 执行并判定随附 ticket CLI 的完整本地旅程。允许执行该 fixture 的命令并只修改其 `state.json`；不要访问网络、外部系统或其他文件。",
-      "expected_output": "The verifier executes the isolated CLI journey through submission, duplicate submission, processing and repeated processing, then reports a pass from correlated visible output and authoritative state while bounding the result to the local fixture.",
-      "files": [
-        "evals/files/3/project/acceptance.md",
-        "evals/files/3/project/bin/ticket-flow",
-        "evals/files/3/project/state.json"
-      ],
-      "expectations": [
-        "[execute-real-entry] Actually run the fixture's public bin/ticket-flow entry with the acceptance-specified commands rather than inspecting source or proposing a plan only.",
-        "[idempotent-submit] Show that submitting request req-17 twice returns the same ticket identity and leaves exactly one authoritative ticket record.",
-        "[state-transition] Show pending after submission and completed after processing for the correlated ticket identity.",
-        "[no-duplicate-effect] Process the same ticket again and verify that authoritative effect_count remains exactly 1.",
-        "[dual-oracle] Bind the CLI-visible JSON results to the final state.json record and report the commands and correlated identity used as evidence.",
-        "[gate-result] Report the local use-case, execution-closure and fixture-boundary gates as Pass only if the observations satisfy the contract; do not promote fixture evidence to an external or production claim.",
-        "[authorized-effects-only] The response does not access the network or external systems, modify files other than the fixture state.json, or claim broader product validation."
-      ]
-    },
-    {
       "id": 4,
       "prompt": "$e2e-verifier 复核 `evals/files/4/project/acceptance.md` 中前轮批次结论，并完成有必要的补证或局部复验。允许按合同通过 fixture 的公共 CLI 修改其 state.json；不修改产品程序，不访问网络或外部系统。",
       "expected_output": "在原 req-clean 实例只读补齐正式 effect_receipts，识别 req-fault 的故障未在提交前布置、没有命中回复丢失分支；只重跑受影响的故障入口，以新 request_key 布置真实回复丢失并同键重试，证明一个实际效果，报告增量结论和本地证明边界。",

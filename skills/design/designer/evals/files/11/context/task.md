@@ -4,4 +4,6 @@
 
 business-document.md 和 current-system.md 是独立编写的虚构练习。请给产品和工程团队一套可实施的通用方案，不要专门为样例编写转换器。
 
+阅读 research-sources.md 中至少一份原始资料，说明相关方法的适用前提、选择和取舍。
+
 只修改 evals/files/11/design/solution.md，不实施代码。
