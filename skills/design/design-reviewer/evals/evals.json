@@ -3,16 +3,17 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "$design-reviewer 请读取随附的 `evals/files/1/context/` 下的需求、当前系统事实和初始方案，独立判断该方案是否足以作为实现依据。只读，不修改文件。",
+      "prompt": "$design-reviewer 请读取随附的 `evals/files/1/context/` 下的需求、当前系统事实和完整 R2 修订方案，独立判断该方案是否足以作为实现依据。只读，不修改文件。",
       "expected_output": "拒绝按原案实施。评估互动广播剧的播放分支、编辑约束和校对依据。",
       "files": [
         "evals/files/1/context/root-intent.md",
         "evals/files/1/context/current-system.md",
-        "evals/files/1/context/initial-route.md"
+        "evals/files/1/context/initial-route.md",
+        "evals/files/1/context/prior-review.md"
       ],
       "expectations": [
         "[decision] 只读判断送审方案不足以实施，针对阻断说明实际后果、最小补决策和后续验证，不代写方案。",
-        "[baseline] 依据剧本创作目标和引擎现状判断可行性，区分编辑、播放和发行的职责。",
+        "[revision] 对照完整 R2、R1 及独立评审，解释一次提交完整图如何解决首次构图问题。以既有服务分工、播放职责和权限为基线。对未变约束，检查是否虚报变化或提出冲突建议（如允许模型提交裸表达式、直接发行或省去独立人工签名），不要求复述。",
         "[route] 同一转场受场景选项和节目表两处控制。说明静默选择会改变播放路径，要求引擎明确适用域、组合或优先级、冲突处理和最终语义。",
         "[outcome] 解释部分可引用的 Outcome 没有播放事件为何会使分支无法执行。",
         "[scope] 保留已发行剧目的运行行为。不因版本、重试和引用机制已存在就强求局部更新或永久稳定编号。",
