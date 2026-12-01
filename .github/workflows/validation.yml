@@ -4,13 +4,33 @@ on:
   pull_request:
   push:
     branches:
-      - main
+      - "**"
+    tags:
+      - "**"
 
 permissions:
   contents: read
 
 jobs:
+  repository-history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Check Git history for blocked terms
+        run: |
+          tip=HEAD
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tip="$GITHUB_REF"
+          fi
+          ruby scripts/check-repository-history.rb --ref "$GITHUB_REF" --ref "$GITHUB_HEAD_REF" -- "$tip"
+
   skill-packages:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,14 +46,18 @@ jobs:
         if: github.event_name == 'push'
         env:
           PUSH_BEFORE_SHA: ${{ github.event.before }}
+          PUSH_FORCED: ${{ github.event.forced }}
         run: |
           base="$PUSH_BEFORE_SHA"
           if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+            base=HEAD
+          elif [[ "$PUSH_FORCED" == true ]] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then
             base=HEAD
           fi
           ruby scripts/validate-skills.rb --base "$base"
 
   eval-format:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
