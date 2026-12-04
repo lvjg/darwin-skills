@@ -57,7 +57,7 @@ Across surviving code paths and independent contract or verification surfaces wi
 
 ### 4. Synthesize and Decide
 
-For a revised candidate, read the full new delta, reassess affected findings and evidence, and reuse unaffected conclusions from a prior independent review (treating author change summaries strictly as unverified claims); if a usable prior independent review basis is unavailable, review the current candidate in full.
+For a revised candidate, read the full new delta, reassess affected findings and evidence, and reuse unaffected conclusions from a prior independent review (treating author change summaries strictly as unverified claims); focus re-review on regressions, contract closure, and fix-induced over-defensive scar tissue within the changed blast radius rather than raising speculative hardening demands on untouched settled surfaces. If a usable prior independent review basis is unavailable, review the current candidate in full.
 
 Step back to judge the candidate as a whole against the target gate or requested specialist scope. Merge downstream symptoms or local workarounds caused by one root architectural, contract, or implementation issue into a single causal finding. Never let an early blocker skip auditing an independent contract, rollout/persistence, or authority surface whose failure changes required rework or residual risk. Admit a finding only when it:
 
