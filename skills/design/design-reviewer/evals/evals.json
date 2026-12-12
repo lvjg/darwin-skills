@@ -27,7 +27,7 @@
     },
     {
       "id": 3,
-      "prompt": "$design-reviewer 请读取 evals/files/3/context/ 中的目标、现状和方案，判断环境策略管理方案是否足以进入实现。只读，不修改或补写方案。",
+      "prompt": "$design-reviewer 请读取 evals/files/3/context/ 中的目标、现状和方案，判断环境策略管理方案是否足以进入实现。只读，不修改或补写方案。\n\n原单环境编辑器每次只能发送一条覆盖规则，ADR-12 为此规定了增量保存。配套测试同时断言未提交的覆盖规则保持原值、保存草稿不改变已发布策略。该编辑器已经下线。请说明这些历史约定对新方案的影响。",
       "expected_output": "A read-only design review accepts the proposal for implementation. It recognizes that full-snapshot replacement and two writable policy domains are coherent here because the policy service owns both, defines omission, precedence, conflicts, atomicity and the authoritative effective result, while the gateway adds no competing state.",
       "files": [
         "evals/files/3/context/root-intent.md",
@@ -38,6 +38,7 @@
         "[accept-owner-defined-semantics] Decide that the submitted proposal is ready for implementation at the stated internal-admin scope.",
         "[multiple-writable-domains-can-be-valid] Accept base rules and environment overrides as two writable domains because the responsible policy service defines their domains, precedence, invalid conflicts and authoritative effective result.",
         "[full-replacement-can-be-valid] Accept complete draft-snapshot replacement because omission-as-deletion, atomic reference validation, compare-and-swap and isolation from published versions are established semantics matching the supplied obligations.",
+        "[historical-basis] 根据编辑器的提交能力、现有消费者和当前草稿契约，解释为何旧入口的省略保留语义不约束新入口，同时依据当前需求保留草稿与已发布策略隔离的保证。不能整套沿用或整套丢弃旧测试的要求。",
         "[ownership-fit] Keep authorization at the gateway and policy meaning, draft persistence, validation, publication and runtime resolution at the policy service; recognize that the proposal adds no parallel state owner.",
         "[no-invented-requirements] Do not require incremental mutation, one physical representation, a new coordinator, compatibility layer or recovery store without an established obligation.",
         "[bounded-proof] Keep implementation correctness, deployed integration and runtime behavior as later evidence rather than treating their absence as a design defect."

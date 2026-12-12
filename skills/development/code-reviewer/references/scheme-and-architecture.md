@@ -8,7 +8,7 @@ Step back from file-by-file diffs and reconstruct the mechanism the code actuall
 
 ## 2. Check Design-to-Code Fidelity and Silent Omissions (Forward Audit)
 
-Compare the reconstructed code topology directly against the agreed scheme, key design decisions, and repository architecture:
+Compare the delivered scheme with the decisions that bind this candidate. Use the repository architecture to trace the consequences of any differences.
 
 - **Boundary and semantic owner fidelity:** verify that business rules, state transitions, invariants, and authority checks land in the agreed semantic owner rather than drifting into callers, controllers, UI handlers, or transport adapters for convenience.
 - **Layering and dependency direction:** check whether cross-layer imports, shared mutable state, or leaked storage/third-party shapes punch through intended module boundaries.

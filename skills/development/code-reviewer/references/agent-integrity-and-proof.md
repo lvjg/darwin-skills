@@ -11,7 +11,7 @@ Coding agents under test or compiler pressure often silence errors rather than f
 
 ## 2. Audit Test Ownership, Boundary Fidelity, and Falsifiability
 
-Run supplied safe local tests when authorized and verify that suites specify real domain contracts and fail when production behavior breaks:
+Run supplied safe local tests when authorized. Check which assertions protect an active obligation and which checks actually govern this delivery. A failing required check can block delivery even when the assertion itself needs correction. Verify that the suite detects violations of the active contract.
 
 - **Domain-owned suite organization:** verify that tests live in the suite owning the capability and execution boundary rather than spawning change-scoped files per patch or self-testing test-only scaffolding that owns no production or gate contract.
 - **Boundary and double fidelity:** reject doubles or type-erased collaborator stubs that stand in for boundaries the suite can exercise directly, sever static contract checks, or drift from the real producer's schema, nullability, error codes, or async timing—as well as tests that bypass the real entrypoint pipeline to assert downstream outputs on hand-crafted intermediate state.
