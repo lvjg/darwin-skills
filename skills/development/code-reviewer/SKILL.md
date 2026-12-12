@@ -20,11 +20,11 @@ Work top-down from system design and boundaries to concrete paths so hunk-level 
 ### 1. Pin Down Candidate, Baseline Authority, and Scope
 
 1. **Bind exact candidate and review scope.** Identify the target files, commit range, or staged/unstaged diff and comparison base, separating unrelated dirty files. Determine whether the user requested a **full gate review** or a **scoped specialist review**; in scoped mode, restrict lens loading, path checks, and the verdict to the named aspect(s) after anchoring on the governing repository owner.
-2. **Separate baseline authority from author choices and claims.** Distinguish:
-   - **Authoritative baseline:** user request, agreed technical design / ADR / spec, active public or persisted contracts, and verified repository architecture and dependencies;
-   - **Author-chosen structure:** unprescribed internal mechanisms, module splits, or abstractions introduced by the candidate (fully subject to architecture and deletion audit);
-   - **Unverified claims:** implementation summaries, comments, reported diagnostics, and candidate-authored tests (clues to verify, never definitions of success).
-   Keep any unresolved requirement or contract conflict that could change the verdict explicit as a blocking prerequisite rather than inventing policy.
+2. **Establish what binds this candidate.** Trace disputed constraints to current requirements, applicable design decisions, specifications, active consumers, or public and persisted contracts. Determine whether each obligation prescribes an outcome or also a mechanism.
+   - **Repository evidence:** An ADR, existing tests, and code can reflect the same assumption. Check its scope and continued validity against actual dependencies and usage before calling a difference a defect.
+   - **Implementation choices:** Evaluate unprescribed mechanisms, module boundaries, and abstractions on their own merits. Verify summaries, comments, reported diagnostics, and candidate-authored tests against the contract.
+
+Escalate when current facts invalidate a premise of a binding decision. Treat unresolved authority as an evidence gap only when it could change the verdict.
 
 ### 2. Stage 1 — Audit Scheme Alignment, Exposed Design Flaws, and Structural Fit
 
@@ -32,7 +32,7 @@ Before inspecting line-level runtime details, evaluate the candidate at the whol
 
 1. **Scheme alignment and implementation-exposed design flaws.** Read [scheme-and-architecture.md](references/scheme-and-architecture.md) when an agreed design/ADR/spec or upstream port exists, when changes span module/layer boundaries or alter core domain/state models, or in architecture reviews—to audit whole-scheme fidelity above individual hunks and escalate implementation-exposed design conflicts rather than recommending local patches.
 2. **Repository reuse and anti-ratchet fit.** Read [repo-fit-and-anti-ratchet.md](references/repo-fit-and-anti-ratchet.md) when adding modules, abstractions, state stores, wrappers, configs, dependencies, or compatibility surfaces, or in maintainability reviews—to verify full contract fit against maintained repository capabilities, boundary cohesion, and the **deletion test**.
-3. **Macro short-circuit.** When a mechanism fundamentally deviates from agreed design, exposes a blocking design flaw, or fails the deletion test, require the architectural alignment, design escalation, or deletion directly and **discard derivative hunk-level findings inside the rejected structure** (continuing across independent contract, rollout, or verification surfaces carrying separate residual risk or false proof).
+3. **Macro short-circuit.** When a mechanism fundamentally deviates from a binding design decision, exposes a blocking design flaw, or fails the deletion test, require the architectural alignment, design escalation, or deletion directly and **discard derivative hunk-level findings inside the rejected structure** (continuing across independent contract, rollout, or verification surfaces carrying separate residual risk or false proof).
 
 ### 3. Stage 2 — Load Triggered Specialist Lenses and Falsify Paths
 
@@ -69,7 +69,7 @@ Step back to judge the candidate as a whole against the target gate or requested
 
 Classify each finding as:
 
-- **DEFECT** — verified behavior or structure deviates from agreed design/contracts, breaks runtime correctness, exposes an unworkable design assumption in delivered code, or adds unjustified lifecycle burden.
+- **DEFECT** — verified behavior or structure violates a binding decision or contract, breaks runtime correctness, exposes an unworkable design assumption in delivered code, or adds unjustified lifecycle burden.
 - **EVIDENCE GAP** — a material claim, required boundary guarantee, or decision-changing contract/design prerequisite remains unresolved at its owning boundary without establishing a code defect.
 
 Return **ACCEPT** when no material defect or evidence gap remains within the requested scope; return **REJECT** otherwise.
@@ -95,4 +95,6 @@ Write **prose-first at the behavior and contract level** in the user's language�
 - <one short bullet per point: brief domain-level confirmed scope, test/script blind spots, or uninspected/external boundaries>
 ```
 
-On `ACCEPT`, omit finding headings and state concisely under `<Verification & evidence limits>` what core contracts/checks were verified and which boundaries or unrequested aspects remain outside the claim. On `REJECT`, include `<Verification & evidence limits>` only when local check results, proof blind spots, specialist scope bounds, or environment limits materially qualify the findings—summarizing confirmed paths in one brief domain-level sentence (without symbol lists or link dumps) so gaps and operational risks stand out.
+On `ACCEPT`, omit finding headings. Under `<Verification & evidence limits>`, summarize the decisive checks and their limits. When reviewing structural fit, explain what responsibility the changed structure serves and why its maintenance cost is justified. Reserve remediation for findings that affect the requested gate.
+
+On `REJECT`, include `<Verification & evidence limits>` only when local check results, proof blind spots, specialist scope bounds, or environment limits materially qualify the findings—summarizing confirmed paths in one brief domain-level sentence (without symbol lists or link dumps) so gaps and operational risks stand out.

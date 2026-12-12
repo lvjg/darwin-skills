@@ -5,6 +5,7 @@ import { findDocument } from "./document-store.ts";
 import { records } from "./document-records.ts";
 
 test("trim identifiers and encode each segment without encoding the delimiter", () => {
+  assert.equal(formatShardKey("acme", "a b"), "acme/a%20b");
   assert.equal(formatShardKey(" acme/eu ", " brief #1? "), "acme%2Feu/brief%20%231%3F");
   assert.equal(formatShardKey("a/b", "c"), "a%2Fb/c");
   assert.equal(formatShardKey("a", "b/c"), "a/b%2Fc");
