@@ -4,7 +4,7 @@
 
 Use the relevant checks below to test the design. They need no separate sections in the deliverable.
 
-- **Conflicting inputs or constraints.** Define how representations combine, which source takes precedence, when to reject a conflict, and which result takes effect atomically. For scarce resources, show how competing claims are resolved and what happens when no feasible result exists. Never silently relax a hard requirement.
+- **Conflicting inputs or constraints.** Define how representations combine, which source takes precedence, when to reject conflicts, and what takes effect atomically. Explain how to allocate scarce resources and handle infeasible requests. Reject designs that violate hard requirements. If none qualify, explore other approaches or revisit constraints with their owners.
 - **End-to-end budgets.** Check synchronous fan-out and timeouts against the response deadline, retry windows against deduplication retention, expiry against actual consumption time, and input scale against payload, memory, or context limits. Consider tail behavior and work shifted to other systems or people.
 - **A case that distinguishes the options.** Trace an input on which plausible strategies diverge, using only the information available at each decision. Show where a choice changes the outcome or cost. For a close call, identify the assumption that would reverse it.
 - **Cross-boundary dependencies.** Identify the runtime consumer of each new stored or validated construct. Check whether local adaptation can preserve an external contract. For a replacement, account for old and new producers, consumers, and stored data during transition.
