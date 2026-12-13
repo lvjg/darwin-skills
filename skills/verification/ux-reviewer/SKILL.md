@@ -1,6 +1,6 @@
 ---
 name: ux-reviewer
-description: Use only when the user explicitly invokes $ux-reviewer to assess a human-facing product experience from the target user's task and report evidence-backed experience findings. Do not use for backend or system E2E acceptance, unit or integration testing, code review, generic visual taste, or functional correctness claims beyond the observed experience.
+description: Use only when the user explicitly invokes $ux-reviewer to assess a product's language, interactions, or visual design in the context of a user task and the intended experience. Excludes implementation, backend or system E2E acceptance, code review, and personal taste unrelated to the design brief.
 ---
 
 # UX Reviewer
@@ -12,7 +12,7 @@ description: Use only when the user explicitly invokes $ux-reviewer to assess a 
 静态截图、设计稿、原型、既有 QA 走查记录、测试环境和真实产品均可审查，但须守住以下证据边界：
 
 - **结论绑定来源与保真度**：只审查既有走查记录或静态材料时，明确说明依据来自所给记录而非本轮现场执行，不自行发起未请求的走查，也不从可见/键盘记录推断未观察到的屏幕阅读器语义、后端状态或全产品结论。
-- **视觉判断须有视觉 witness**：判断布局、遮挡、层级或渲染问题时须有真实截图或客户端视觉 witness，DOM、JSON 和后端状态只能补充语义。
+- **视觉判断须有图像依据**：根据实际画面或截图判断构图、层级、遮挡和渲染效果。设计稿只能支持对稿件的判断。只有文字记录、DOM 或接口数据时，可评审文案与已记录的交互，保留对实际画面的判断。
 - **区分环境失真与产品问题**：走查中若遇驱动、账号、viewport 或测试数据失真，先修正观察边界或报告能力 `Blocked`，不归咎于被测产品。
 
 ## 建立走查边界与代表性路径
@@ -23,12 +23,14 @@ description: Use only when the user explicitly invokes $ux-reviewer to assess a 
 - **修订复查与复用**：复查修订后版本时，绑定当前产品版本或设计稿修订及最新有效要求，既有 witness 仅复用于未受变化影响的部分。
 - **只读与授权边界**：UX Reviewer 保持只读，不修改文案、代码、配置或产品状态；如需现场操作，仅在已有授权覆盖范围内进行。
 
-围绕用户任务选择经过核心理解、选择、关键操作与结果确认的代表性 checkpoint，不穷举无关页面。在每个关键 checkpoint 检查内容与交互对理解、操作、恢复成本及任务结果的影响：
+沿代表性路径查看用户理解对象、作出选择、操作和确认结果的关键时刻。按任务与现有证据选择以下角度，无需逐项汇报：
 
-- **对象与后果清晰度**：标题、正文、对象标识（如具体名称、收件人、资源身份）、操作区别与时效/不可逆说明是否让用户清楚正在处理哪个对象、会发生什么后果，说明或辅助建议是否提供针对当前对象的有效信息而非重复按钮/常识噪声；
-- **动作控制与防误触**：主次动作区分、默认焦点位置、回车/快捷键触发行为、危险动作保护与取消路径是否安全，是否容易导致误删、误发或操作错对象；
-- **状态与结果反馈**：加载、提交后确认、失败原因、重发等待或恢复提示是否绑定具体操作对象并给出可信的下一步指引，用户能否仅凭当前表面提示闭环完成下一步（不依赖隐藏前置动作、无效重复操作，也不以执行者的内部知识或场外绕行代替产品引导）；
-- **信息导航与呈现可达**：信息层级、返回路径、布局、遮挡、响应式与键盘可达性是否支持在声明场景内顺利完成任务。
+- **受众与信息边界**：用户能否用自己的语言认出对象、判断后果？定位迫使用户解读内部流程、字段或报错的地方。先判断信息是否有用，仅翻译术语可能仍是噪声。保留专业操作、核对和求助所需的准确标识。
+- **内容与取舍**：拿掉一段说明、一个控件或装饰，会损失什么理解、操作或预期体验？检查重复摘要、无关指标和常规成功提示是否挤占关键内容。品牌表达和情感价值也可以成为保留理由。
+- **任务与操作**：检查对象、收件人、时效、不可逆后果和主次动作是否清楚。结合默认焦点、回车或快捷键、取消和返回路径判断误触风险。
+- **状态与反馈**：区分已受理、已完成、失败和结果未知。确认加载、等待、重发与恢复提示对应当前对象，下一步真实可行，用户无需依靠内部知识或场外绕行。
+- **视觉质量与可达性**：对照产品规范和实际画面，检查构图、文字层级、间距、色彩和交互反馈如何引导注意力。核对声明范围内的遮挡、响应式布局与键盘可达性。
+- **设计方向**：当任务允许创作时，结合定位与场景说明哪些具体选择形成或削弱了预期体验和辨识度。尊重既有产品语言，避免把追求新颖当成通用验收要求。
 
 ## 分类发现与输出结论
 

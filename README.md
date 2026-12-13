@@ -50,7 +50,7 @@ $design-reviewer 评审 docs/design.md。
 | 只读审查具体代码交付 | [`$code-reviewer`](skills/development/code-reviewer/SKILL.md) | 有依据的发现与验收判断 |
 | 直接修改代码，在保持行为的前提下简化实现 | [`$code-simplifier`](skills/development/code-simplifier/SKILL.md) | 更易维护的代码与验证说明 |
 | 推导或执行端到端验收 | [`$e2e-verifier`](skills/verification/e2e-verifier/SKILL.md) | 验收用例或执行证据 |
-| 评价真实任务中的产品体验 | [`$ux-reviewer`](skills/verification/ux-reviewer/SKILL.md) | 可复现的体验发现 |
+| 评价用户任务中的信息取舍、交互与视觉设计 | [`$ux-reviewer`](skills/verification/ux-reviewer/SKILL.md) | 有依据的体验判断与复查建议 |
 | 诊断 AGENTS.md 和 Skill 指令，默认不修改 | [`$skill-doctor`](skills/maintenance/skill-doctor/SKILL.md) | 指令问题、保留项与修改建议 |
 | 协调跨操作、交接和等待的长任务 | [`$supervisor`](skills/coordination/supervisor/SKILL.md) | 任务推进、进度与结果证据 |
 
@@ -94,7 +94,9 @@ $supervisor 按 docs/requirements.md 完成订单取消功能。
 
 各 Skill 可以独立使用，按任务需要组合。设计负责形成方案，评审负责独立判断，简化负责修改实现，验证负责取得结果证据。用户可以直接调用任意一项，无需走完固定流程。
 
-`supervisor` 适合需要多角色协同、独立评审验收或跨长等待保持一致的任务。它按任务风险动态组合设计、评审、简化与验证等专业能力，强制执行与独立审查分离（执行者不自审），防止上游自述预设独立审查结论，并在不同角色结论冲突时按契约与直接证据裁决路由。主会话负责控制、路由与证据接纳，将具体领域工作委派给空白上下文的相容 Worker；当用户明确指定主会话承担某项具体责任时，主会话在既有授权内按专业 Skill 边界执行该项工作，同时将要求独立于执行者的评审、验收或审计核对继续交给独立 Worker。通用编排与恢复规则见 [Supervisor 文档](skills/coordination/supervisor/SKILL.md)。
+`supervisor` 适合多角色协同、独立评审验收或需要长时间等待的任务。主会话按风险选择专业能力，把具体工作交给从空白上下文开始的相容 Worker。用户明确指定主会话直办的责任由主会话在授权范围内完成。
+
+每个执行者都要完成自身交付所需的验证。要求独立的评审、验收或审计由未参与相应执行的 Worker 承担。主会话依据契约和直接证据处理分歧，避免作者自述预设审查结论。详见 [Supervisor 文档](skills/coordination/supervisor/SKILL.md)。
 
 ![Darwin 系统变更控制闭环](assets/system-delivery-loop.png)
 
