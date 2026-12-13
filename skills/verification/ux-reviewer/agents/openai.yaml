@@ -1,6 +1,6 @@
 interface:
   display_name: "UX Reviewer"
-  short_description: "Assess experience quality along real user paths"
-  default_prompt: "Use $ux-reviewer to assess this product experience from the target user's task and report evidence-backed findings or a no-material-issue conclusion within the surface actually reviewed."
+  short_description: "Review language, interactions, and visual design"
+  default_prompt: "Use $ux-reviewer to assess the user's task and intended experience against the design brief and available evidence. Judge visuals only from images or the rendered product. Separate defects, risks, and preferences, or explain why no material issue was found within the reviewed scope."
 policy:
   allow_implicit_invocation: false
