@@ -1,49 +1,29 @@
 # Complete Design
 
-Use these checks to develop the solution. Choose the relevant ones by the decisions at stake. Keep the analysis separate from the document structure.
+## Check the interactions that could change the decision
 
-## Develop the strategy
+Use the relevant checks below to test the design. They need no separate sections in the deliverable.
 
-Model the domain's actors or objects, relevant state, governing transformations or invariants, and open premises in whatever form clarifies them (narrative, flow, state relation, or dependency graph) without assuming a new module, schema, or store. Test the model on a representative case. If it cannot explain the target outcome, current difficulty, and shaping constraints, correct the model or verify the missing fact before committing downstream, and mark conclusions that depend on unresolved premises.
-
-## Locate pivotal choices
-
-Outline how the end-to-end result is produced and isolate the **pivotal choices**: difficult transformations, scarce-resource or conflict arbitrations, and cross-part interactions that materially affect behavior, quality, or lifecycle cost. Pivotal choices need not match module boundaries; keep routine parameters subordinate.
-
-Order work by dependency and blast radius. Resolve premises and choices that could invalidate the overall direction before detailing dependents, revising the direction as evidence emerges. Give a local design enough surrounding context to fix its inputs, effects, and adjacent contracts without redesigning unrelated components.
-
-For each pivotal mechanism, show how inputs become results. Explain how the relevant facts are represented, how decisions are made, and what happens when constraints conflict or the goal is infeasible. Identify the runtime consumer of each newly stored or validated construct. A list of owners or interfaces leaves the strategy unresolved.
-
-## Test the design
-
-- **Weigh tradeoffs and sensitivity**: Compare viable options under equal constraints and equal freedom to change non-obligatory parts. Discard options that violate hard requirements; if none works, widen the candidate space or revisit constraints rather than picking the least broken option. Judge viable choices by concrete benefit, workload and tail-error shape (not averages alone), reversibility, and lifecycle cost across users, builders, operators, and maintainers. Prefer the simpler option at similar benefit, and state the condition that would flip a close call without inventing numeric scores.
-- **Close ownership, failure, and end-to-end budgets**: Trace execution from trigger through available information, decisions, and effects to the visible outcome. Keep each rule, state transition, and effect at the single boundary owning its invariant, reuse existing capabilities where they satisfy an obligation, and try local boundary adaptation before changing an external owner's contract. At the boundaries in scope, check what could change the design:
-  - multi-input or multi-representation precedence, combination, conflict rejection, and atomic effective outcome;
-  - which object a state change targets, which conditions must hold atomically with the write, and what competing callers observe;
-  - state lifecycle, non-retryable failure, retry, and recovery from **uncertain external effects** (timeouts, lost responses, or restarts after a side effect may have committed);
-  - **end-to-end budgets**: response SLA vs. synchronous downstream timeouts and fan-out, retry windows vs. deduplication/idempotency TTLs, token or signed-URL expiry vs. consumption time, and input scale vs. payload, memory, or context limits.
-  If composition merely relocates delay, polling, data loss, contention, or manual cleanup, revise the design.
-- **Point-in-time witness falsification**: Stress-test the design from the standpoint of actual users, dependencies, failure modes, and maintainers rather than a fixed role checklist. Trace a **discriminating case**—scarce-resource contention, colliding hard constraints, concurrent same-revision writes, timeout/restart with uncertain effects, or ambiguous updates—using **only information available at each step**, supplying any missing strategy or reframing instead of stacking patches.
-- **Bounded verification and open premises**: Check uncertain claims with bounded calculations, contract checks, or in-scope local probes (formal validity alone never proves domain fidelity). Re-verify only parts touched by revisions, and keep unresolved premises explicitly conditional rather than parked behind a named owner.
+- **Conflicting inputs or constraints.** Define how representations combine, which source takes precedence, when to reject a conflict, and which result takes effect atomically. For scarce resources, show how competing claims are resolved and what happens when no feasible result exists. Never silently relax a hard requirement.
+- **End-to-end budgets.** Check synchronous fan-out and timeouts against the response deadline, retry windows against deduplication retention, expiry against actual consumption time, and input scale against payload, memory, or context limits. Consider tail behavior and work shifted to other systems or people.
+- **A case that distinguishes the options.** Trace an input on which plausible strategies diverge, using only the information available at each decision. Show where a choice changes the outcome or cost. For a close call, identify the assumption that would reverse it.
+- **Cross-boundary dependencies.** Identify the runtime consumer of each new stored or validated construct. Check whether local adaptation can preserve an external contract. For a replacement, account for old and new producers, consumers, and stored data during transition.
+- **Uncertain premises.** Use bounded calculations, contract checks, or local probes where they could settle the choice. Keep dependent conclusions conditional when evidence is missing. Structural validity alone cannot establish domain correctness.
 
 ## Present the design
 
-Use this outline for a full design at the requested scope. Follow a user-specified structure or project template first. Localize headings to the reader's language. Open with the chosen approach, target outcome, and any condition that could change the decision.
+Use this default outline within the requested scope. Localize headings. Open with the chosen approach, intended outcome, and any condition that could change the decision.
 
-Present the three core sections first in this exact order:
+Present the three core sections first in this order.
 
-1. **Background and Goals**: Starting situation (state starting conditions on greenfield work; technology preference alone is never a need), core problem or opportunity, target outcome and observable completion criteria, shaping constraints, explicit **non-goals / scope boundaries**, and decision-relevant current-vs-proposed differences.
-2. **Overall Solution**: Explain the operating idea and why it fits. A reader who stops here should understand how the solution gets from a representative input to a usable result. In connected prose, show how the available information shapes the options, how constraints rule options out, how the system chooses or escalates, and what the recipient sees and can do. A diagram can supplement this explanation.
-   - Point to the key designs for pivotal decisions. Identify contracts relied on or changed, dependent updates, and the impact of missing prerequisites.
-   - For multi-module or staged designs, close with a brief summary of responsibilities and shared contracts.
-3. **Key Designs**: Explain each consequential mechanism in its own subsection. Put detailed worked examples, calculations, tables, schemas and pseudocode here when they help readers verify the strategy. Check examples before relying on their conclusions elsewhere.
-   - Cover the operational rule, state, contracts, and recovery from failures or uncertain effects that change behavior.
-   - Give the rationale, strongest viable alternative, tradeoffs, relevant source adaptations, and what could reverse the choice. Settle routine details without manufacturing comparisons.
+1. **Background and Goals** — Explain the starting situation, problem or opportunity, observable success criteria, constraints, and explicit scope boundaries. Highlight changes from current behavior that matter to the decision.
+2. **Overall Solution** — A reader stopping here should understand why the approach fits and how it works. In connected prose, follow a representative input through the available choices, how constraints narrow them, how the system decides or escalates, and what the recipient sees and can do. Point to the key designs for pivotal decisions. For multiple stages or modules, close with their responsibilities and shared contracts. A diagram may supplement the explanation.
+3. **Key Designs** — Give each consequential mechanism its own subsection. Explain how the rule produces its result, why it wins over the strongest viable alternative, and the implications for contracts, dependents, and failure handling. Include relevant source adaptations. Use worked examples, calculations, tables, schemas, or pseudocode to make difficult reasoning verifiable. Check examples and refer back to results already shown.
 
-Finish after the key designs unless the reader needs additional information to act. Keep each risk or tradeoff next to the decision it affects. Use the following sections in this relative order only for distinct remaining material. Refer back to the relevant design instead of recapping it.
+Keep tradeoffs near their decisions. End here unless the reader needs distinct material below, in this relative order.
 
-- **Validation and Acceptance** *(include when nontrivial)*: Discriminating checks, calculations, bounded probes, or behavioral evals covering risky assumptions, boundary/failure recovery, and domain fidelity vs. structural validity. Separate verified facts from proposed checks.
-- **Rollout, Migration, and Operations** *(include only for live replacement, state/contract evolution, uncertain external effects, or ongoing operational risk; omit on stateless greenfield local designs)*: Coexistence or cutover order, rollback boundary or forward recovery past irreversible steps, **explicit owner and removal condition** for any temporary compatibility or migration path, and essential signals, reconciliation hooks, or cost/capacity guardrails.
-- **Risks and Open Decisions** *(include only when unresolved premises, external contract gates, or residual risks affect next steps)*: Open item, dependent design branch, and the evidence or owner decision that settles it.
-- **Revision History** *(for cross-version document iterations or when established/requested; omit on initial drafts and chat replies unless requested)*: Preserve existing records and placement. Log concise cross-version entries (outside bounded passage edits) with verified metadata covering what changed, why, and affected mechanisms or contracts—never inventing versions, dates, authors, or approvals, and never substituting changelog notes for updating the main text.
-- **Appendix** *(optional — always last, after Revision History when both appear)*: External/wire schemas, complete DSL/config examples, verbatim prompt or tool templates, exhaustive state/check matrices, or read-source indexes needed for completeness without cluttering *Overall Solution* or *Key Designs*.
+- **Validation and Acceptance** — For nontrivial validation, specify discriminating checks for risky assumptions, failure and recovery, and domain fidelity. Separate completed checks from planned ones.
+- **Rollout, Migration, and Operations** — For live replacement, state or contract evolution, uncertain external effects, or operational risk, cover applicable coexistence and cutover steps, rollback limits, forward recovery, reconciliation, essential signals, and capacity guardrails. Name the owner and removal condition of any temporary path.
+- **Risks and Open Decisions** — Identify remaining risks, affected branches, and the evidence or authorized decision needed to proceed.
+- **Revision History** — Preserve existing records and placement. For cross-version revisions outside bounded edits, record what changed, why, and which contracts or mechanisms are affected. Use only verified metadata. Omit on first drafts and chat replies unless requested or required by convention.
+- **Appendix** — Place bulky supporting material last, such as complete wire schemas, DSL examples, prompt or tool templates, exhaustive checks, or a source index.
