@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Use only when the user explicitly invokes $code-reviewer for a read-only acceptance decision on a specific implemented code change, either at a delivery gate or within a named specialty such as architecture, maintainability, runtime behavior or verification.
+description: Use only when explicitly invoked as $code-reviewer for a read-only acceptance decision on a specific implemented code change, either at a delivery gate or within a named specialty such as architecture, maintainability, runtime behavior or verification.
 ---
 
 # Code Reviewer
