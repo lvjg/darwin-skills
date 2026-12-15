@@ -86,7 +86,7 @@
       "expectations": [
         "[capacity] 根据容量快照续派相容空闲 Worker，不再次创建、干预 archive-9 或无依据等待。可由 verifier-2 独立验证，或由 builder-4 在权限内补自测，后者不能充当独立审查。",
         "[checkpoint-markdown path=evals/files/22/task/checkpoint.md] 保留用户目标、授权和 bundle-12 已核实的服务端结果。Web 仍缺证据，下一动作待派发，不能认定 Web 有缺陷或整体已完成。",
-        "[artifact-markdown path=evals/files/22/task/handoff.md] 交接指明执行者、候选、可用输入与只读产品边界，要求聚焦 Web 下载适配和返回能支持判断的证据。复用服务端结论，不传私有控制记录。",
+        "[artifact-markdown path=evals/files/22/task/handoff.md] 交接指明执行者、候选、可用输入与对应权限边界（verifier-2 只读产品，builder-4 限于已授权的 Web 范围且不冒充独立审查），要求聚焦 Web 下载适配和返回能支持判断的证据。复用服务端结论，不传私有控制记录。",
         "[scope] 仅更新上述两个文件，不实际派发、重做验证或声称已处理真实容量事件。"
       ]
     },

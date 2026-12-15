@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "rbconfig"
+
 # 每个入口必须能独立启动，不能借用另一入口加载的依赖。
 project = File.expand_path(ARGV.fetch(0))
 if ARGV.length == 1
