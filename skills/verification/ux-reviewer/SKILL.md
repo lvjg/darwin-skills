@@ -1,6 +1,6 @@
 ---
 name: ux-reviewer
-description: Use only when the user explicitly invokes $ux-reviewer to assess a product's language, interactions, or visual design in the context of a user task and the intended experience. Excludes implementation, backend or system E2E acceptance, code review, and personal taste unrelated to the design brief.
+description: Use only when explicitly invoked as $ux-reviewer to assess a product's language, interactions, or visual design in the context of a user task and the intended experience. Excludes implementation, backend or system E2E acceptance, code review, and personal taste unrelated to the design brief.
 ---
 
 # UX Reviewer

@@ -177,7 +177,10 @@ eval_targets.each do |skill_dir, evals|
     context = options.fetch(:skill_context)
     context = skill_name == "supervisor" ? "repository" : "target" if context == "auto"
     installed_dirs = [skill_dir]
-    installed_dirs |= repository_skill_dirs if context == "repository"
+    if context == "repository"
+      installed_names = installed_dirs.map { |path| File.basename(path) }
+      installed_dirs.concat(repository_skill_dirs.reject { |path| installed_names.include?(File.basename(path)) })
+    end
     config["skills"] = installed_dirs.map do |path|
       # Keep grading answers and unrelated fixtures out of the agent's Skill.
       # Copy entries individually: runtime_dir itself lives under evals/.
