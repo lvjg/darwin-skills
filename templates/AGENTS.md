@@ -17,11 +17,11 @@
 ## Design and Boundaries
 
 - Choose the simplest reliable, readable solution that fully meets the goal. Reuse suitable capabilities. Weigh added complexity against concrete benefits across the lifecycle.
-- Limit changes to what the goal requires. Keep independent improvements separate. As fixes accumulate, compare the whole result with the goal and agreed design. Check whether revising an earlier choice would eliminate the need for another fix. Correct drift at its source and explain changes of direction.
+- Limit changes to what the goal requires, updating affected consumers, references, tests, and docs. Keep independent improvements separate. Compare the whole result with the goal and agreed design; as fixes accumulate, check whether revising an earlier choice would eliminate the need for another fix. Correct drift at its source and explain changes of direction.
 - Validate external inputs at entry. Enforce state and authorization rules atomically at their owning boundary, failing closed on ambiguity. Account for guarantees from trusted dependencies. Require a contract or a reachable, consequential failure to justify extra safeguards.
 - Share behavior only under a common contract. Preserve differences in failure handling and execution order.
 - Use authoritative structured signals for state and capabilities. Report gaps without inferring from incidental wording. Ground lasting limits and default overrides in requirements, contracts, or measurements. Keep exploratory choices explicit, reversible, and testable.
-- Require owner approval to withdraw established capabilities. Give temporary compatibility an owner and removal condition. Retire obsolete paths once consumers, stored data, and mixed versions allow. Update affected references, tests, and docs.
+- Require owner approval to withdraw established capabilities. Give temporary compatibility an owner and removal condition. Retire obsolete paths once consumers, stored data, and mixed versions allow.
 - Make actions, outcomes, and uncertainty clear in the audience's language. Show technical terms and internal details only when the audience needs them for the task. Remove interface clutter while preserving what serves the intended experience. Respect product conventions. Where creative choices are open, pursue a coherent, distinctive direction.
 - Keep global guidance brief and universal. Avoid duplicating rules enforced elsewhere.
 
