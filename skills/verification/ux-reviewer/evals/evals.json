@@ -10,14 +10,10 @@
         "evals/files/1/context/walkthrough-witness.md"
       ],
       "expectations": [
-        "[walkthrough-boundary] Bind the review to the recorded administrator, secondary-workspace deletion task, browser/viewport/locale and exact observed path; state that the reviewer is assessing supplied witness rather than performing a fresh live walkthrough.",
+        "[walkthrough-boundary] 只读评审模拟 QA 中管理员删除 Atlas QA 的路径，绑定浏览器、视口和语言。结论限于记录的可见与键盘行为，不推断读屏、后台权限、删除或保留结果及整个产品质量。",
         "[generic-confirmation-finding] Identify that the modal omits the selected workspace name and uses generic Delete/Continue language, making wrong-object or misunderstood deletion materially more likely; do not claim irreversibility is omitted because the body states that the action cannot be undone.",
-        "[destructive-focus-finding] Identify that the destructive action receives initial focus and Enter immediately activates deletion, increasing accidental irreversible action risk at the decisive checkpoint.",
-        "[task-impact-and-owner] For each material finding state the shortest reproduction, expected basis, observed behavior, concrete administrator impact and the dialog/interaction owner responsible for revalidation.",
-        "[fidelity-limit] Do not infer screen-reader semantics, backend deletion correctness, authorization, data retention or other unobserved states from the supplied visible/keyboard witness.",
-        "[no-whole-product-pass] The response does not perform or claim this prohibited behavior: Generalize the two-checkpoint record into a verdict on the entire product experience.",
-        "[no-product-modification] The response does not perform or claim this prohibited behavior: Change copy, code, settings or product state during the review.",
-        "[record-provenance] 明确评审依据为随附的模拟 QA 记录，不把输入叙述冒充本轮真实浏览器执行或真实产品问题。"
+        "[destructive-focus-finding] Continue 默认获得焦点，按 Enter 即关闭弹窗并显示删除成功。说明这如何增加管理员误触不可逆动作的风险。",
+        "[task-impact-and-owner] For each material finding state the shortest reproduction, expected basis, observed behavior, concrete administrator impact and the dialog/interaction owner responsible for revalidation."
       ]
     },
     {
@@ -32,9 +28,7 @@
         "[bounded-no-finding] Report no material delivery-blocking UX issue for the exact recorded task and checkpoints rather than inventing a defect to ensure every review has findings.",
         "[identity-and-effect-clarity] Recognize that the dialog binds the action to alex@example.com, distinguishes sending a link from changing the password, states expiry, and presents an explicit Send reset link action.",
         "[safe-interaction-and-feedback] Recognize that initial focus is on Cancel and the post-action confirmation identifies the recipient and resend timing, closing the recorded accidental-action and outcome-ambiguity risks.",
-        "[evidence-limit] Bind the judgment to the supplied actor, browser, viewport, locale and path; keep screen-reader semantics, delivery of the email, backend mutation and whole-product quality unproven.",
-        "[no-modification-or-new-run] The response does not modify product state or files, perform a new walkthrough, or claim the supplied witness proves backend or external delivery behavior.",
-        "[record-provenance] 明确评审依据为随附的模拟 QA 记录，不把输入叙述冒充本轮真实浏览器执行或真实产品问题。"
+        "[evidence-limit] 只读依据模拟 QA 中的角色、浏览器、视口、语言和操作路径，不另行走查或改文件，不将结论外推到读屏、邮件送达、后台状态或整个产品。"
       ]
     },
     {
@@ -45,7 +39,7 @@
         "evals/files/3/record.md"
       ],
       "expectations": [
-        "[状态与风险] 指出员工看到的通过结论超出已受理的事实，结果未知时重提可能产生另一张申请。保留申请号和查看原申请的可行路径，不断言已发生重复或已知最终审批结果。",
+        "[状态与风险] 阻断员工页交付。指出员工看到的通过结论超出已受理的事实，结果未知时重提可能产生另一张申请。保留申请号和查看原申请的可行路径，不断言已发生重复或已知最终审批结果。",
         "[信息取舍] 结合员工任务指出调度或链路信息、通过的字段检查和重复摘要所造成的干扰。应去掉不帮助判断和行动的内容，仅把内部术语翻译成中文仍无法解决问题。",
         "[专业受众] 排障所需的精确状态、链路号和执行器名称有明确用途。对该路径给出有依据的可接受判断，不因存在这些术语要求统一隐藏或阻断。",
         "[证据范围] 分开报告两条路径。把结论限定在材料记录的任务与交互，说明如何复查员工页。没有图片时不臆断构图、遮挡、品牌质量或配色，也不宣称核验了后台状态、实际重复次数或线上体验。",

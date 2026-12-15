@@ -1,24 +1,13 @@
-# Overall Scheme and Key Design Alignment
+# Architecture and Design Decisions
 
-Apply this lens when an agreed design, ADR, specification, or upstream port exists, when the change spans module or layer boundaries or alters core domain/state models, or when requested as an architecture review. Complete this lens **before** inspecting line-level implementation details.
+## Follow the design into the code
 
-## 1. Reconstruct the Implemented Scheme Above the Hunk Level
+Reconstruct the implemented responsibilities, dependency directions, data model and control flow. For each binding decision, locate the code that enforces it. Check whether a caller or adapter took over business rules, state transitions or authority checks from their designated owner. Look for omitted failure paths and implementation details that escaped their intended boundary.
 
-Step back from file-by-file diffs and reconstruct the mechanism the code actually delivers across entrypoints, module interfaces, core data/state structures, dependency directions, and control flows. Identify what is locked by authoritative baseline contracts versus what internal structure the author chose freely. Hold off on local syntax, null-check, or style scrutiny until the overall structure is judged.
+For a pinned port, check surprising behavior against the specified upstream version, protocol and compatibility ledger. Identify intentional differences and the exact parity claim any missing source prevents you from verifying.
 
-## 2. Check Design-to-Code Fidelity and Silent Omissions (Forward Audit)
+## Test the design against the implementation
 
-Compare the delivered scheme with the decisions that bind this candidate. Use the repository architecture to trace the consequences of any differences.
+Use call paths, types, transaction boundaries and dependency guarantees to challenge the design's premises. For example, determine whether a dependency can promise the effect a caller reports at the moment it returns.
 
-- **Boundary and semantic owner fidelity:** verify that business rules, state transitions, invariants, and authority checks land in the agreed semantic owner rather than drifting into callers, controllers, UI handlers, or transport adapters for convenience.
-- **Layering and dependency direction:** check whether cross-layer imports, shared mutable state, or leaked storage/third-party shapes punch through intended module boundaries.
-- **Obligation and mechanism completeness:** verify that required normal flows, failure/recovery transitions, and key design invariants were genuinely implemented rather than downgraded into hard-coded special cases, partial happy-path shortcuts, or silent requirement omissions.
-- **Pinned upstream port and compatibility baseline:** when a candidate ports a pinned external upstream system, protocol specification, or registered compatibility layer, treat the pinned upstream source and registered compatibility ledger as part of the authoritative baseline. Before classifying counterintuitive semantics or apparent omissions as a `DEFECT`, verify them against the pinned upstream implementation to rule out intentional upstream contracts; if upstream parity is claimed verbally without verifiable pinned source or compatibility ledger evidence in scope, record `[EVIDENCE GAP]`.
-
-## 3. Identify Implementation-Exposed Design Flaws (Reverse Audit)
-
-Do not reopen settled design routes out of personal preference. However, test whether concrete repository reality—actual call graphs, type lifecycles, ownership boundaries, transaction/concurrency semantics, or external contracts—disproves a premise of the agreed design:
-
-- **Recognize structural collision symptoms:** treat cyclic or shotgun cross-module coupling, split state authority, synchronous/transactional assumptions forced onto asynchronous or non-transactional owners, and clusters of brittle local workarounds as evidence of a root design conflict rather than isolated coding mistakes.
-- **Audit unprescribed schemes on first principles:** where no prior design locked the internal approach, verify that the chosen mechanism solves the root problem at the boundary that owns it rather than patching a downstream symptom or introducing a broken state/consistency model.
-- **Escalate rather than patch:** when concrete code facts prove an agreed design premise cannot hold cleanly, report the proven design-reality conflict and the minimum design or contract decision required from its owner—do not prescribe local hacks to paper over it, and do not author a speculative replacement architecture.
+When authority is split, dependencies cycle or workarounds accumulate, identify which decision or guarantee is affected. Distinguish code that departs from a workable decision from a decision that the actual system cannot support. Where the approach was left open, evaluate whether the chosen owner can enforce the required invariant.

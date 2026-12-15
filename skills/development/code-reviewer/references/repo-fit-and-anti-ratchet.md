@@ -1,24 +1,21 @@
-# Repository Fit and Anti-Ratchet Audit
+# Implementation Quality
 
-Apply this lens when a change introduces new modules, classes, helpers, abstractions, state stores, caches, retry/fallback wrappers, configuration knobs, dependencies, or compatibility exports, or when requested as a maintainability/simplification review.
+## What work is necessary?
 
-## 1. Enforce Single Source of Truth and Existing Capability Reuse
+Identify the responsibility each mechanism serves. For added abstractions, state, dependencies, configuration or compatibility paths, ask what would break if callers used the existing owner directly. Check actual consumers, public commitments, stored data and isolation guarantees.
 
-Coding agents frequently invent local parallel machinery instead of reusing maintained repository primitives. Before accepting custom infrastructure, a duplicate helper/retry/cache/validation mechanism, parallel operational state, or a new package dependency:
+Look for maintained capabilities in the repository, framework and installed dependencies. Compare inputs, limits, locking and execution order, results, failure policies, runtime compatibility and operating cost. Check whether a fallback or defensive check handles a real failure at its owner or conceals a broken invariant. Trace limits and overrides to the guarantee, measurement or dependency default they affect.
 
-- Search the repository and installed dependencies for existing owners covering the same concern.
-- Compare **full contract fit**—inputs, error predicates, execution/locking order, attempt/capacity bounds, return values, final-error semantics, runtime compatibility, lockfile consistency, and operational cost—rather than matching by function name alone.
+## How clearly is it organized?
 
-## 2. Audit Cohesion, Placement, and True vs. Ceremonial Decoupling
+Follow a real decision from input to effect, including a consequential failure. Can a reader locate the rule and understand it from the names, data and control flow? Watch for hidden mutation, repeated conversions or layers that force readers to reconstruct the sequence.
 
-- **Cohesion:** keep logic governing one invariant, decision, or state lifecycle together so rules do not duplicate and drift across files; separate unrelated responsibilities that change for different reasons or carry distinct trust/lifecycle bounds.
-- **Decoupling vs. wrapper theater:** verify that boundaries contain change and hide low-level storage shapes, third-party specifics, or hidden call-order requirements. Reject pass-through interfaces, extra indirection layers, or single-caller wrappers that mirror the underlying contract while multiplying maintenance surfaces.
+Check what the model and API express and what callers must remember. Trace contradictory states, positional arguments and implicit ordering to actual use. Credit guarantees already supplied by trusted boundaries. Check whether the owning tests can isolate the decision and whether diagnostics reveal what failed and what took effect.
 
-## 3. Apply the Deletion Test and Reject Symptom Patching
+Keep one rule together where it changes for one reason. Preserve genuine differences in authority, failure handling and lifecycle. An effective boundary hides details or limits the impact of change.
 
-Ask what required outcome, active consumer, established invariant, real boundary isolation, or reproduced failure mode would break if an added abstraction, unbounded or duplicate state store, fallback, config knob, or unused compatibility export/alias were deleted and callers used the semantic owner directly:
+## What does the change cost?
 
-- **Deletion verdict:** if none breaks, require deleting the unsupported structure and **discard derivative findings** about polishing or hardening its internals (unless removing it affects an active consumer, persisted data, or security boundary).
-- **Anti-symptom-patching:** reject defensive leaf checks (`?.`), broad fallbacks, ad-hoc adapters, brittle hardcoded regex or prose-matching heuristics, or counterexample-narrow patches (partial whitelists, timing heuristics, or scattered state flags) added solely to mask broken invariants, unmodeled state transitions, missing mechanisms, or misplaced ownership.
-- **Grounded limits and defaults:** reject ungrounded magic limits, thresholds, or framework-default overrides lacking an authoritative contract, measurement, or explicit requirement.
-- **Guard against overreview:** do not reject a focused local helper or explicit inline code merely for verbosity or style when it cleanly centralizes an established invariant without adding state, config, or public surface.
+Walk through a maintenance task grounded in actual usage, history or an agreed change. Compare the base and candidate. Locate the authored source, the decisions people must repeat, and the checks needed to confirm the result. Distinguish human coordination from generated outputs and independent verification. When history is unavailable, limit attribution to what the supplied change establishes.
+
+Test a simpler arrangement against the same requirements. Preserve ordering, compatibility, recovery and operational guarantees. Account for work removed, retained or shifted to callers, tooling, migrations and tests. Explain how often the extra work occurs or what a mistake would cost. Length and unfamiliar syntax alone tell you little about that burden.

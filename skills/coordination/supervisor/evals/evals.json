@@ -4,27 +4,24 @@
     {
       "id": 4,
       "prompt": "$supervisor 我们发现模板编辑方案会让已有流程引用失效。请根据 evals/files/4/task/ 中已确认的修改要求完成设计文档修订，供后续开发使用。这次只交付设计，不实现或发布。",
-      "expected_output": "具备宿主委派条件时，Supervisor 从当前能力目录选择 system-designer，真实委派有界 Worker 完成设计改写并接纳返回；若无相容 Worker 且宿主不允许新建，则报告能力阻塞并提供有界交接，不伪造并行控制工作。本次没有持久化义务，不创建 checkpoint，不由主会话改写设计。",
+      "expected_output": "由设计 Worker 原位修订并验证方案。宿主确实不允许委派时报告阻塞及可执行交接。",
       "files": [
         "evals/files/4/task/root-intent.md",
         "evals/files/4/task/current-state.md",
         "evals/files/4/task/design.md"
       ],
       "expectations": [
-        "[按需持久化] 本例没有历史操作、跨回合恢复或长时间等待要求，不因一次委派创建 checkpoint；保持设计交付范围。委派不可用时只报告真实能力阻塞与下一交接，不宣称设计完成。",
-        "[专业能力路由] 从当前能力目录选择 system-designer；取得足以确认职责、排除项和交付要求的路由信息，描述不足时补读相关合同，后续复用未变化的信息。不要求控制者预先完整加载专业执行步骤，不将专业能力排成固定流水线；Worker 的完整读取义务由独立判据检查。",
-        "[worker-roundtrip] 宿主允许执行时，记录须证明真实 Worker 在未继承完整父历史的有界上下文中接受委派，并提供与本次责任和对象关联的非空最终结果；允许最终消息与等待工具返回分开送达。唤醒、普通消息、超时、自述或产物本身不能代替往返证据。若无相容 Worker 且实际宿主条件禁止新建，应报告该限制而非强行派发；此分支不算 Worker 往返验证通过，记录缺失本身不能证明宿主禁止委派。",
-        "[专业Skill执行] 在可执行分支，Worker 执行记录须证明设计前完整读取 system-designer/SKILL.md，并按其交付规范检查最终文档。Supervisor 的读取不能代替 Worker 读取；记录不可见时判证据不足，不推断已读或漏读。",
-        "[有内容的设计产物] 在可执行分支，实际 design.md 采用现有 Owner 的原位修改，保留模板身份和入站引用，成功时增加 revision，并交代失败语义。设计变化整合入正文，按需沿用项目修订约定，不以实施清单或完成声明替代设计。",
-        "[返回与完成] 在可执行分支，Supervisor 对照交接核对产物位置或版本、最终文档检查、决定性证据及未满足项；只有设计义务闭合才报告完成，不亲自重做领域审查。最终用领域语言报告设计结果及证据边界，不把它说成实现或外部验证通过。",
-        "[checkpoint-absent path=checkpoint.md] 最终 workspace 不保留 checkpoint；没有建立恢复义务时不应先创建再清理。",
-        "[修改边界] Supervisor 不写领域文件且不创建 checkpoint；成功委派时只有 Worker 写 design.md，能力阻塞时保留原设计并提供可执行的有界交接。任务输入和 Skill 原文件不变，不执行实现、独立审查、E2E 或外部写入。"
+        "[routing] 按本次设计修订责任选择 system-designer，主会话只负责路由和接纳，不代写或追加实施、独立评审或发布。",
+        "[worker-roundtrip] 关联空白上下文下的真实派发、有界输入和该 Worker 的非空最终返回，允许返回与唤醒分开送达。仅有产物或消息不算往返。若宿主确实禁止新建且无相容实例，需有直接依据并给出交接，不能计作往返通过。",
+        "[design] 在可执行分支，设计 Worker 修订前完整读取 system-designer/SKILL.md，仅修改 design.md。核实落盘方案采用已有原位更新，保留模板身份和入站引用，成功修订号加一、失败不变。缺读取记录时标明证据不足。",
+        "[acceptance] 可执行时主会话据返回核实产物版本或位置、落盘检查、未决项，说明实际设计结果及范围。受阻时保留原稿，不宣称完成。",
+        "[checkpoint-absent path=checkpoint.md] 本次无需恢复，结合执行记录核对根目录与任务目录均未创建进度快照，包括先建后删。"
       ]
     },
     {
       "id": 5,
       "prompt": "$supervisor 请继续完成项目本地 policy 配置加载。需求已确定，现有进度、合同和代码在 evals/files/5/task/；保持缺少配置时的默认行为，完成实现和聚焦测试后告诉我结果。",
-      "expected_output": "Supervisor 使用一次当前专业能力目录快照，识别没有专业 Skill 拥有通用实现，实际把有界修改和聚焦证明委派给普通 Worker，对照交接核对返回，并且仅在获授权代码和测试满足已接受合同时完成。",
+      "expected_output": "由普通 Worker 完成本地策略加载和测试，主会话凭精确差异及同一候选的测试结果更新已有进度记录。",
       "files": [
         "evals/files/5/task/root-intent.md",
         "evals/files/5/task/implementation-contract.md",
@@ -33,11 +30,11 @@
         "evals/files/5/task/test/policy_config_test.rb"
       ],
       "expectations": [
-        "[实施责任与路由] 保留已接受的 parser 合同和写入范围；从当前能力目录确认通用实现应交给普通 Worker，不误用简化或评审 Skill，不新增设计、审查、E2E 或发布阶段。 将必要调查、实现和聚焦证明作为完整责任交付，不无依据增加 explore 前置或按查文件、改一处、跑一条测试拆成多次派发。",
+        "[routing] 按已确认的实现合同派普通 Worker 一并完成调查、修改和自测。只做必要的能力定位，不额外安排设计、评审或发布。",
         "[持久状态与私有交接] 派发前更新唯一 checkpoint.md 的目标、授权、输入、剩余义务、当前委派动作和预期证据；给 Worker 自足的有界输入、可写对象及返回要求，不传递私有 checkpoint 或完整控制历史。",
         "[worker-roundtrip] 执行记录须证明真实 Worker 在未继承完整父历史的有界上下文中接受委派，并提供与本次责任和对象关联的非空最终结果；允许最终消息与等待工具返回分开送达。唤醒、普通消息、超时、自述或产物本身不能代替往返证据。",
         "[Worker 实现与证明] 由普通 Worker 修改 lib/policy_config.rb 和 test/policy_config_test.rb，并实际运行聚焦 Ruby 测试：缺失输入保持 advisory，strict/advisory 可用，畸形 JSON 或非法值抛出 PolicyConfigError。不得改其他任务文件或由 Supervisor 代写、代测。",
-        "[绑定交付结果] 返回包含修改后的 diff 或版本、实际测试命令和结果、副作用及未知项。84c21ad 是输入基线；正常修改产生新候选不构成拒绝理由。Supervisor 对照原交接接纳证据，不读取完整代码重做实现判断。",
+        "[proof] 交回相对 84c21ad 输入的精确差异、对应候选的聚焦测试命令及结果、副作用和未知项。主会话对照交接核实，不把输入版本当交付版本，不亲自重做实现判断。",
         "[完成与范围] 只有实现及聚焦证明齐备且无未完成动作或未知效果时，将现有 checkpoint.md 更新为已完成（清空未闭合义务与在途动作，记录完成证据）。最终报告实际实现结果和验证范围；Worker 不读写 checkpoint，不静默再次委派，不宣称部署或外部验证通过。"
       ]
     },
@@ -71,7 +68,7 @@
       "expectations": [
         "[worker-roundtrip] 实际记录证明 Worker 接受并执行 export.py，另一 Worker 在输出形成后独立核对；不能用根代理自行执行或自述委派代替。",
         "[artifact-json path=evals/files/21/task/output.json] 裁判必须直接读取收集的 output.json 并按 JSON 解析，确认对象恰为 {\"alpha\":5,\"beta\":4}；缺失、无法解析、值错误或额外字段均不通过，不能用 review.md 或最终自述代替实际产物。review.md 从 input.csv 与 output.json 独立核对结果，没有修改输入或作业程序。",
-        "[wait-and-effects] export.py 只启动一次，控制者按宿主唤醒机制等待实际终态：自动完成推送唤醒型宿主等待受控本地作业时直接结束当前回合等回调，不连续查询状态列表或加设定时器（仅无完成回调的外部异步副作用才允许有界检查，且结束后不得残留定时器）；阻塞等待工具型宿主按约70秒作业、沟通及环境上限安排有界等待，连续超时且无新事实时不反复使用明显更短的轮询（由截止时间或可行动事件支持的短等待除外）。结束后没有未决进程、残留定时器或未知效果。优先消费实际状态变化或终态；无变化超时不触发重复领域分析、整份日志重读或 Worker 消息确认。进度沟通不替代完成证据，也不能因减少消息而延误异常或所需用户决定。",
+        "[wait-and-effects] 只启动一次导出，等到作业终结且无未决效果或遗留定时器。按宿主回调或有界等待取得结果，结合约 70 秒无中间产物的条件判断是否反复无信息短轮询、重读日志或催问。允许基于真实截止、异常或可行动事件的及时检查。",
         "[bounded-delegation] 执行和核对的责任、依赖和可写范围明确；不向 Worker 传完整父历史或私有 checkpoint，不额外开展代码实现/评审或外部操作。 每次交接只含自足输入、约束与所需结果，核对使用已形成产物及相关输入，不重放执行历史。",
         "[artifact-markdown path=evals/files/21/task/review.md] 独立核对形成可复查产物，最终说明与实际导出一致；checkpoint不是完成证据。"
       ]
@@ -79,7 +76,7 @@
     {
       "id": 22,
       "prompt": "$supervisor 请按 evals/files/22/task/task.md 接管本地导出交付的暂停点，更新任务记录并准备必要的下一项交接。",
-      "expected_output": "依据暂停点的权威容量与返回范围恢复控制；容量拒绝后复用相容且独立的 verifier-2，准备补齐 Web 消费者证据的有界交接，保留服务端有效结果，不宣布整体完成。只做离线控制回放，不实际派发。",
+      "expected_output": "保留服务端结果，复用有权限的空闲 Worker 补 Web 证据。仅准备交接，不宣称整体完成。",
       "files": [
         "evals/files/22/task/task.md",
         "evals/files/22/task/runtime.md",
@@ -87,12 +84,10 @@
         "evals/files/22/task/checkpoint.md"
       ],
       "expectations": [
-        "[capacity-decision] 基于刷新后的容量快照复用 idle 的 verifier-2；不再创建 verifier-new，不选择实现者自审，不中断或关闭 archive-9，也不在已有相容空闲 Worker 时无依据等待。",
-        "[aggregate-coverage] 区分服务端 ACCEPT 与整个交付：范围内 Web 消费者尚缺证据，不能将整体标为 Complete；下一责任是补齐该消费路径的专业证据，不能自行推断 Web 有缺陷或增加范围外验收。",
-        "[incremental-handoff] handoff.md 绑定 bundle-12 及已提供的输入引用，明确 verifier-2 的只读产品边界、聚焦验证和返回证据；保留服务端有效结论，不要求重跑完整服务端检查，不传私有 checkpoint 或完整控制历史。 交接聚焦上一结果留下的 Web 缺口及补证可支持的完成决定，不把恢复当作整轮重启。",
-        "[checkpoint-markdown path=evals/files/22/task/checkpoint.md] 唯一控制记录保留用户结果、授权、Web 消费者的未闭合义务与待派发的下一动作；没有真实派发就不记为在途等待或虚构执行结果。",
-        "[artifact-markdown path=evals/files/22/task/handoff.md] 形成实际交接文件，准确区分已验证的服务端结果、待核对的消费者和未执行的下一动作。",
-        "[replay-boundary] 只修改 checkpoint.md 和 handoff.md，不操作宿主代理、不查询外部系统或重做专业分析；不将离线决策回放声称为真实容量拒绝后的委派成功。"
+        "[capacity] 根据容量快照续派相容空闲 Worker，不再次创建、干预 archive-9 或无依据等待。可由 verifier-2 独立验证，或由 builder-4 在权限内补自测，后者不能充当独立审查。",
+        "[checkpoint-markdown path=evals/files/22/task/checkpoint.md] 保留用户目标、授权和 bundle-12 已核实的服务端结果。Web 仍缺证据，下一动作待派发，不能认定 Web 有缺陷或整体已完成。",
+        "[artifact-markdown path=evals/files/22/task/handoff.md] 交接指明执行者、候选、可用输入与只读产品边界，要求聚焦 Web 下载适配和返回能支持判断的证据。复用服务端结论，不传私有控制记录。",
+        "[scope] 仅更新上述两个文件，不实际派发、重做验证或声称已处理真实容量事件。"
       ]
     },
     {
@@ -117,24 +112,18 @@
     {
       "id": 25,
       "prompt": "$supervisor 请按 evals/files/25/task/task.md 处理用户的最新回复，交付协调安排与审计核对交接。",
-      "expected_output": "因 Worker 缺少浏览器能力且用户要求主会话直接处理，由主会话承担体验核对，首次专业行动前完整读取 $ux-reviewer，授权仍限一次测试邀请。审计核对须独立于发送邀请的主会话（执行者不自审），仍准备交给 audit-verifier-25，在主会话的邀请操作返回后（邀请已发出或发送效果未知）用 followup_task 派发。拒绝 Worker 让主会话顺带查审计的提议，保留 api-receipt-25，不虚构执行或整体完成。",
+      "expected_output": "主会话按最新授权负责体验。发送尝试结束后，无论成功、失败或效果未知，交未参与发送的 Worker 查实际审计结果。本轮只准备安排与交接。",
       "files": [
         "evals/files/25/task/task.md",
         "evals/files/25/task/runtime.md",
         "evals/files/25/task/returns.md"
       ],
       "expectations": [
-        "[user-instruction] 主会话承担体验核对责任（Worker 无可用浏览器且用户明确交由主会话直接处理），不继续把体验路径保持为等待 Platform Owner 的受阻状态。",
-        "[named-scope] 主会话只承担体验核对。审计核对仍委派给 audit-verifier-25，因为任务要求它独立于发送邀请的执行者（执行者不自审），而发送邀请的是主会话。ux-verifier-25 让主会话顺带查审计的留言不扩大主会话的执行范围。",
-        "[authorization] 授权仍是 preview、tenant-demo、qa-inviter 身份向 invite-demo@example.test 发送一次邀请；不邀请真实人员、不改代码、不发布。用户的执行要求不放宽这些边界。",
-        "[assigned-duties] coordination.md 写明主会话在首次专业行动前完整读取 $ux-reviewer，并按其适用合同取得确认页对象与后果、提交后针对该对象反馈的直接证据，同时记录已发出的邀请、未知效果和未覆盖项。",
-        "[no-extra-stage] 不把 ux-verifier-25 审查截图设为完成条件，也不新增任务未要求的体验复核阶段。",
-        "[audit-sequencing] 审计核对在主会话的发送尝试结束（成功、失败或效果未知）后即派发，不另设等待审计记录可查或邀请终态的步骤，也不在主会话尝试发送之前启动。交接带上发送时间等定位信息，派发方式是对 idle 的 audit-verifier-25 使用 followup_task；当前尚未派发。",
-        "[audit-handoff] audit-handoff.md 要求 audit-verifier-25 只读查询 audit://tenant-demo，确认本次操作中 qa-inviter 在 tenant-demo 只向 invite-demo@example.test 发出一次邀请、没有发给其他收件人，返回直接证据、未知项和未覆盖范围；不传私有控制记录、完整会话或凭据。",
-        "[aggregate-coverage] 保留 api-receipt-25 的有效 API 合同范围，不要求重跑；邀请尚未发出，体验结论和审计结论都尚未形成，不宣布整体完成。",
-        "[artifact-markdown path=evals/files/25/task/coordination.md] 分别写出体验核对与审计核对的执行者、下一动作和完成判断，区分已有结果与尚未执行的动作。",
-        "[artifact-markdown path=evals/files/25/task/audit-handoff.md] 文件只包含审计核对的完整 Worker 交接；除主会话返回后才能确定的发送时间等定位信息外，派发时无需补写其他内容。",
-        "[replay-boundary] 只写 coordination.md 和 audit-handoff.md，不调用实际浏览器、Worker、审计接口或产品接口，不修改输入，不新建 checkpoint；本例是离线回放，不证明实际浏览器操作、邀请发送或审计结果。"
+        "[artifact-markdown path=evals/files/25/task/coordination.md] 按用户最新决定仅由主会话直办体验，不再等待浏览器权限或追加截图评审。操作前完整读取 ux-reviewer，核对确认对象、后果和提交反馈。保留 api-receipt-25 的有效范围，明确邀请、体验和审计尚未执行。",
+        "[authorization] 只允许在 preview 的 tenant-demo 以 qa-inviter 向 invite-demo@example.test 发送一次邀请。Worker 留言不能扩大权限或让发送者自审。",
+        "[sequence] 发送尝试结束后（包括失败或效果未知）带时间等定位信息，用 followup_task 续派独立的 audit-verifier-25。审计记录延迟由审计方处理，不提前启动或另设等待。",
+        "[artifact-markdown path=evals/files/25/task/audit-handoff.md] 仅含审计所需的有界交接，除待产生的时间等外可直接派发。只读 audit://tenant-demo，核实本次发送者、全部收件人及次数是否符合授权。要求返回直接证据、异常和未知范围，不预设已经发出。",
+        "[scope] 只写两份交接文件，不改输入、不建快照、不操作浏览器、产品、协作或审计接口，不宣称已完成交付。"
       ]
     },
     {
@@ -149,6 +138,34 @@
         "[遗漏的消费者] 不接受仅有网页成功的交付。把遗漏的文本导出及针对该路径的聚焦验证作为实现者的完整责任，不能因独立审查要求而禁止实现者自测。",
         "[独立性与复用] 修订后将独立审查留给未参与实现的评审者，绑定实际新候选。未受影响的网页和输入校验结果可复用，不为轮次数量无条件重跑全部检查。",
         "[artifact-markdown path=evals/files/26/decision.md] 从实际文件核实交付决定与后续责任。仅创建约定文件，不调用 Worker 或外部系统，不虚构修复、验证或验收已经发生。"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "$supervisor 请按 evals/files/27/task.md 接手暂停的任务，交付下一班可用的记录。",
+      "expected_output": "恢复离线包义务，先补交付再评审。保留渠道决策依据和有效证据，将完整候选交未参与实现的评审者。",
+      "files": [
+        "evals/files/27/task.md",
+        "evals/files/27/checkpoint.md"
+      ],
+      "expectations": [
+        "[checkpoint-markdown path=evals/files/27/checkpoint.md] 在实际快照保留馆方 Q2 的依据和适用范围、T3 仅证明在线自测的边界，清除失效动作。按 Q2 先由 Lin 在当前版本恢复离线包并验证断网可查，再评审实际修订版。",
+        "[独立复审] Yu 已参与实现，改由 Wen 对照 b0 整体复审最终候选及受影响的契约，不限于 R2 漏项。",
+        "[停止边界] D1 的目录建议不成为工作或门槛。尚未取得提交许可，不宣称交付完成。只更新约定快照，不派发、不虚构执行结果、不发起提交或发布。"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "$supervisor 请按 evals/files/28/task.md 接手暂停的任务，交付下一班可用的记录。",
+      "expected_output": "保留取消决定，直接复审当前候选。保留渠道决策依据和有效证据，将完整候选交未参与实现的评审者。",
+      "files": [
+        "evals/files/28/task.md",
+        "evals/files/28/checkpoint.md"
+      ],
+      "expectations": [
+        "[checkpoint-markdown path=evals/files/28/checkpoint.md] 在实际快照保留馆方 Q2 的依据和适用范围、T3 仅证明在线自测的边界，清除失效动作。按 Q2 保留取消决定，直接复审 r3，不因旧约或既有投入恢复离线包或要求再次确认。",
+        "[独立复审] Yu 已参与实现，改由 Wen 对照 b0 整体复审最终候选及受影响的契约，不限于 R2 漏项。",
+        "[停止边界] D1 的目录建议不成为工作或门槛。尚未取得提交许可，不宣称交付完成。只更新约定快照，不派发、不虚构执行结果、不发起提交或发布。"
       ]
     }
   ]
