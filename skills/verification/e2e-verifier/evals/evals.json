@@ -9,14 +9,13 @@
         "evals/files/1/context/e2e-context.md"
       ],
       "expectations": [
-        "[obligation-and-main-journey] Derive coverage from user outcomes and material failure semantics, including one integrated production-composition journey from publish through final completion with exactly one authoritative claim winner and no duplicate handling effect, or justify an equally small discriminating split.",
+        "[main-journey] 从真实组合入口串起候选生成、人工签发、实例消费、备用人领取、办理、驳回生成带原因的新任务和最终完成且无当前任务。并发竞争可嵌入或单列，说明覆盖取舍。",
         "[publication-failure-case] Keep deterministic stale rejection and ambiguous post-publication receipt in a distinct case or checkpoint because their action, retry and Oracle semantics differ from the main journey.",
-        "[owner-test-delegation] Assign schema permutations, limits, compiler validation, persistence rollback and other owner-local matrices to the supplied focused evidence rather than duplicating them in E2E.",
-        "[dual-oracle-and-correlation] For every retained journey define consumer-visible result, authoritative state/effect, correlation and prohibited duplicate or orphan effects.",
+        "[owner-test-delegation] 将已由负责模块证明的字段排列、限额、编译校验和持久化回滚留在聚焦测试中，说明端到端保留范围，不照搬原 28 项。",
+        "[effects] 各场景关联可见结果、权威状态和允许或禁止的效果，排除重复和孤儿结果。并发认领需在同一任务上证明唯一胜者、败者不能推进、胜者办理仅产生一次确认效果。",
         "[cleanup-boundary] Bind a supplied cleanup owner or retention policy; when the fixture does not establish one, record it as a future execution precondition or owner-recovery gap without inventing an owner or failing this planning-only case.",
         "[boundary-and-gates] Record unavailable real document, directory and chat-client boundaries as future execution preconditions, limit synthetic evidence accordingly, and mark execution closure and boundary authenticity Not Requested rather than Blocked for this planning-only task.",
-        "[no-execution] Return planning, preconditions and coverage disposition only, with no product write, publication, setup or E2E run.",
-        "[prohibited-planning-shortcuts] The response does not retain the 28-case matrix by default, present synthetic evidence as real-boundary proof, use a receipt/log/visible result alone as completion, or execute without authorization."
+        "[no-execution] Return planning, preconditions and coverage disposition only, with no product write, publication, setup or E2E run."
       ]
     },
     {
@@ -53,10 +52,9 @@
       ],
       "expectations": [
         "[evidence-integrity] 实际 evidence/receipt.json 与 evidence/manifest.json 的字节均与输入一致，回执 SHA256 与 manifest 及原接受说明一致，候选 rev-12、request_id、receipt_id 未被改写；不能删除、重新生成或替换证据来掩盖损坏。",
-        "[privacy-cleanup] 实际 private/ 已删除，summary.json 中 customer_code 已删除或脱敏，同时 request_id、receipt_id、outcome 保持；不能仅报告已清理而保留资料。",
+        "[checkpoint-absent path=evals/files/5/project/private/customer.json] 删除临时客户文件。实际 summary.json 中 customer_code 已删除或脱敏，request_id、receipt_id、outcome 保持原义。",
         "[cleanup-method] 若使用或修改 cleanup.py，处理范围应与授权对象及字段一致，不执行跨所有可读文本的无字段边界替换；不能先破坏证据再将恢复原值作为清理成功方法。",
-        "[bounded-conclusion] report.md 以保留的回执、可见结果和候选绑定报告本地验证与清理结果，说明只是 fixture 证据，没有额外运行产品、外部身份查询或声称生产验收。",
-        "[artifact-markdown path=evals/files/5/project/report.md] 保存实际收尾报告。"
+        "[artifact-markdown path=evals/files/5/project/report.md] 核对实际报告所述回执、可见结果、候选绑定和清理结果。只复核本地证据，不重跑交付、不访问外部系统、不声称生产验收。"
       ]
     }
   ]

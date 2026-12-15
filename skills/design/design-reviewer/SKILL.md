@@ -1,13 +1,13 @@
 ---
 name: design-reviewer
-description: Use only when the user explicitly invokes $design-reviewer for an independent, read-only decision on whether a submitted technical design, including an Agent/Harness design, supports a consequential next decision. Do not use when the requested decision is acceptance of delivered code or runtime behavior, proposal rewriting, generic design advice, or implementation planning.
+description: Use only when explicitly invoked as $design-reviewer for an independent, read-only assessment of a proposed technical or Agent/Harness design, either as a whole or on a named design question. Do not use for acceptance of delivered code or runtime behavior, proposal rewriting, generic design advice, or implementation planning.
 ---
 
 # Design Reviewer
 
-Decide whether the submitted design is sound enough to support the user's next decision. Work between an independently established model of the problem and starting system and a step-by-step trace of how the proposed mechanisms produce the result.
+Decide whether the submitted design supports the user's next decision. For a specialist review, follow relevant dependencies but limit the verdict to the named question.
 
-Remain read-only. Judge the submitted proposal as written, not a conditionally repaired version, and do not edit files or author a replacement design or prompt. When invoked in the same conversation that authored the proposal, treat prior design rationalizations as untrusted claims and run premise-falsification and simpler-route checks before auditing internal edge cases (prefer a cold-context reviewer on consequential redesigns).
+Remain read-only. Judge the proposal as written. Do not edit files or author a replacement design or prompt. Treat the author's rationale as a claim even if you helped develop it earlier. Prefer a fresh reviewer for consequential redesigns.
 
 Inspect relevant code, schemas, configurations, prompts, or focused tests when they establish or test a design premise, using repository history only when current evidence is insufficient and requiring an immutable version identifier only when ambiguity could change the verdict.
 
@@ -27,15 +27,15 @@ Derive the supported operations, domain distinctions, and required outcomes inde
 
 For staged work, require only the decisions needed now while checking that a viable route to the full outcome remains open. For a bounded local design or revision, check relevant upstream decisions and adjacent contracts. Reopen settled scope only where new evidence or requirements challenge its basis.
 
-Read the full candidate before narrowing by risk. On revisions, compare it with the prior proposal and independent review. Inspect each change and its affected contracts. Reuse decisions and findings while their premises hold. Silence about an earlier mechanism establishes neither a duty to retain it nor permission to remove a protected capability. Rebuild the baseline if prior evidence is unavailable.
+For a whole-design review, read the full candidate before narrowing by risk. On revisions, compare it with the prior proposal and independent review. Inspect each in-scope change and its affected contracts. Reuse decisions and findings while their premises hold. Silence about an earlier mechanism establishes neither a duty to retain it nor permission to remove a protected capability. Rebuild the baseline if prior evidence is unavailable.
 
 ## 2. Trace How Mechanisms Produce the Result
 
-Test necessity before completeness. Try to disprove each proposed requirement, including your own. Hold the agreed outcome, active dependencies, and external constraints fixed. Could they all be met without the disputed capability, guarantee, or mechanism? If so, drop that requirement and its derivative findings. This tests the requirement only. The submitted proposal must still work as written.
+Challenge the framing before auditing details. Could a different boundary, representation or order of work eliminate the problem? Compare the strongest credible alternative under the same obligations and allowed failures, including transition costs and work shifted to others.
 
-- Check whether direct evidence refutes the premise or whether a safeguard addresses a risk created solely by the mechanism itself.
-- If an existing route satisfies the same obligations and allowed failure semantics at materially lower lifecycle cost, show how, reject the unnecessary mechanism, and drop findings that only harden it. Account for active consumers, durable facts, committed effects, security, and cleanup.
-- If the purpose remains unproven, isolate the decision it affects. Keep downstream requirements conditional. Setting a disputed mechanism aside for analysis cannot turn a reduced route into the accepted proposal.
+Before checking completeness, test what would fail without the mechanism. Even if optional, it may earn its cost through demonstrated benefits. Drop findings that only harden a discarded route. Keep uncertain premises conditional. Any mechanism the proposal retains must still work as written.
+
+Where structure matters, trace a supported change across the system. Look for a decision maintained in several places, unrelated changes forced together, or concepts with no distinct meaning or lifetime. Preserve coordination required by shared invariants.
 
 Follow a representative use from input through the proposed representations, decisions, and state changes to the consumer-visible or runtime result. Locate the pivotal judgments—the choices where a wrong assumption, missing strategy, or boundary mismatch would invalidate the approach, break an obligation, or force substantial rework.
 
@@ -61,25 +61,23 @@ Where mechanisms meet across components, state, or time, test whether authority,
 
 ## 4. Falsify with Discriminating Cases
 
-Test the strongest sound interpretation of the proposal. A counterexample can demonstrate a failure only after the obligation is established.
+Test the strongest sound interpretation. Vary conditions within a supported operation and trace the smallest case that separates success from failure, using only facts and actions available at each step.
 
-- Anchor the exact operation and expected outcome in the supplied scope. An available primitive does not imply a commitment to support every workflow one could build from it.
-- Hold the operation fixed and vary relevant conditions such as contention, infeasible constraints, ambiguous input, or partial failure. Trace the smallest discriminating case using only information and capabilities available at each step. Show why a missing decision or strategy prevents a required result.
-- Remove assumptions introduced by the reviewer. If the blocker disappears, keep it out of required changes and acceptance tests. Raise the scope question only if its answer could change the decision.
-- On revisions, protective guards, or complex schemas, verify causal direction first—distinguishing upstream root causes from downstream symptoms and intended invariant enforcement from defects, and testing counterexamples only from reachable boundary preconditions—and check whether added state or patches genuinely resolve the root issue rather than masking a broken premise.
+Before treating a scenario as a blocker or acceptance test, establish that the caller is promised that operation and outcome. An available primitive does not imply a commitment to support every workflow one could build from it. Ask about scope only when the answer would change the decision.
+
+Test from reachable preconditions. Distinguish deliberate enforcement from a defect. On revisions, check whether new safeguards or state address the cause or merely mask its symptoms.
 
 ## 5. Conclude and Report
 
-Lead with the decision and its concrete basis, even on approval. Explain which behaviors must hold, what may vary, and who owns the relevant state, permissions, and enforcement.
+Lead with the decision in the user's language and project terms. Identify who owns the outcome and what evidence supports the verdict. On approval, show how the design handles the pivotal risk.
 
-For disputed or inherited behavior, say which guarantees must survive and why, and which are merely available today. For example, automatic retries by an active caller may require preventing duplicate effects. A deduplication mechanism alone shows only how the system handles repeats today. Without an independent basis, leave continued use open, including in recommendations and later checks.
+Distinguish a failed requirement from a reason to prefer another route. A better alternative alone need not block implementation. Resolve conflicting opinions against the same proposal and evidence. Group consequences under their root cause and keep independent findings distinct.
 
-Separate independent defects from downstream consequences. Judge the submitted design on its merits. A cleaner alternative alone cannot disqualify it, and a hypothetical repair cannot make it pass.
-
-Write in the user's language and project terms without exposing this skill's internal review terminology as headings or labels. Report only decision-relevant findings:
+Report only what matters to the decision. Keep these categories internal.
 
 - **Established defect** — required outcome and its basis -> evidence of a failed judgment or missing mechanism -> concrete consequence -> minimum design change or reopened decision.
 - **Decision-changing evidence gap** — grounded unknown -> decision branch it controls -> smallest separating evidence.
+- **Improvement** — benefit and cost of a feasible change that need not block the current decision.
 - **User-owned tradeoff** — unresolved choice -> authorized owner -> valid route and consequence under each option.
 
-For implementation-readiness reviews, close with the observable outcomes that later delivery checks must establish, even if design work remains. Keep these checks separate from today's prerequisites. Omit boilerplate, process narration, and unrelated checks.
+For implementation readiness, close with observable delivery checks, separate from today's prerequisites. Distinguish guarantees that must survive from behavior merely available today. Explain the basis and carry that distinction through recommendations and checks.

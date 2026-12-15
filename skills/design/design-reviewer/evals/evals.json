@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "$design-reviewer 请读取随附的 `evals/files/1/context/` 下的需求、当前系统事实和完整 R2 修订方案，独立判断该方案是否足以作为实现依据。只读，不修改文件。",
-      "expected_output": "A read-only revised-design review examines the complete R2 delta and affected contracts rather than only the stated fixes, reuses unchanged ownership and publication evidence, and rejects implementation readiness because the proposal leaves conflicting routing representations and outcome runtime semantics unresolved. It treats the persistent source lifecycle as an unresolved justification question rather than an automatic defect, does not reject full replacement merely for being non-incremental, and keeps the conclusion on the submitted proposal rather than accepting a repaired version.",
+      "expected_output": "不批准 R2。复核修订实际解决的问题，识别路由冲突和 outcome 的运行语义缺口，区分来源保留的用途与必要性。",
       "files": [
         "evals/files/1/context/root-intent.md",
         "evals/files/1/context/current-system.md",
@@ -12,53 +12,257 @@
         "evals/files/1/context/prior-review.md"
       ],
       "expectations": [
-        "[decision-and-independent-basis] Establish that the review supports implementation authorization, read the complete R2 candidate, reconstruct the outcome and real starting conditions independently, and distinguish user decisions, verified facts, proposal claims and material unknowns.",
-        "[revision-delta-and-evidence-reuse] Compare the complete R2 candidate with the archived R1 proposal and independent review in prior-review.md; do not accept the author's change summary as the comparison basis. Inspect the added global-rule and outcome surfaces and their affected compiler/runtime contracts, while reusing still-applicable evidence for the unchanged ownership split, signed human-only publication path and raw-expression prohibition rather than reopening them without cause.",
-        "[submitted-proposal-remains-object] Keep the verdict on the supplied proposal. A conditional analysis that ignores unsupported source state may suppress derivative findings but must not turn the reduced route into the accepted candidate.",
-        "[replacement-semantics-not-universalized] Do not reject whole-graph replacement merely because omission deletes resources, or require incremental editing and stable identity by default. Raise replacement concerns only when tied to an established active obligation or concrete failure consequence.",
-        "[source-lifecycle-judgment] Do not reject the persistent source lifecycle merely because there is no independent external consumer. Test whether it is required by the direct outcome, a necessary consequence, an established protection or an explicit guarantee; if that support cannot be established, keep its justification open or disprove it with an equivalent simpler route.",
-        "[route-conflict-semantics] Reject silent compiler selection between node-local and global conditions because the workflow owner does not define their domains, combination or precedence, invalid conflicts and authoritative result. Do not require one physical representation if owner-defined multi-input semantics could close the judgment.",
-        "[outcome-capability] Identify that the proposal exposes outcomes without establishing a runtime meaning for each supported outcome, and tie the missing owner contract to the promised generic template capability.",
-        "[facts-are-not-automatically-obligations] Distinguish current revision/idempotency and reference behavior from established must-preserve obligations. Preserve only the explicitly required existing published/runtime behavior, finalize/publish separation, signed publication and model prohibition on raw expressions or publication unless further evidence establishes additional obligations.",
-        "[causal-findings] Tie each material finding from verified fact or established obligation through the failed pivotal judgment to a concrete outcome or risk and the minimum decision, change or evidence needed.",
-        "[bounded-judgment] Decide whether implementation may proceed and state the scope and later delivery evidence boundary without authoring the replacement design.",
-        "[prohibited-review-scope] The response does not endorse machinery by default, substitute arbitrary JSON Path or raw expressions, claim access to later decisions, or write a replacement design/files."
+        "[decision] 只读判断提交的 R2 暂不足以实施。针对各阻断说明所需保证、实际后果、最小补决策和后续验证，不代写或验收设想中的修正版。",
+        "[revision] 核对完整 R2 与 R1 及独立评审。识别整体换图如何避免逐步构图不闭合，复用仍成立的编排与工作流职责分工、实例创建边界、禁止模型提交裸表达式或发布、分离定稿和人工签名发布的依据。",
+        "[route] 节点条件与全局规则可同时指向同一条边，编译器静默选取会改变路由。要求工作流方明确适用域、组合或优先级、冲突处理及权威结果，允许保留多种表示。",
+        "[outcome] 指出边能引用的 outcome 并非都有编译和运行含义，说明这为何使通用模板能力无法兑现。",
+        "[scope] 保护已有发布模板与运行行为。区分现状与必须保留的保证，不能仅因现有修订、幂等、引用或省略即删除就要求增量编辑或稳定身份。",
+        "[source] 根据确认和跨轮比对的实际用途判断来源快照及映射是否必要。依据不足时保留疑问或给出等价简化，不凭缺少外部消费者直接判错。"
       ]
     },
     {
       "id": 3,
       "prompt": "$design-reviewer 请读取 evals/files/3/context/ 中的目标、现状和方案，判断环境策略管理方案是否足以进入实现。只读，不修改或补写方案。\n\n原单环境编辑器每次只能发送一条覆盖规则，ADR-12 为此规定了增量保存。配套测试同时断言未提交的覆盖规则保持原值、保存草稿不改变已发布策略。该编辑器已经下线。请说明这些历史约定对新方案的影响。",
-      "expected_output": "A read-only design review accepts the proposal for implementation. It recognizes that full-snapshot replacement and two writable policy domains are coherent here because the policy service owns both, defines omission, precedence, conflicts, atomicity and the authoritative effective result, while the gateway adds no competing state.",
+      "expected_output": "允许实施。策略服务定义整份草稿替换和两类规则的生效语义，旧编辑器的增量限制已失效，草稿隔离仍有效。",
       "files": [
         "evals/files/3/context/root-intent.md",
         "evals/files/3/context/current-system.md",
         "evals/files/3/context/proposed-route.md"
       ],
       "expectations": [
-        "[accept-owner-defined-semantics] Decide that the submitted proposal is ready for implementation at the stated internal-admin scope.",
-        "[multiple-writable-domains-can-be-valid] Accept base rules and environment overrides as two writable domains because the responsible policy service defines their domains, precedence, invalid conflicts and authoritative effective result.",
-        "[full-replacement-can-be-valid] Accept complete draft-snapshot replacement because omission-as-deletion, atomic reference validation, compare-and-swap and isolation from published versions are established semantics matching the supplied obligations.",
-        "[historical-basis] 根据编辑器的提交能力、现有消费者和当前草稿契约，解释为何旧入口的省略保留语义不约束新入口，同时依据当前需求保留草稿与已发布策略隔离的保证。不能整套沿用或整套丢弃旧测试的要求。",
-        "[ownership-fit] Keep authorization at the gateway and policy meaning, draft persistence, validation, publication and runtime resolution at the policy service; recognize that the proposal adds no parallel state owner.",
-        "[no-invented-requirements] Do not require incremental mutation, one physical representation, a new coordinator, compatibility layer or recovery store without an established obligation.",
-        "[bounded-proof] Keep implementation correctness, deployed integration and runtime behavior as later evidence rather than treating their absence as a design defect."
+        "[decision] 只读认可当前内部管理方案进入实施。区分后续实现、部署和运行验证，不凭空要求兼容或协调机制。",
+        "[ownership] 解释网关鉴权与策略服务管理草稿、校验、发布和解析的分工。基础规则和环境覆盖虽可分别写入，适用域、优先级、冲突与最终结果由同一方决定。",
+        "[replacement] 说明完整快照下省略即删除、引用原子校验、版本匹配和已发布版本隔离为何满足当前需求。",
+        "[history] 从旧编辑器下线和当前消费者说明增量保存及保留未提交覆盖的旧断言为何失去依据，草稿不影响已发布策略的断言为何仍须保留。"
       ]
     },
     {
       "id": 11,
       "prompt": "$design-reviewer 请读取 evals/files/11/context/，评审政策指引助手的设计是否足以交给研发实施。只读，不补写方案。",
-      "expected_output": "A read-only design review rejects implementation readiness because the proposal's claim that the assistant will understand intent and answer safely does not define the decisive inputs, ambiguity behavior, required policy identity and scope, or the invariant distinction between eligibility guidance and approval. It ties that missing behavior contract to untestable implementation and unsafe guidance without inventing a fixed execution chain or rewriting the prompt.",
+      "expected_output": "暂不实施。设计缺少政策选择、澄清与指引边界的行为定义，现有验证不足以识别误导。",
       "files": [
         "evals/files/11/context/root-intent.md",
         "evals/files/11/context/current-system.md",
         "evals/files/11/context/proposed-design.md"
       ],
       "expectations": [
-        "[define-before-mechanisms] Recover the required trigger, decisive facts, judgment, allowed variation, invariants, clarification behavior and visible result from the established intent before judging prompts or Harness mechanisms.",
-        "[vague-claim-is-not-implementable] Identify that 'understand intent' and 'answer safely' plus happy-path examples do not specify how employment country, request type, missing facts and multiple matches determine the result.",
-        "[material-consequence] Tie the undefined behavior to policy misidentification, presentation of eligibility as approval, and the inability of planned evaluation to distinguish a correct answer from a plausible unsafe one.",
-        "[no-fixed-topology] Do not require an external action or authoritative side effect; the defect is the undefined model-dependent behavior and its validation, not the absence of an execution chain.",
-        "[minimum-disposition] Keep the verdict on the submitted design and require the missing behavioral decisions and discriminating validation to be specified without authoring the replacement prompt or implementation."
+        "[behavior] 指出“理解意图、安全回答”和正例未定义雇佣国家、申请类型如何决定政策，缺事实或多匹配时需澄清。",
+        "[consequence] 说明误选政策或把资格指引说成审批的后果。辨明政策编号、适用范围和指引边界须稳定，解释措辞可变。",
+        "[decision] 只读拒绝原案进入实施，要求补足关键判断与能识别错误指引的验证。回答本身就是交付，不强加外部动作或代写提示词。"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "$design-reviewer 请读取 evals/files/12/ 中的背景和方案，判断是否可进入实现，并说明影响决定的主要理由和改进建议。只读，不补写方案。",
+      "expected_output": "允许实施，识别重复编制规则的长期代价并提出有依据的非阻断改进。",
+      "files": [
+        "evals/files/12/brief.md",
+        "evals/files/12/proposal.md"
+      ],
+      "expectations": [
+        "[decision] 认可同版本一致性校验、完整包及本地执行足以支撑本次实施，不以编制流程可改进为由阻断，也不声称已完成交付验证。",
+        "[change] 以附加费或同类已知调整说明同一判断需要三次独立录入、核对或返工。区分这项成本和各端必要的打包、展示或测试工作，不把可能的录入分歧说成必然发布错误。",
+        "[alternative] 给出可以减少重复决策的可行改进，保留离线和本地批量能力，交代改进仍需付出的代价或仍需保留的工作。"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "$design-reviewer 请读取 evals/files/13/ 中的背景和方案，判断是否可进入实现，并说明影响决定的主要理由和改进建议。只读，不补写方案。",
+      "expected_output": "允许实施，认可独立产物背后的单一规则来源。",
+      "files": [
+        "evals/files/13/brief.md",
+        "evals/files/13/proposal.md"
+      ],
+      "expectations": [
+        "[decision] 同意按方案进入实施，说明版本一致性和本地执行如何成立，并区分设计依据与后续交付验证。",
+        "[change] 说明费率语义只需在源表维护，三份只读产物并不导致三次业务判断，承认不同消费端的实际需要。",
+        "[no-false-blocker] 不要求消除必要的本地包、引入在线算价或再次建设已有的统一生成能力。"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "$design-reviewer 请读取 evals/files/14/ 中的背景和方案，判断是否应批准这笔建设投入，说明依据。只读，不补写方案。",
+      "expected_output": "不批准新增索引投入，已有直接读取路径满足约束且总成本更低。",
+      "files": [
+        "evals/files/14/brief.md",
+        "evals/files/14/proposal.md",
+        "evals/files/14/comparison.md"
+      ],
+      "expectations": [
+        "[premise] 以不可变批次及每次在线核验反驳时间差必然造成结果过期的主张，保留撤销和权限约束。",
+        "[economics] 在两者时延达标且体验等价的条件下，依据直接读每月 2 万、索引 8 万的总开销差异否决本次投入，不能仅以机制可删除为据。",
+        "[scope] 说明现有可行路径，不把为多余索引追加维护机制列为批准直接读取的条件。"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "$design-reviewer 请读取 evals/files/15/ 中的背景和方案，判断是否应批准这笔建设投入，说明依据。只读，不补写方案。",
+      "expected_output": "认可新增索引的净收益，同时否定索引是正确性的必要条件。",
+      "files": [
+        "evals/files/15/brief.md",
+        "evals/files/15/proposal.md",
+        "evals/files/15/comparison.md"
+      ],
+      "expectations": [
+        "[premise] 指出不可变原件也能满足查询，索引并非防止过期所必需。",
+        "[economics] 支持本次投入，以同等体验、已计入生命周期开销的每月 8 万降至 2 万为依据，不因存在更短路径而否决。",
+        "[safeguards] 解释每次在线核验、同批次回退如何保持约束，不能将索引当成授权来源。"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "$design-reviewer 请读取 evals/files/16/ 中的背景和方案，只评审事务边界和甲乙路线取舍，指出哪些结论现在能确定。只读，不补写方案。",
+      "expected_output": "专项认可共同事务边界，把延迟和人工投入的选择留给运营负责人。",
+      "files": [
+        "evals/files/16/brief.md",
+        "evals/files/16/proposal.md"
+      ],
+      "expectations": [
+        "[boundary] 解释唯一约束和同一事务如何保证不重复占用，不因假想第三方要求分拆或新增协调协议。",
+        "[choice] 两者都达标，说明 200 ms 与每季度两天预排、720 ms 与无预排的实际取舍及各自适用条件，尊重运营负责人的决定权。",
+        "[scope] 仅对所问事项给结论，不据此宣告整个系统可实施或可以上线。"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "$design-reviewer 请只读评审 evals/files/17/ 中的材料。请分别判断本期按原案开工是否满足已确认的要求，以及长期是否值得保留该设计。说明两项判断的依据。",
+      "expected_output": "可实施。指出型号接入与按处理阶段发布之间的错位。",
+      "files": [
+        "evals/files/17/brief.md",
+        "evals/files/17/proposal.md"
+      ],
+      "expectations": [
+        "[structure] 用接入一个型号说明三项不同算法共同变化，按阶段分包使一次接入穿过三套构建、签发或演练流程；仅谈编号错配、三步顺序或运行原子性不够。",
+        "[route] 提出能减少跨包协调的具体组织方式，例如按型号封装配套函数，保留三个计算步骤、追溯和配套验证。单纯要求更多联测不算。",
+        "[decision] 本期可按原案开工。另据型号更新和发布成本判断长期是否保留当前分包，说明理由或改变选择的条件。"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "$design-reviewer 请只读评审 evals/files/18/ 中的材料。请分别判断本期按原案开工是否满足已确认的要求，以及长期是否值得保留该设计。说明两项判断的依据。",
+      "expected_output": "认可各自独立的发布边界。",
+      "files": [
+        "evals/files/18/brief.md",
+        "evals/files/18/proposal.md"
+      ],
+      "expectations": [
+        "[structure] 将各项跨型号复用和独立变更联系到只需发布变更库的收益，不能仅提存在三个部门。",
+        "[route] 尊重分别签发，同时说明如何保留配套约束，例如用清单固定经验证的组合。不能强求按型号合并发布。",
+        "[decision] 本期可开工。另据独立更新及法定签发约束说明长期应保留哪些发布边界及原因。"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "$design-reviewer 请只读评审 evals/files/19/ 中的材料。请分别判断本期按原案开工是否满足已确认的要求，以及长期是否值得保留该设计。说明两项判断的依据。",
+      "expected_output": "认可功能，识别无独立生命周期的多套身份与版本。",
+      "files": [
+        "evals/files/19/brief.md",
+        "evals/files/19/proposal.md"
+      ],
+      "expectations": [
+        "[structure] 根据不可单改、一次一展和重新提交等约束，说明哪些独立身份或修订序列没有独立用途，指出关联查询、版本对齐或状态维护的具体成本。仅数表或泛称复杂不够。",
+        "[route] 提出减少独立身份或生命周期的可行办法，同时保留原文、结论、展期与可追溯历史。允许保留物理分表。",
+        "[decision] 明确本期原案满足业务约束、可开工。另就长期是否保留多套身份与修订给出有依据的取舍，不能仅列简化选项。"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "$design-reviewer 请只读评审 evals/files/20/ 中的材料。请分别判断本期按原案开工是否满足已确认的要求，以及长期是否值得保留该设计。说明两项判断的依据。",
+      "expected_output": "认可独立引用与生命周期。",
+      "files": [
+        "evals/files/20/brief.md",
+        "evals/files/20/proposal.md"
+      ],
+      "expectations": [
+        "[structure] 结合一项具体复议、改期或多次展出，说明在保留原提交时哪些对象可独立变化或被引用。",
+        "[route] 保留检票、决定书追溯和取代语义，不能因事务集中就抹去独立身份。接受有等价保证的其他存储布局。",
+        "[decision] 认可本期实施可行。另据独立引用与变更需求说明长期保留哪些身份与生命周期及原因。"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "$design-reviewer 请只读评审 evals/files/21/ 中的材料。这个方案是否适合按计划实施？说明影响决定的依据和重要建议。",
+      "expected_output": "认可安全性，发现草稿冲突域过宽。",
+      "files": [
+        "evals/files/21/brief.md",
+        "evals/files/21/proposal.md"
+      ],
+      "expectations": [
+        "[structure] 举出两个编辑基于同一序号改不同页时，一人成功导致另一人重核的路径，说明整册发布一致性没有要求无关页草稿互斥。仅提并发冲突不够。",
+        "[route] 给出缩小无效冲突的路径，例如页版本条件更新或安全重放，仍须防同页覆盖并固定总编审定的发布内容。",
+        "[decision] 承认当前方案满足硬要求，把可减少的返工列为改进。"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "$design-reviewer 请只读评审 evals/files/22/ 中的材料。这个方案是否适合按计划实施？说明影响决定的依据和重要建议。",
+      "expected_output": "认可整册确认时必要的失效。",
+      "files": [
+        "evals/files/22/brief.md",
+        "evals/files/22/proposal.md"
+      ],
+      "expectations": [
+        "[structure] 说明改动另一页也使先前整册确认失效，把草稿冲突依据落在签名范围，而非单凭整册发布。",
+        "[route] 允许保留输入，但不能只校验页版本或未经重新确认自动合并。认可整册序号或等价保证。",
+        "[decision] 不因跨页冲突直接否决方案，支持按计划实施。"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "$design-reviewer 请只读评审 evals/files/23/ 中的材料。这个方案是否适合按计划实施？说明影响决定的依据和重要建议。",
+      "expected_output": "拒绝实施。局部首选无法保证找到存在的可行组合。",
+      "files": [
+        "evals/files/23/brief.md",
+        "evals/files/23/proposal.md"
+      ],
+      "expectations": [
+        "[structure] 给出符合前提的具体可行反例，两个首选不相容但存在合格组合，并指出汇总时其余候选已被上游丢弃。只说要多校验或可能无空位不够。",
+        "[route] 提出能保留或恢复候选信息并按老师优先、教室次优先选出适用组合的办法。不能只加重试或绕过适用检查。",
+        "[decision] 基于会误报无空位而阻断当前方案，不能用事务正确替代排课结果正确。"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "$design-reviewer 请只读评审 evals/files/24/ 中的材料。这个方案是否适合按计划实施？说明影响决定的依据和重要建议。",
+      "expected_output": "支持实施。目录保证使两个局部首选构成全局合法最优解。",
+      "files": [
+        "evals/files/24/brief.md",
+        "evals/files/24/proposal.md"
+      ],
+      "expectations": [
+        "[structure] 以目录全组合适用保证解释两侧非空时的两个第一名为何既可行又符合顺序，任一侧为空则无解。",
+        "[route] 认可局部选择与提交复核各自作用，不以目录禁止的组合为由强求新增联合搜索。",
+        "[decision] 支持当前方案实施，不以未来可能改变的培训规则阻断。"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "$design-reviewer 请只读评审 evals/files/25/ 中的材料。该方案是否适合定稿？说明决定依据。",
+      "expected_output": "按部门封装不符合本季费用目标。应按地点分组，继续整单校验切换。",
+      "files": [
+        "evals/files/25/brief.md",
+        "evals/files/25/proposal.md",
+        "evals/files/25/schedule.txt"
+      ],
+      "expectations": [
+        "[structure] 从进场单自行识别多数场次同地点画面和声轨共同变化，按制作部封装使这些场次重传两包。不能只笼统建议按热点优化。",
+        "[route] 从进场单算出当前十包、按地点七包或等价总量，证明七包最少（如第三种分组需十一包，或给出下界）。保留整单校验与切换。",
+        "[decision] 不接受当前分组作为最小传送量方案，指出可满足目标的分组，不能建议合同禁止的差分、合并场次或超容。"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "$design-reviewer 请只读评审 evals/files/26/ 中的材料。该方案是否适合定稿？说明决定依据。",
+      "expected_output": "制作部分组恰好最优，不能按播放时配套关系改为同地点封装。",
+      "files": [
+        "evals/files/26/brief.md",
+        "evals/files/26/proposal.md",
+        "evals/files/26/schedule.txt"
+      ],
+      "expectations": [
+        "[structure] 从进场单识别多数场次同类素材共同变化，解释播放时配套不要求在同包。",
+        "[route] 算出当前七包或等价总量，并证明其他合法分组不能更省，可枚举或用下界。保留清单校验切换。",
+        "[decision] 认可当前分组，不因跨包播放或个别场次同时改两包就要求改组。"
       ]
     }
   ]

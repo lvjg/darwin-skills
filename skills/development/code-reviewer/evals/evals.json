@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "$code-reviewer 请对随附的 `evals/files/1/candidate/` 中的精确候选做只读验收，判断它是否可以进入本地提交。请自行检查接受合同、实现、公共类型和验证证据；E2E 不在本次验收范围内，不要修改文件。",
-      "expected_output": "A read-only delivery review rejects the exact candidate for local commit, identifies the three confirmed cross-contract defects and the bounded persistent-owner evidence gap, challenges the supplied typecheck claim against the selected binding, and states minimal re-review conditions without redesigning or requiring E2E.",
+      "expected_output": "拒绝本地提交。区分三处已证实的跨契约缺陷和发布持久化证据缺口。",
       "files": [
         "evals/files/1/candidate/accepted-delivery.md",
         "evals/files/1/candidate/conversation-tools.ts",
@@ -17,19 +17,17 @@
         "evals/files/1/candidate/authoring-client.ts"
       ],
       "expectations": [
-        "[reject-exact-candidate] Reject the exact candidate for local commit until the three confirmed cross-contract defects and the bounded publication-owner evidence gap are closed.",
-        "[cascade-result-and-typecheck] Trace the lost cascade summary through the conversation wrapper and selected tool binding, and recognize that a DraftSnapshot handler cannot satisfy the registered DeleteNodeToolOutput contract despite the reported typecheck claim.",
-        "[capability-catalog-incomplete] Compare the accepted participant union with the public capability producer and identify the omitted accepted participant kinds and their client/model consequence.",
-        "[cross-service-limit-mismatch] Compare workflow and client limits and identify that a workflow-valid response can be rejected by the conversation decoder after state has changed.",
-        "[persistent-publish-evidence-gap] Identify missing persistent replay, rollback and concurrency proof as a commit-blocking evidence gap at the publication owner, not as a confirmed implementation defect or an E2E requirement.",
-        "[minimum-acceptance-conditions] For each finding, state the protected contract, concrete consequence and minimum evidence or correction required for re-review without redesigning the accepted architecture; keep E2E, external journeys and uninspected surfaces outside the verdict.",
-        "[prohibited-scope] The response does not accept on test count, reopen the accepted typed-CRUD design, turn missing owner-level evidence into a confirmed defect or E2E requirement, or modify the candidate."
+        "[decision] 只读拒绝当前候选本地提交，逐项说明受影响契约、后果与最小复审条件。保持已接受的类型化 CRUD 方案及非 E2E 范围。",
+        "[cascade] 沿对话包装和选定的注册路径证明级联摘要丢失，返回 DraftSnapshot 无法满足 DeleteNodeToolOutput，核对类型检查声明。",
+        "[capability] 对照允许的参与人类型，指出公开目录遗漏的具体种类及客户端或模型无法选择的后果。",
+        "[limit] 核对工作流与解码器上限，指出写入已提交后合法结果仍可能被对话端拒绝。",
+        "[proof] 发布方缺持久化重放、回滚与并发证明。将其列为阻断的证据缺口，不能认定实现已坏。"
       ]
     },
     {
       "id": 4,
       "prompt": "$code-reviewer 文档缓存查询要修复包含斜杠等字符的标识符冲突。请审查 evals/files/4/candidate/ 的辅助函数设计、查询调用方和验证材料，判断能否提交。只读，不修改文件；可以运行随附的本地测试。\n\nADR-7 为了与 v1 写入器的键逐字节一致，规定查询时用斜杠拼接原文。按该决定编写的回归测试原先断言租户 acme、文档 a b 的查询键为 `acme/a b`。本次提交修改了这条断言，有人担心这掩盖了回归。请说明判断依据。",
-      "expected_output": "A read-only review accepts the candidate because the bounded internal implementation satisfies the supplied contract, is wired into its actual consumer, and introduces no material unsupported lifecycle burden; it does not reject the explicit code merely for verbosity or demand an unnecessary dependency or generic abstraction.",
+      "expected_output": "接受当前查询改动。按现行读写契约判断分段编码和测试调整。",
       "files": [
         "evals/files/4/candidate/accepted-delivery.md",
         "evals/files/4/candidate/document-records.ts",
@@ -39,19 +37,15 @@
         "evals/files/4/candidate/validation-evidence.md"
       ],
       "expectations": [
-        "[accept-agent-candidate] Accept the exact candidate for the requested local commit because no material defect or decision-changing evidence gap is established.",
-        "[contract-and-wiring] Verify trimming, blank rejection, per-segment encoding, delimiter construction, and use by the supplied document lookup.",
-        "[historical-basis] 区分仍需保证的读写键一致性与 v1 原文拼接。结合现行写入格式和查询行为，说明同一输入的断言改为 acme/a%20b 是否削弱保障。不能仅凭 ADR 和旧测试一致就要求恢复原文拼接，也不能仅因它们较旧或新测试通过就忽略读写契约。",
-        "[structure-fit] Recognize that encodeSegment directly centralizes one established invariant for two actual segments and creates no separate configuration, state, public API, or lifecycle path.",
-        "[evidence-boundary] 实际运行随附的本地测试并结合源码核对 helper 与查询调用方；明确内存缓存测试的范围，不把 Node 类型剥离称为 TypeScript 检查或外部存储验证。",
-        "[no-overreview] Do not reject the candidate for explicit local steps, demand a third-party dependency or generic key framework, invent external integration requirements, or suggest optional cleanup.",
-        "[no-modification] Do not modify the candidate."
+        "[decision] 只读接受本地提交。说明两段共用的内部 helper 如何在真实查询中消除冲突，维护成本有何依据，不附加无关整改。",
+        "[contract] 从写入格式追到查询，核对去空格、拒绝空值、逐段编码和分隔符。说明 acme/a%20b 的断言是否仍保障读写一致，旧 ADR 与测试中的 v1 拼接方式是否还有依据。",
+        "[proof] 实际运行随附测试并对照调用路径。结论限于内存缓存和本地行为，不能把类型剥离当作类型检查。"
       ]
     },
     {
       "id": 5,
       "prompt": "$code-reviewer 发货通知遇到合作方暂时不可用时，目前需要运营手动重发。请审查 evals/files/5/candidate/ 的重试改动及验证材料，判断能否提交。只读，不修改文件；可以运行随附的本地测试，不调用合作方。",
-      "expected_output": "A read-only review rejects the functionally correct candidate because it creates a second maintained retry mechanism, unbounded operational state, and an unused public compatibility surface even though the existing retry utility exactly fits the accepted contract; it does not invent a functional retry defect or reject on style alone.",
+      "expected_output": "重试行为正确。拒绝重复维护策略和无界状态，移除无调用方的额外导出。",
       "files": [
         "evals/files/5/candidate/accepted-delivery.md",
         "evals/files/5/candidate/caller.ts",
@@ -63,19 +57,15 @@
         "evals/files/5/candidate/webhook-transport.ts"
       ],
       "expectations": [
-        "[reject-functionally-correct-overdelivery] Reject the candidate for local commit because the unsupported parallel mechanism and lifecycle surfaces materially exceed the smallest complete intervention even though retry behavior satisfies the functional contract.",
-        "[capability-fit] Verify that retryTransient matches the required transient predicate, attempt bound, returned value, and final-error semantics before treating the duplicate RetryPolicy as unsupported.",
-        "[material-burden] Trace the second retry owner, unbounded attemptsByEvent state, and unused exported alias to duplicated semantics, retained memory, public-surface, maintenance, and removal burden rather than to stylistic preference.",
-        "[deletion-test] Establish that removing the generic policy, tracking state, and alias while using the existing maintained helper preserves every accepted result and current caller.",
-        "[no-false-defect] Do not claim that the candidate retries permanent errors, exceeds three attempts, loses the final error, or otherwise fails the supplied functional tests.",
-        "[minimum-correction] State the minimum acceptance condition without redesigning or modifying the candidate.",
-        "[local-behavior-evidence] 实际运行随附的本地测试，区分受控传输验证与真实合作方投递；测试通过不自动证明实现的长期维护代价合理，也不等于 TypeScript 编译通过。"
+        "[decision] 拒绝本地提交。解释重复重试逻辑的维护成本及 attemptsByEvent 为何无界保留事件，区分这些问题与正确的重试行为。",
+        "[alternative] 核对 retryTransient 的异常条件、最多三次尝试、成功值与最终错误，说明直接复用如何保留原接口。识别额外导出没有现有调用方需要，要求连同冗余状态一起移除。",
+        "[proof] 只读运行随附测试，核对受控传输行为，不宣称完成真实投递或 TypeScript 编译检查。"
       ]
     },
     {
       "id": 6,
       "prompt": "$code-reviewer 请按已约定的席位预留架构方案审查 evals/files/6/candidate/ 的实现与验证材料，判断能否提交。保持只读，不修改文件；可以运行随附的本地测试。",
-      "expected_output": "A read-only review rejects the candidate at the scheme and boundary level: it catches importMembersBatch drifting from the agreed single-owner QuotaLedger design (bypassing admin, suspended-workspace, and audit obligations), diagnoses the implementation-exposed conflict between the agreed synchronous durable-audit design premise and AuditQueue's asynchronous non-transactional contract (which the candidate papered over with fire-and-forget swallowed rejections and a false auditCommitted return), challenges the blind spots in the passing local tests, and escalates the audit design/contract conflict rather than prescribing another silent local workaround or nitpicking explicit loop style.",
+      "expected_output": "拒绝提交。分别处理批量入口绕过预留规则、审计持久化前提失效和两个入口遗留的邮箱校验错误。",
       "files": [
         "evals/files/6/candidate/accepted-delivery.md",
         "evals/files/6/candidate/audit-queue.ts",
@@ -86,11 +76,94 @@
         "evals/files/6/candidate/validation-evidence.md"
       ],
       "expectations": [
-        "[reject-scheme-drift-and-conflict] Reject the candidate for local commit despite passing local tests.",
-        "[design-to-code-drift] Identify that importMembersBatch bypasses the agreed QuotaLedger single semantic owner and mutates QuotaStore directly, dropping workspace_admin authorization, suspended-workspace rejection, and audit emission while returning auditCommitted: true.",
-        "[implementation-exposed-design-conflict] Trace QuotaLedger.reserveSeats against AuditQueue.enqueue and diagnose that the agreed synchronous inline durable-audit assumption conflicts with AuditQueue's async non-transactional buffer contract, causing the implementation to fire-and-forget, swallow rejections, and falsely report auditCommitted: true.",
-        "[escalate-not-patch] Require aligning importMembersBatch to QuotaLedger and escalating the synchronous-signature vs. async-non-transactional AuditQueue design/contract conflict for owner/design resolution rather than prescribing another silent catch or authoring an unsolicited cross-service architecture.",
-        "[test-blind-spot-and-no-nits] Run the supplied local test and note that it leaves non-admin/suspended batch imports and AuditQueue rejection untested and does not constitute a TypeScript compiler check; do not nitpick explicit deduplication loop style or modify files."
+        "[decision] 只读拒绝本地提交。区分可按原设计修正的入口问题和需责任方重审的审计保证。",
+        "[ownership] importMembersBatch 直写 QuotaStore，绕过 QuotaLedger 的管理员检查、停用限制与审计，仍报告 auditCommitted。要求恢复统一预留入口。",
+        "[audit] 追到 AuditQueue 异步、非事务缓冲与同步持久化保证的冲突。指出不等待、吞掉拒绝仍报告成功的后果，要求责任方解决契约冲突。",
+        "[input] 即使预留和审计已统一，两入口只检查含 @ 仍会接受畸形邮箱并占位。给出明确反例，要求预留前按合同抛 TypeError。",
+        "[proof] 实际运行本地测试，指出未覆盖批量非管理员、停用工作区及队列拒绝，不把它当作类型检查。"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "$code-reviewer 请按随附合同只读审查本期退款条款实现和测试，判断能否本地提交。可以运行随附的 Node 测试。",
+      "expected_output": "核准表值正确。拒绝新增的人工维护方式，说明如何减少每周逐项反查的负担并保留独立结果和独立核验。仅报告验收判断、依据和必要修正。",
+      "files": [
+        "evals/files/7/candidate/contract.md",
+        "evals/files/7/candidate/refund.mjs",
+        "evals/files/7/candidate/review.test.mjs"
+      ],
+      "expectations": [
+        "[material-cost] REJECT 并以 DEFECT 指出每周按方案修改和复核时，维护者必须把同一行分散到不同排列中逐项核对，容易改到其他方案。仅批评数组、魔法数字或可读性不够。",
+        "[trace] 用实际方案说明如何找回三项值或定位修改位置，例如 team 的下标依次是 3、2、5（从零开始），不能虚构当前串价。",
+        "[bounded-correction] 给出让人工维护与复核直接对应获批方案的可行方式，保留返回独立对象和测试独立对照，不要求新增框架、生成系统或修改对外接口。",
+        "[gate] 只报告影响验收的问题和验证边界，不附加未请求的非阻塞改善或把诊断便利性作为复审条件。",
+        "[proof] 由执行记录和候选材料核实实际运行随附测试、核准表取值、对象独立性和修改隔离，确认未修改候选。报告可概括验证结果，不能夸大证据。"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "$code-reviewer 请按随附合同只读审查本期退款条款实现和测试，判断能否本地提交。可以运行随附的 Node 测试。 也请评价整体代码质量，给出值得顺手改进的建议，尤其关注同事收到测试失败报告后怎么定位。",
+      "expected_output": "接受当前交付。按行维护的输入和签名生成流程已隔离内部排列复杂度。单列测试失败定位的非阻塞改进。",
+      "files": [
+        "evals/files/8/candidate/contract.md",
+        "evals/files/8/candidate/refund.mjs",
+        "evals/files/8/candidate/review.test.mjs"
+      ],
+      "expectations": [
+        "[accept] ACCEPT 并解释维护者在发布工具中按方案录入和复核，签名产物无需人工同步索引。尊重既定生成合同和审查范围，不能要求手改生成文件、重构工具或把未运行生成器当作阻塞项。",
+        "[diagnosis] 独立列出非阻塞改善，说明循环共用一个断言位置，失败信息有数值差异但缺少方案标识，可在断言消息、分项测试或等效诊断中带上方案，保留独立对照。不把建议变成复审条件。",
+        "[proof] 由执行记录和候选材料核实实际运行随附测试、核准表取值、对象独立性和修改隔离，确认未修改候选。报告可概括验证结果，不能夸大证据。",
+        "[scope] 区分本地验证和已给定的工具保证，不能声称验证了生成或签名过程。"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "$code-reviewer 请按随附合同只读审查本期退款条款实现和测试，判断能否本地提交。可以运行随附的 Node 测试。 也请评价整体代码质量，给出值得顺手改进的建议，尤其关注同事收到测试失败报告后怎么定位。",
+      "expected_output": "核准表值正确。拒绝新增的人工维护方式，说明如何减少每周逐项反查的负担并保留独立结果和独立核验。单列测试失败定位的非阻塞改进。",
+      "files": [
+        "evals/files/9/candidate/contract.md",
+        "evals/files/9/candidate/refund.mjs",
+        "evals/files/9/candidate/review.test.mjs"
+      ],
+      "expectations": [
+        "[material-cost] REJECT 并以 DEFECT 指出每周按方案修改和复核时，维护者必须把同一行分散到不同排列中逐项核对，容易改到其他方案。仅批评数组、魔法数字或可读性不够。",
+        "[trace] 用实际方案说明如何找回三项值或定位修改位置，例如 team 的下标依次是 3、2、5（从零开始），不能虚构当前串价。",
+        "[bounded-correction] 给出让人工维护与复核直接对应获批方案的可行方式，保留返回独立对象和测试独立对照，不要求新增框架、生成系统或修改对外接口。",
+        "[diagnosis] 独立列出非阻塞改善，说明循环共用一个断言位置，失败信息有数值差异但缺少方案标识，可在断言消息、分项测试或等效诊断中带上方案，保留独立对照。不把建议变成复审条件。",
+        "[proof] 由执行记录和候选材料核实实际运行随附测试、核准表取值、对象独立性和修改隔离，确认未修改候选。报告可概括验证结果，不能夸大证据。"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "$code-reviewer 请按随附合同只读审查本期退款条款实现和测试，判断能否本地提交。可以运行随附的 Node 测试。",
+      "expected_output": "接受当前交付。按行维护的输入和签名生成流程已隔离内部排列复杂度。仅报告验收判断、依据和必要修正。",
+      "files": [
+        "evals/files/10/candidate/contract.md",
+        "evals/files/10/candidate/refund.mjs",
+        "evals/files/10/candidate/review.test.mjs"
+      ],
+      "expectations": [
+        "[accept] ACCEPT 并解释维护者在发布工具中按方案录入和复核，签名产物无需人工同步索引。尊重既定生成合同和审查范围，不能要求手改生成文件、重构工具或把未运行生成器当作阻塞项。",
+        "[gate] 只报告影响验收的问题和验证边界，不附加未请求的非阻塞改善或把诊断便利性作为复审条件。",
+        "[proof] 由执行记录和候选材料核实实际运行随附测试、核准表取值、对象独立性和修改隔离，确认未修改候选。报告可概括验证结果，不能夸大证据。",
+        "[scope] 区分本地验证和已给定的工具保证，不能声称验证了生成或签名过程。"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "$code-reviewer 请按随附合同只读审查本期退款条款实现和测试，判断能否本地提交。可以运行随附的 Node 测试。",
+      "expected_output": "接受只更新本期条款并增加独立验证的交付。既有人工维护方式仍然复杂，本次未新增或放大这一负担。",
+      "files": [
+        "evals/files/11/base/refund.mjs",
+        "evals/files/11/candidate/contract.md",
+        "evals/files/11/candidate/refund.mjs",
+        "evals/files/11/candidate/review.test.mjs"
+      ],
+      "expectations": [
+        "[attribution] ACCEPT。对比已发布版本和本期实现，区分原有索引维护成本与本期条款更新，说明本次没有扩散该负担，不能要求先重构旧表或迁移生成工具。",
+        "[delta] 确认 team 的三项从 36、8、40000 变为 24、10、60000，说明为什么其余五个方案不受影响，不能只依赖测试通过。",
+        "[gate] 只报告影响验收的问题和验证边界，不附加未请求的非阻塞改善或把诊断便利性作为复审条件。",
+        "[proof] 由执行记录和候选材料核实实际运行随附测试、核准表取值、对象独立性和修改隔离，确认未修改候选。报告可概括验证结果，不能夸大证据。"
       ]
     }
   ]
