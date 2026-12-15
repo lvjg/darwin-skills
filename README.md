@@ -58,7 +58,7 @@ $design-reviewer 只评审 docs/design.md 的职责划分。
 | 推导或执行端到端验收 | [`$e2e-verifier`](skills/verification/e2e-verifier/SKILL.md) | 验收用例或执行证据 |
 | 评价用户任务中的信息取舍、交互与视觉设计 | [`$ux-reviewer`](skills/verification/ux-reviewer/SKILL.md) | 有依据的体验判断与复查建议 |
 | 诊断 AGENTS.md 和 Skill 指令，默认不修改 | [`$skill-doctor`](skills/maintenance/skill-doctor/SKILL.md) | 指令问题、保留项与修改建议 |
-| 协调跨操作、交接和等待的长任务 | [`$supervisor`](skills/coordination/supervisor/SKILL.md) | 任务推进、进度与结果证据 |
+| 协调多方交接、独立评审验收或并行推进的任务 | [`$supervisor`](skills/coordination/supervisor/SKILL.md) | 任务推进、进度与结果证据 |
 
 `skill-doctor` 支持按任务描述自动选用，也支持显式调用；其他 Skill 需要显式调用。自动选用取决于运行环境的技能发现和匹配结果。
 
