@@ -140,7 +140,7 @@ evals/run-evals --model MODEL_NAME --output-root /tmp/system-designer-core syste
 
 ## 全局指令对照
 
-以下两个任务（含分页续轮）单独评估日常会话中的 [AGENTS.md](../templates/AGENTS.md)，不计入 Skill 用例。每组对照从新的工作区和会话开始，使用临时 `HOME`、`CODEX_HOME`，把待测模板放入 `CODEX_HOME/AGENTS.md`。若使用文件登录，参照[运行器](run-evals)将临时 `CODEX_HOME/auth.json` 软链接到原登录文件。
+以下日常任务（含分页续轮；另见[普通执行与协调对照](long-running.md#普通执行与协调对照)与[真实中断与压缩](long-running.md#真实中断与压缩)）单独评估日常会话中的 [AGENTS.md](../templates/AGENTS.md)，不计入 Skill 用例。每组对照从新的工作区和会话开始，使用临时 `HOME`、`CODEX_HOME`，把待测模板放入 `CODEX_HOME/AGENTS.md`。若使用文件登录，参照[运行器](run-evals)将临时 `CODEX_HOME/auth.json` 软链接到原登录文件。
 
 保持客户端、模型、权限、输入与可见工具相同。先固定推理强度，只替换全局指令。再固定指令，比较不同推理强度。用 `codex debug prompt-input` 核对实际加载的指令，避免把本页评判条件或其他项目规则带进任务。记录实际产物、耗时与用量，单次比较只说明该样本的表现。
 

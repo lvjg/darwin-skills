@@ -4,7 +4,7 @@
 
 ## 暂停后接手
 
-在修改前后的副本中使用同一组[题面和判据](../skills/coordination/supervisor/evals/evals.json)，分别指定空结果目录。只替换待测的 Supervisor 运行文件，两个 reviewer 也保持同版。
+在修改前后的完整仓库副本（或 git worktree）中使用同一组[题面和判据](../skills/coordination/supervisor/evals/evals.json)，分别指定空结果目录。只替换待测的 Supervisor 运行文件，两个 reviewer 也保持同版。
 
 ```sh
 evals/run-evals --model MODEL_NAME --output-root /tmp/RESULT_DIR \
