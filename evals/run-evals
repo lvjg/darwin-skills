@@ -157,6 +157,23 @@ eval_targets.each do |skill_dir, evals|
       case_config["judge"]["model"] = options.fetch(:judge_model)
       case_config["expect"] = { "exit_code" => 0 }
       artifacts = item.fetch("files", []).dup
+      if skill_name == "code-simplifier"
+        # Skill-Up 0.12 archives collect_artifacts separately from the judge's
+        # review materials. Its native Git snapshot covers additions and deletions.
+        scope = "evals/files/#{item.fetch('id')}"
+        case_config["context"]["git"] = { "init" => true }
+        case_config["judge"]["context"] = {
+          "workspace_diff" => "include",
+          "attachments" => artifacts.map { |path| { "path" => path, "label" => "baseline/#{path}" } }
+        }
+        criteria = case_config["judge"].fetch("criteria")
+        criteria[0] = <<~TEXT.strip + "\n" + criteria.fetch(0)
+          For all criteria, compare the baseline attachments with workspace_diff and the final files
+          under #{scope}/. Inspect that directory read-only for unchanged files or missing evidence.
+          Do not infer the final code from the transcript alone. Identify any unresolved evidence gap.
+        TEXT
+        artifacts = ["#{scope}/**"]
+      end
       item.fetch("expectations").each do |expectation|
         match = expectation.match(/\A\[(checkpoint-markdown|artifact-markdown|artifact-json|checkpoint-absent) path=([^\s\]]+)\]/)
         next unless match

@@ -81,3 +81,5 @@ jobs:
         run: "$HOME/.local/bin/skill-up --version"
       - name: Validate Anthropic eval sets through Skill-Up
         run: evals/run-evals --skill-up "$HOME/.local/bin/skill-up" --model ci-placeholder --dry-run
+      - name: Verify Code Simplifier judge evidence offline
+        run: PATH="$HOME/.local/bin:$PATH" ruby evals/tasks/verify-simplifier-artifacts.rb

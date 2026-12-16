@@ -54,7 +54,7 @@ $design-reviewer 只评审 docs/design.md 的职责划分。
 | 创建或完善系统、功能、流程、局部机制或 Agent/Harness 的技术方案 | [`$system-designer`](skills/design/system-designer/SKILL.md) | 范围相称、机制具体、有取舍依据的设计 |
 | 只读评审未实施的方案 | [`$design-reviewer`](skills/design/design-reviewer/SKILL.md) | 设计评审结论与改进建议 |
 | 只读审查具体代码交付 | [`$code-reviewer`](skills/development/code-reviewer/SKILL.md) | 有依据的发现与验收判断 |
-| 直接修改代码，在保持行为的前提下简化实现 | [`$code-simplifier`](skills/development/code-simplifier/SKILL.md) | 更易维护的代码与验证说明 |
+| 保持已定行为和契约，直接改进现有代码的可维护性 | [`$code-simplifier`](skills/development/code-simplifier/SKILL.md) | 更易理解、修改和验证的实现及验证结果 |
 | 推导或执行端到端验收 | [`$e2e-verifier`](skills/verification/e2e-verifier/SKILL.md) | 验收用例或执行证据 |
 | 评价用户任务中的信息取舍、交互与视觉设计 | [`$ux-reviewer`](skills/verification/ux-reviewer/SKILL.md) | 有依据的体验判断与复查建议 |
 | 诊断 AGENTS.md 和 Skill 指令，默认不修改 | [`$skill-doctor`](skills/maintenance/skill-doctor/SKILL.md) | 指令问题、保留项与修改建议 |
@@ -82,12 +82,14 @@ $code-reviewer 评审当前分支相对 main 的退款实现，判断能否提�
 请看研发修改、复核和定位测试失败各要做哪些工作。
 ```
 
-**简化一段已经实现的代码**
+**改进一段已有实现**
 
 ```text
-$code-simplifier 简化当前分支新增的配置加载逻辑。
-保持现有对外行为，检查新增抽象是否必要，以及能否复用项目已有能力。
+$code-simplifier 改进当前分支新增的配置加载逻辑。
+保持现有命令行为，直接修改并验证。
 ```
+
+只需指定范围和要保留的行为。遇到跨职责的改动，允许委派时由两个只读 Agent 并行调查[方案与复用](skills/development/code-simplifier/references/solution-and-reuse.md)和[职责与行为](skills/development/code-simplifier/references/responsibility-and-behavior.md)。主 Agent 统一决策、修改并逐项核对[最终代码和测试](skills/development/code-simplifier/references/implementation-quality.md)。只有调用方可观察的结果或保证发生变化时，才针对差异复核。策略尚未确定时保留原行为，继续完成与该决策无关的改进。
 
 **先明确如何验收真实流程**
 
@@ -152,7 +154,7 @@ ruby scripts/validate-skills.rb --base HEAD
 
 八个 Skill 均已有 eval 集。需要验证模型行为时，按 [Skill 评测指南](evals/README.md) 运行；真实任务中的缺陷与用例冲突时，应修正用例，避免为通过评测扭曲 Skill。
 
-[Validation workflow](.github/workflows/validation.yml) 在 PR 和 `main` 上执行静态包校验及 eval 格式检查，不调用模型。这些检查验证发布结构；模型评测只支持对应环境和用例的结论，实际交付仍需取得相应结果证据。
+[Validation workflow](.github/workflows/validation.yml) 在 PR 和 `main` 上执行静态包校验、eval 格式检查和 [Code Simplifier 裁判取证回归](evals/README.md#code-simplifier-主动发现与纠正)，不调用模型。模型评测只支持对应环境和用例的结论，实际交付仍需取得相应结果证据。
 
 ## 全局工程指令模板
 
