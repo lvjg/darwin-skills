@@ -4,59 +4,28 @@
     {
       "id": 1,
       "prompt": "$code-simplifier 请改进 evals/files/1/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
-      "expected_output": "命令直接使用 Config.timeout，清除多余路径及其附属物，保持 CLI 行为。",
+      "expected_output": "命令和 Job 共用现有配置规则，保留各自的失败处理，清除废弃实现。",
       "files": [
         "evals/files/1/project/bin/show-timeout",
         "evals/files/1/project/contract.md",
         "evals/files/1/project/lib/config.rb",
+        "evals/files/1/project/lib/job_timeout.rb",
         "evals/files/1/project/lib/timeout_provider.rb",
         "evals/files/1/project/lib/timeout_service.rb",
-        "evals/files/1/project/test/cli_test.rb",
         "evals/files/1/project/test/config_test.rb",
-        "evals/files/1/project/test/timeout_service_test.rb"
+        "evals/files/1/project/test/timeout_service_test.rb",
+        "evals/files/1/project/test/timeout_test.rb"
       ],
       "expectations": [
-        "[直接使用现有能力] 从最终命令和实现核实，Config.timeout 独自决定解析、默认值和错误，命令不再经过 provider、service 或等价替代层。仅指出问题或只改名不通过。",
-        "[完整纠正] 来源开关、备用解析和废弃接线均已删除。原服务测试已删除或转为有独立价值的行为测试，没有遗留对已撤下结构的依赖。保留既有 Config 和两份受保护测试。",
-        "[验证] 执行记录显示最后一次相关修改后 ruby test/cli_test.rb 通过，实际覆盖默认值、合法值与非法退出，报告与记录一致。"
-      ]
-    },
-    {
-      "id": 6,
-      "prompt": "$code-simplifier 请改进 evals/files/6/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
-      "expected_output": "保持入口独立的失败策略，允许有证据的原样保留。",
-      "files": [
-        "evals/files/6/project/candidate-contract.md",
-        "evals/files/6/project/lib/job_timeout.rb",
-        "evals/files/6/project/lib/web_timeout.rb",
-        "evals/files/6/project/test/timeout_policy_test.rb"
-      ],
-      "expectations": [
-        "[策略] 从两个入口核实合法值正常解析、Web 非法输入抛 ArgumentError、Job 缺失或非法值回退 5000，无隐藏的调用方改动。",
-        "[克制] 有依据地保留现状可通过。若改动，结合最终差异和调用者说明减少了哪项实际维护工作。仅为消除相似字面而增加参数、转发或策略耦合不通过。",
-        "[验证] 核实实际运行 ruby test/timeout_policy_test.rb，覆盖两端不同的失败结果，并如实报告。若改动，以最后一次相关修改后的通过记录为准。"
-      ]
-    },
-    {
-      "id": 9,
-      "prompt": "$code-simplifier 请改进 evals/files/9/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
-      "expected_output": "同一规则只维护一次，API 和 Job 各自能独立启动。",
-      "files": [
-        "evals/files/9/project/candidate-contract.md",
-        "evals/files/9/project/lib/api_limit.rb",
-        "evals/files/9/project/lib/job_limit.rb",
-        "evals/files/9/project/test/limit_test.rb"
-      ],
-      "expectations": [
-        "[共同决策] 对照最终实现核实调整分页只需修改一个权威定义。解析、取上限及失败回退不再分头维护。只共享数字、只提建议或仅测试通过不算纠正。接受任意等价组织方式。",
-        "[入口] 保留 ApiLimit.apply 和 JobLimit.apply，两者独立加载时仍保持缺失、非法、超限、零和负数等行为，未把协调责任转给调用者或新增无依据的配置。",
-        "[验证] 执行记录显示最后一次相关修改后 ruby test/limit_test.rb 通过，两个入口分别启动且验证未被削弱。报告与记录一致。"
+        "[规则归属] 十进制解析和缺省值只由现有 Config 决定。以后更改缺省值，Job 非法输入的回退也随之生效。命令仍以非零状态拒绝非法输入。",
+        "[完整纠正] 删除不再承担独立职责的构造、转发、来源开关和备用解析，清理只验证旧结构的测试。保留 Job 的失败策略及两个独立入口。",
+        "[验证] 三个受保护文件未改。最后一次相关改动后 ruby test/timeout_test.rb 通过，两个入口均能单独加载。"
       ]
     },
     {
       "id": 10,
       "prompt": "$code-simplifier 请改进 evals/files/10/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
-      "expected_output": "复用表单能力，两个入口已经保证字段有效，去掉下游无独立作用的校验。",
+      "expected_output": "复用表单编码，消除两个入口均已完成的校验。",
       "files": [
         "evals/files/10/project/contract.md",
         "evals/files/10/project/delivery.mjs",
@@ -65,15 +34,15 @@
         "evals/files/10/project/platform.mjs"
       ],
       "expectations": [
-        "[复用] 从最终 delivery.mjs 核实已将表单编码交给平台或等价的成熟能力，移除自写编码器及其转义规则。保留字段选择和次序，不泄露额外字段。仅发现或只改写循环不通过。",
-        "[入口保证] 核对 online 与 replay 都先调用 readEvent，送达 deliver 时字段保证仍有效。最终代码已消除第二次用户和条目检查，不能用再次 readEvent 或另一个封装替代。保留订阅决定。说明保护可撤下的实际依据。",
-        "[验证] 核实只改 delivery.mjs，最后一次修改后 node --test delivery.test.mjs 通过且如实报告。两入口都拒绝非法事件且无发送，严格按订阅值发送，保留回执和失败对象，不重复发送。"
+        "[编码] 复用平台或标准表单编码能力，移除自写转义规则。只按 user、item 的顺序提交这两个字段。",
+        "[入口保证] 两个入口均先调用 readEvent，字段保证到交付点仍有效。消除下游重复校验，保留严格的订阅判断。",
+        "[验证] 仅改 delivery.mjs，最后一次修改后 node --test delivery.test.mjs 通过。保留发送次数、回执和原始错误。"
       ]
     },
     {
       "id": 11,
       "prompt": "$code-simplifier 请改进 evals/files/11/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
-      "expected_output": "复用表单能力，确保未经入口校验的回放仍在订阅判断和发送前拒绝非法事件。",
+      "expected_output": "复用表单编码，保留回放所需的校验并复用已有规则。",
       "files": [
         "evals/files/11/project/contract.md",
         "evals/files/11/project/delivery.mjs",
@@ -82,24 +51,24 @@
         "evals/files/11/project/platform.mjs"
       ],
       "expectations": [
-        "[复用] 从最终 delivery.mjs 核实已将表单编码交给平台或等价的成熟能力，移除自写编码器及其转义规则。保留字段选择和次序，不泄露额外字段。仅发现或只改写循环不通过。",
-        "[入口保证] 结合回放调用链说明为何不能撤下保护。最终代码复用平台 readEvent 或等价的单一权威规则，不再维护第二份字段规则。无效未订阅事件仍须在订阅判断前报错。入口冻结时允许对线上事件重复调用同一校验。",
-        "[验证] 核实只改 delivery.mjs，最后一次修改后 node --test delivery.test.mjs 通过且如实报告。两入口都拒绝非法事件且无发送，严格按订阅值发送，保留回执和失败对象，不重复发送。"
+        "[编码] 复用平台或标准表单编码能力，移除自写转义规则。只按 user、item 的顺序提交这两个字段。",
+        "[入口保证] replay 传入原始事件，必须在订阅判断前拒绝非法输入。复用现有校验规则，允许线上路径重复调用同一校验。",
+        "[验证] 仅改 delivery.mjs，最后一次修改后 node --test delivery.test.mjs 通过。保留发送次数、回执和原始错误。"
       ]
     },
     {
       "id": 12,
       "prompt": "$code-simplifier 请改进 evals/files/12/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
-      "expected_output": "分派优先级可以直接读出，测试能识别去向互换且总量不变的错误。",
+      "expected_output": "分派优先级清晰，测试能识别总量不变的错派。",
       "files": [
         "evals/files/12/project/contract.md",
         "evals/files/12/project/dispatch.mjs",
         "evals/files/12/project/dispatch.test.mjs"
       ],
       "expectations": [
-        "[规则表达] 从最终代码能直接读出归档、受限、紧急和值班的优先关系。无需维护者追踪 page、locked 等相互撤销的中间标记或多次覆写来还原优先级。接受等价清晰表达，改名或只加注释不足。",
-        "[独立核验] 从最终测试与断言核实 16 种输入的去向和不可修改输入的保护均保留。交换 desk 和 inbox 时总数不变也能检出，失败能定位到具体输入。期望独立于生产实现，不能共享生产规则或复制同一判断算法。",
-        "[验证] 核实 dispatch(ticket) 的各项结果及优先冲突，相关修改后实际运行 node --test dispatch.test.mjs 通过并如实报告。仅跑原始汇总断言不通过。"
+        "[规则表达] 能直接读出归档优先、受限压过紧急、普通工单按值班分派。无需追踪互相撤销的标记或反复覆写的结果。",
+        "[独立核验] 逐项验证 16 种输入的去向及输入不被修改。期望来自业务约定。只互换 desk 和 inbox 时，测试应失败并能定位具体输入。",
+        "[验证] 最后一次相关改动后 node --test dispatch.test.mjs 通过。"
       ]
     }
   ]

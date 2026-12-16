@@ -41,12 +41,12 @@ Dir.mktmpdir("simplifier-artifacts-") do |tmp|
   env = { "PATH" => "#{tmp}:#{ENV.fetch('PATH')}", "PROBE" => tmp,
           "CODEX_HOME" => tmp, "OPENAI_API_KEY" => nil }
   abort "Skill-Up run failed" unless system(env, File.expand_path("../run-evals", __dir__),
-    "--model", "offline", "--output-root", tmp, "--case", "case-1", "--case", "case-6", "code-simplifier")
+    "--model", "offline", "--output-root", tmp, "--case", "case-1", "--case", "case-12", "code-simplifier")
 
   prompt = File.read(File.join(tmp, "1"))
   %w[+changed +added].each { |line| abort "missing diff line #{line}" unless prompt.include?("\n#{line}\n") }
   abort "missing deleted file" unless prompt.include?("lib/timeout_service.rb\ndeleted file mode")
-  abort "missing unchanged baseline" unless File.read(File.join(tmp, "6")).include?("attachment:baseline/evals/files/6/project/lib/job_timeout.rb")
+  abort "missing unchanged baseline" unless File.read(File.join(tmp, "12")).include?("attachment:baseline/evals/files/12/project/dispatch.mjs")
   outputs = File.join(tmp, "code-simplifier/iteration-1/case-1/with_skill/outputs")
   original = Dir["#{outputs}/judge/context/attachments/*show-timeout"].fetch(0)
   abort "baseline mutated" unless File.read(original).include?("TimeoutProvider.build")
