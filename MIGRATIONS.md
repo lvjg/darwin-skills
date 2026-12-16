@@ -56,7 +56,7 @@ npx skills add lvjg/darwin-skills --skill '*' --global --agent codex --yes
 | `system-overview-design` | `system-designer` | 创建、补全或修订系统、功能、流程及局部机制的技术方案。 |
 | `plan-review` | `design-reviewer` | 对尚未实施的技术或行为路线做只读设计判断。 |
 | `delivery-review` | `code-reviewer` | 验收精确代码交付。尚未实施的 Agent/Harness 设计使用 `design-reviewer`；精确运行行为需按实际接受边界取得相称的运行或评估证据，不由设计评审替代。 |
-| `code-cleanup` | `code-simplifier` | 在行为目标和代码候选边界明确后，删除非必要实现并重组必要代码，同时保持既定行为。 |
+| `code-cleanup` | `code-simplifier` | 在范围和行为契约明确后直接优化现有实现，降低理解、修改和验证成本。 |
 | `workflow-e2e` | `e2e-verifier` / `ux-reviewer` | 前者推导功能旅程验收或在获准执行时验证结果；后者沿真实用户任务评价产品体验。需要哪一种取决于实际接受目标，并非默认两者都执行。 |
 
 确认新 Skill 已安装并备份过任何直接修改的本机安装副本后，删除旧的全局名称：

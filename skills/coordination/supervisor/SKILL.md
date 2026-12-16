@@ -22,13 +22,13 @@ Supervisor 仅在用户显式调用 `$supervisor` 时启用，围绕目标、当
 - `system-designer`：设计或修订系统、流程或 Agent/Harness 方案（不含实现与只读评审）
 - `design-reviewer`：只读独立评审技术方案或 Agent/Harness 设计是否支撑下一决策
 - `code-reviewer`：只读审查实际代码候选，判断能否交付或回答指定的专项问题
-- `code-simplifier`：保持已定行为与契约下删减冗余结构并对齐职责边界
+- `code-simplifier`：在已定行为与契约下直接改进实现，降低理解、修改和验证成本
 - `e2e-verifier`：推导端到端验收用例集，或获授权时经真实入口与双重 Oracle 验证系统结果
 - `ux-reviewer`：结合用户任务与实际画面，评审信息取舍、交互和视觉体验
 
 - **通用路由**：无匹配 Skill 的实现、配置、作业或查询派**普通 Worker**；多源只读盘点或跨边界落点与写域未明时按需派 **`explore` Worker**（Owner 可取证或边界已明时不前置）。
 - **按风险组合**：不排固定流水线或增设未要求阶段：
-  - *设计、实现与简化*：交付设计、确定核心机制或跨边界契约、权衡高代价方案时按需交 `system-designer`，重大投入或跨边界决定按需交 `design-reviewer` 独立评审。契约明确的通用实现直接派普通 Worker。已确定行为且获授权消除实现冗余时可派 `code-simplifier`。
+  - *设计、实现与简化*：交付设计、确定核心机制或跨边界契约、权衡高代价方案时按需交 `system-designer`，重大投入或跨边界决定按需交 `design-reviewer` 独立评审。契约明确的通用实现直接派普通 Worker。行为与契约已定且获授权优化指定范围的现有代码时可派 `code-simplifier`。
   - *审查与验证*：按交付门槛或专项派独立 `code-reviewer`。多项风险值得分查时，由主会话划分互补范围、独立派发并综合裁决，不让评审者层层转派。需验证真实旅程结果派 `e2e-verifier`，需评价用户理解、操作风险、反馈或视觉设计派 `ux-reviewer`。
 - **路径定位与自读**：启用 `$supervisor` 已授权任务内路由；未供路径时按 `../<skill-name>/SKILL.md`（或 `skills/*/<skill-name>/SKILL.md`）定位并按需读边界。派专业 Worker 须传 `$skill-name` 与可访问路径，要求首动前完整自读并按需读参考。
 

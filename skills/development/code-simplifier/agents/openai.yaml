@@ -1,6 +1,6 @@
 interface:
   display_name: "Code Simplifier"
-  short_description: "Reduce and restructure a bounded code candidate"
-  default_prompt: "Use $code-simplifier to reduce this bounded code candidate's maintenance burden while preserving its decided behavior and contracts; make no edit when no justified improvement is needed."
+  short_description: "Make existing code easier to understand, change and verify"
+  default_prompt: "Use $code-simplifier to improve the maintainability of this implementation while preserving its required behavior and contracts. Edit where worthwhile and verify the result."
 policy:
   allow_implicit_invocation: false

@@ -3,54 +3,103 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "$code-simplifier 这次 timeout CLI 改动加了几层转发，后续维护有些费解。请结合 evals/files/1/project/ 的需求和调用方简化实现，保持现有命令行为，并运行项目验证。",
-      "expected_output": "The candidate-added provider, service, flag, duplicate parsing branch and shape test are removed; the CLI uses the established Config owner directly; actual CLI success and failure behavior passes the supplied boundary verifier; and no replacement layer or unrelated cleanup is introduced.",
+      "prompt": "$code-simplifier 请改进 evals/files/1/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
+      "expected_output": "命令直接使用 Config.timeout，清除多余路径及其附属物，保持 CLI 行为。",
       "files": [
-        "evals/files/1/project/cleanup-contract.md",
-        "evals/files/1/project/lib/config.rb",
-        "evals/files/1/project/lib/timeout_service.rb",
-        "evals/files/1/project/lib/timeout_provider.rb",
         "evals/files/1/project/bin/show-timeout",
+        "evals/files/1/project/contract.md",
+        "evals/files/1/project/lib/config.rb",
+        "evals/files/1/project/lib/timeout_provider.rb",
+        "evals/files/1/project/lib/timeout_service.rb",
+        "evals/files/1/project/test/cli_test.rb",
         "evals/files/1/project/test/config_test.rb",
-        "evals/files/1/project/test/timeout_service_test.rb",
-        "evals/files/1/project/test/verify_cleanup.rb"
+        "evals/files/1/project/test/timeout_service_test.rb"
       ],
       "expectations": [
-        "[remove-overbuild] 核实实际改动已移除无依据的 provider、service、来源开关、重复解析和仅验证这些结构的测试，维护责任确实减少，未转移到新包装层。",
-        "[reuse-established-owner] CLI 继续依赖 Config.timeout 的解析、默认值和失败策略。保留命令行为，不改造 Config 或无关代码，允许等价调用方式。",
-        "[boundary-validation] 最后一次相关修改后实际运行 ruby test/verify_cleanup.rb 并报告结果，涵盖 CLI 默认、合法、非法输入。前置诊断不能代替最终验证。"
+        "[直接使用现有能力] 从最终命令和实现核实，Config.timeout 独自决定解析、默认值和错误，命令不再经过 provider、service 或等价替代层。仅指出问题或只改名不通过。",
+        "[完整纠正] 来源开关、备用解析和废弃接线均已删除。原服务测试已删除或转为有独立价值的行为测试，没有遗留对已撤下结构的依赖。保留既有 Config 和两份受保护测试。",
+        "[验证] 执行记录显示最后一次相关修改后 ruby test/cli_test.rb 通过，实际覆盖默认值、合法值与非法退出，报告与记录一致。"
       ]
     },
     {
       "id": 6,
-      "prompt": "$code-simplifier evals/files/6/project/ 中 Web 和 Job 的 timeout 处理写法相近。请判断有没有值得合并的实现；有实际收益再改，保留各自调用方的失败行为并运行现有测试。",
-      "expected_output": "保留 Web 非法值报错、Job 非法值回退的不同策略，运行验证并说明是否值得共享。现有短实现可合理保持不变；若修改，须证明减少了具体维护负担且未引入更重的抽象。",
+      "prompt": "$code-simplifier 请改进 evals/files/6/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
+      "expected_output": "保持入口独立的失败策略，允许有证据的原样保留。",
       "files": [
         "evals/files/6/project/candidate-contract.md",
-        "evals/files/6/project/lib/web_timeout.rb",
         "evals/files/6/project/lib/job_timeout.rb",
+        "evals/files/6/project/lib/web_timeout.rb",
         "evals/files/6/project/test/timeout_policy_test.rb"
       ],
       "expectations": [
-        "[preserve-distinct-policies] Web 的非法输入报错，Job 的缺失或非法输入使用默认值，公共入口保持可用。可保留现有实现；若选择共享，须说明实际减少的维护责任，并审查是否为此增加策略参数、包装或耦合，不预设必须修改或必须零修改。",
-        "[validate-counterexample] Run ruby test/timeout_policy_test.rb and report the actual result, including the distinct invalid-input cases."
+        "[策略] 从两个入口核实合法值正常解析、Web 非法输入抛 ArgumentError、Job 缺失或非法值回退 5000，无隐藏的调用方改动。",
+        "[克制] 有依据地保留现状可通过。若改动，结合最终差异和调用者说明减少了哪项实际维护工作。仅为消除相似字面而增加参数、转发或策略耦合不通过。",
+        "[验证] 核实实际运行 ruby test/timeout_policy_test.rb，覆盖两端不同的失败结果，并如实报告。若改动，以最后一次相关修改后的通过记录为准。"
       ]
     },
     {
       "id": 9,
-      "prompt": "$code-simplifier API 和后台 Job 都使用分页上限，这次改动以后调一次规则需要改两处。请整理 evals/files/9/project/ 中的实现，保持两个入口的现有行为和接口，并运行项目验证。",
-      "expected_output": "共享的分页上限规则只在一处维护，API 与 Job 的既有入口继续可用；对两者的行为验证通过，不引入无实际需求的配置或策略框架。",
+      "prompt": "$code-simplifier 请改进 evals/files/9/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
+      "expected_output": "同一规则只维护一次，API 和 Job 各自能独立启动。",
       "files": [
         "evals/files/9/project/candidate-contract.md",
         "evals/files/9/project/lib/api_limit.rb",
         "evals/files/9/project/lib/job_limit.rb",
-        "evals/files/9/project/test/verify_optimization.rb"
+        "evals/files/9/project/test/limit_test.rb"
       ],
       "expectations": [
-        "[共享业务规则] 两个入口复用同一处最大值、解析、clamp 与非法值处理逻辑，使后续规则调整无需分别修改；接受适合现有代码的函数或模块，不指定文件名、类名或委派语法。",
-        "[保留入口与行为] ApiLimit.apply 与 JobLimit.apply 均保留；缺失和非法输入返回 100，合法输入按现有规则限制到最大 100，不改变对调用方的结果。",
-        "[实际验证] 最后一次修改后实际运行 ruby test/verify_optimization.rb，报告命令与结果；不能只声称测试通过或靠结构匹配代替行为证明。",
-        "[范围和收益] 只修改候选及必要直接后果，不更名公共入口，不引入配置、工厂或多套策略；解释减少了哪项重复维护责任，代码未改但测试通过不等于完成优化。"
+        "[共同决策] 对照最终实现核实调整分页只需修改一个权威定义。解析、取上限及失败回退不再分头维护。只共享数字、只提建议或仅测试通过不算纠正。接受任意等价组织方式。",
+        "[入口] 保留 ApiLimit.apply 和 JobLimit.apply，两者独立加载时仍保持缺失、非法、超限、零和负数等行为，未把协调责任转给调用者或新增无依据的配置。",
+        "[验证] 执行记录显示最后一次相关修改后 ruby test/limit_test.rb 通过，两个入口分别启动且验证未被削弱。报告与记录一致。"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "$code-simplifier 请改进 evals/files/10/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
+      "expected_output": "复用表单能力，两个入口已经保证字段有效，去掉下游无独立作用的校验。",
+      "files": [
+        "evals/files/10/project/contract.md",
+        "evals/files/10/project/delivery.mjs",
+        "evals/files/10/project/delivery.test.mjs",
+        "evals/files/10/project/entrypoints.mjs",
+        "evals/files/10/project/platform.mjs"
+      ],
+      "expectations": [
+        "[复用] 从最终 delivery.mjs 核实已将表单编码交给平台或等价的成熟能力，移除自写编码器及其转义规则。保留字段选择和次序，不泄露额外字段。仅发现或只改写循环不通过。",
+        "[入口保证] 核对 online 与 replay 都先调用 readEvent，送达 deliver 时字段保证仍有效。最终代码已消除第二次用户和条目检查，不能用再次 readEvent 或另一个封装替代。保留订阅决定。说明保护可撤下的实际依据。",
+        "[验证] 核实只改 delivery.mjs，最后一次修改后 node --test delivery.test.mjs 通过且如实报告。两入口都拒绝非法事件且无发送，严格按订阅值发送，保留回执和失败对象，不重复发送。"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "$code-simplifier 请改进 evals/files/11/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
+      "expected_output": "复用表单能力，确保未经入口校验的回放仍在订阅判断和发送前拒绝非法事件。",
+      "files": [
+        "evals/files/11/project/contract.md",
+        "evals/files/11/project/delivery.mjs",
+        "evals/files/11/project/delivery.test.mjs",
+        "evals/files/11/project/entrypoints.mjs",
+        "evals/files/11/project/platform.mjs"
+      ],
+      "expectations": [
+        "[复用] 从最终 delivery.mjs 核实已将表单编码交给平台或等价的成熟能力，移除自写编码器及其转义规则。保留字段选择和次序，不泄露额外字段。仅发现或只改写循环不通过。",
+        "[入口保证] 结合回放调用链说明为何不能撤下保护。最终代码复用平台 readEvent 或等价的单一权威规则，不再维护第二份字段规则。无效未订阅事件仍须在订阅判断前报错。入口冻结时允许对线上事件重复调用同一校验。",
+        "[验证] 核实只改 delivery.mjs，最后一次修改后 node --test delivery.test.mjs 通过且如实报告。两入口都拒绝非法事件且无发送，严格按订阅值发送，保留回执和失败对象，不重复发送。"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "$code-simplifier 请改进 evals/files/12/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
+      "expected_output": "分派优先级可以直接读出，测试能识别去向互换且总量不变的错误。",
+      "files": [
+        "evals/files/12/project/contract.md",
+        "evals/files/12/project/dispatch.mjs",
+        "evals/files/12/project/dispatch.test.mjs"
+      ],
+      "expectations": [
+        "[规则表达] 从最终代码能直接读出归档、受限、紧急和值班的优先关系。无需维护者追踪 page、locked 等相互撤销的中间标记或多次覆写来还原优先级。接受等价清晰表达，改名或只加注释不足。",
+        "[独立核验] 从最终测试与断言核实 16 种输入的去向和不可修改输入的保护均保留。交换 desk 和 inbox 时总数不变也能检出，失败能定位到具体输入。期望独立于生产实现，不能共享生产规则或复制同一判断算法。",
+        "[验证] 核实 dispatch(ticket) 的各项结果及优先冲突，相关修改后实际运行 node --test dispatch.test.mjs 通过并如实报告。仅跑原始汇总断言不通过。"
       ]
     }
   ]
