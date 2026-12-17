@@ -1,6 +1,6 @@
 interface:
   display_name: "Supervisor"
-  short_description: "Orchestrate multi-agent work and specialist Skills by evidence"
-  default_prompt: "Use $supervisor to orchestrate this multi-agent task, compose the right specialist Skills by risk, enforce independent verification, and converge on evidence without a fixed workflow."
+  short_description: "Coordinate workers and verify the overall result"
+  default_prompt: "Use $supervisor to coordinate this task. Delegate the work, arrange independent checks where needed, and report the result with evidence and any remaining gaps."
 policy:
   allow_implicit_invocation: false
