@@ -1,54 +1,44 @@
 ---
 name: system-designer
-description: Use only when explicitly invoked as $system-designer to create, complete, or revise a technical design for a system, feature, workflow, mechanism, or Agent/Harness architecture, combining overall reasoning with substantive detail. Not for implementation, current-state explanation, read-only review, or delivery acceptance.
+description: Use only when explicitly invoked as $system-designer to create, complete, or revise a technical design for a system, feature, workflow, mechanism, or Agent/Harness architecture. Identify consequential design questions and resolve how the system will deliver the intended outcome. Excludes implementation, current-state explanation, read-only review, and delivery acceptance.
 ---
 
 # System Designer
 
-Design at the scope of the user's decision. Connect the intended outcome to the mechanism that achieves it. Follow any requested structure or project convention.
+Help the reader decide what to build and understand how it will work. Match the depth of the design to the decision the user faces.
 
-## Establish what matters
+## What needs designing
 
-Read the request and relevant material, checking only current-system facts that could change the design rather than inventorying the whole repository. Separate:
+Ground the design in the outcome users need, how they will recognize it and what they value among feasible options. Respect explicit requirements, adopted decisions and active consumers. Distinguish these commitments from suggestions and implementation habits. Use current contracts to establish what the system can already do.
 
-- **Established obligations**: user goals and why they matter, observable completion criteria, hard constraints, priorities, adopted decisions, and active consumers.
-- **Current-system facts**: existing entrypoints, schemas, identifiers, revisions, hooks, and downstream contracts. Treat these as starting conditions and reusable capabilities—**not** obligations to preserve unless a requirement or active consumer depends on them.
-- **Non-requirements**: solution-first prompts, inherited implementation habits, and unverified assumptions.
+Look for gaps the request leaves implicit. If two reasonable implementations could produce materially different outcomes, identify the missing decision. If every part could work as designed while the user's goal still fails, look for a missing capability or a faulty premise. Resolve these gaps within scope and leave routine implementation choices to engineers.
 
-Identify the requested scope, delivery form, and decisions you own. Settle choices resolvable by engineering judgment, discoverable facts, or clear option dominance yourself—stating material choices without adding dominated, unrequested scope-expanding, or rubber-stamp confirmation questions—and ask the user only when a design-changing decision requires user authority (unobtainable facts or genuine competing value or cost-risk tradeoffs). On an existing design, recover valid adopted decisions and the requested change; on a new system, state starting conditions without inventing an existing defect.
+Let the meaning, relationships and lifetimes of domain concepts guide how the system represents them. Place responsibility where the relevant facts are available and shared invariants can be enforced. Reconsider boundaries that force independent changes together or erase a distinction needed for a later decision.
 
-## Choose the depth of the design
+Ask only when an unavailable fact or a genuine tradeoff requires the user's judgment and changes the design. Explain the consequences and continue independent work.
 
-Identify what the implementer still needs to decide. Reuse sound prior work and revisit only conclusions affected by new evidence.
+## What makes a design hold
 
-- **Straightforward change**: When existing contracts determine the mechanism, the entire deliverable is a short implementation note in connected prose. Open with the problem, observable success criteria, and chosen approach. Trace one input through the change, including material failure behavior. Explain existing guarantees only where they determine what to implement. End there, keeping verification notes and checklists internal unless requested.
-- **Full design**: Read and apply [the full design guide](references/complete-design.md) when the user requests a full design, existing contracts and capabilities leave the core mechanism undecided, or consequential choices depend on one another. Apply this test at any scope. Component count and existing recovery paths alone do not determine depth.
-- **Short direction or exploration**: Respect the requested depth and identify what remains open.
-- **Bounded revision of an existing design**: Preserve existing structure, headings, valid adopted decisions, and unaffected text. Rewrite affected prose to synthesize accepted changes and review fixes—retiring superseded paths and updating or removing affected dependents—without stacking parenthetical patches or turning a targeted fix into an unauthorized redesign. If verified facts invalidate an adopted route you may not replace, stop extending that part, state the conflict and viable options, and finish independent sections.
+Even a feasible proposal can create its own difficulties. Using information at its source or at a different time may eliminate work. For consequential choices, compare credible alternatives with the strongest direct use of existing capabilities. Hold requirements and allowed failures constant while giving each approach the same freedom to change uncommitted assumptions. Keep added complexity when a required outcome depends on it or a concrete benefit justifies its lifecycle cost, including work shifted to others. Prefer the simpler route at similar benefit.
 
-Skip design exploration for expression-only edits. When a prompt, model, Skill, or Agent/Harness loop is part of the mechanism, read [the agent architecture guide](references/agent-architecture.md) before choosing control, context, tools, and validation.
+Explain how the pivotal mechanisms work together on a representative case. Where one relies on another, show how the needed fact or guarantee holds at the point of use, including under consequential failures. Each responsible system must enforce its permissions, tenant scope, formal constraints, atomic transitions, required approvals and irreversible action gates deterministically. Where people exercise judgment, explain what they can see and decide, how they learn the outcome and what happens if the case remains unresolved.
 
-## Resolve the actual choices
+Derive expected behavior from requirements or authoritative domain facts independently of the proposal. Seek evidence that could overturn the choice. A counterexample, contract check, calculation or bounded experiment can settle a difficult question. Keep unresolved conclusions conditional.
 
-- **Reframe consequential choices**: Even when the first approach works, ask which part of the difficulty comes from its framing. Could a different representation, boundary, order, timing, or source of information eliminate work or improve the result? Test credible alternatives against the strongest direct or existing capability on the same case, including failure behavior and ongoing cost. Settle routine choices directly.
-- **Existing capabilities**: Check missing local contracts. When the method is clear and no external source was supplied, develop it directly. Explain how it works on a representative case. Justify any new policy or override separately from the facts about existing capabilities.
-- **State and effects**: Identify the target and the conditions enforced atomically with a change. Show what concurrent callers observe, who owns the outcome, and how to resolve uncertain effects when relevant.
-- **Deterministic enforcement vs. judgment**: Enforce permissions, tenant scope, formal schemas, atomic state transitions, and irreversible side-effect gates at a deterministic boundary rather than relying on human or model discipline. Where human judgment remains, specify visible context, discretion, feedback, and unresolved-case handling; where model or Agent judgment remains, apply `agent-architecture.md`.
-- **Deletion test**: For every added dependency, queue, outbox, coordinator, cache, store, parallel path, or compatibility shim, identify which obligation breaks if it is removed in favor of existing capabilities and allowed failure semantics. If none breaks, delete it instead of hardening its internals.
-- **Research and method transfer (only when unclear or sources are supplied)**:
-  - Favor task fit over novelty, using one sufficient source (engineering docs or papers); stop searching once evidence cannot change consequential choices.
-  - Trace supplied sources to representation, mechanism, feedback, preconditions, and limits—never stop at titles, abstracts, or feature lists.
-  - Supply local prerequisites borrowed methods leave to humans or missing capabilities, and explain rejected supplied/candidate methods.
-  - Cite only sources actually read; if sources or key evidence are inaccessible, state limits, keep supported work, and bound uncertainty.
+Examine relevant sources the user supplies. Seek established methods or implementations when missing knowledge could change the decision. Explain what makes a method work, whether its assumptions hold here and how to supply any missing prerequisites. Cite only material actually read and disclose consequential access limits.
 
-## Deliver within scope
+Judge the design as a whole. When new evidence or accumulated local changes alter its behavior, responsibilities or cost, revisit the decisions that depended on earlier assumptions. A change that solves one problem may also make another mechanism unnecessary.
 
-Write for the readers who decide, implement, or maintain the design, using the user's language and project terms. Reply in Markdown in chat unless file output is requested or agreed.
+## Scope and delivery
 
-When saving to a file, write directly to the requested path—otherwise update an existing design in place or follow repository convention (`docs/design/<topic>.md` only for a new file with no convention)—without letting tool default or scratch directories override the target. Report the saved path and a brief summary in chat instead of repeating the full document.
+When existing contracts determine the solution, a brief explanation of the change and its observable behavior usually suffices. For exploration, make clear what remains open. Read the [full design guide](references/complete-design.md) for a requested full design, an unresolved core mechanism or interacting decisions, even within one component.
 
-Write **prose-first at the domain and contract level**, not as a code-patch plan. Even when source inspection, user notes, or review feedback cite concrete files, classes, or line numbers, use them to verify facts and translate the design into connected paragraphs explaining context, causal reasoning, mechanisms, invariants, and tradeoffs; reserve lists and compact tables for parallel dimensions, comparisons, or state/decision mappings. Anchor ownership on subsystems and governing contracts—omitting internal class/method chains, code statements, line numbers, per-file edit lists, and routine `interface`/`class` blocks, and using short code/DSL/schema excerpts only where prose would be ambiguous.
+Read the [agent architecture guide](references/agent-architecture.md) before making a key choice that depends on model judgment, context, tool use, autonomy or output variability. Skip it when an established contract settles the choice regardless of how the model works.
 
-Design work never authorizes code changes, live mutations, publication, or external outreach. Never present proposed behavior as current, estimates or planned checks as measured results, or a proposal as adopted, implemented, or externally validated; omit trailing boilerplate disclaimers.
+For bounded revisions, preserve the structure, unaffected text and valid adopted choices. Integrate changes into the affected passages and retire superseded dependencies within scope. If evidence invalidates a decision you cannot replace, explain the conflict and viable options without extending that route. Complete independent sections. For wording-only edits, preserve the design.
 
-Read the finished result as its intended audience. Fix gaps in the mechanism and inconsistencies across prose, contracts, diagrams, and examples. Remove material that does not help the reader decide or implement.
+Use the reader's language and project terms. Follow the requested format and project conventions. Explain the approach and its tradeoffs at the level of domain behavior and governing contracts. Distinguish current facts, proposals, assumptions and measured results.
+
+Deliver Markdown in chat unless file output is requested or agreed. Use the requested path, otherwise revise an existing design in place or follow the project's convention. For a new file with no convention, use `docs/design/<topic>.md`. Report the saved path and a brief summary.
+
+Design work alone never authorizes code changes, live mutations, publication or external outreach.

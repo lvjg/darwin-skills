@@ -1,29 +1,25 @@
 # Complete Design
 
-## Check the interactions that could change the decision
+A design is complete for the decision at hand when the reader can judge the approach and the people carrying it forward can do so without inventing its central strategy. A choice deserves detail when getting it wrong would change the outcome, invalidate another choice or force substantial rework.
 
-Use the relevant checks below to test the design. They need no separate sections in the deliverable.
+## How the system produces the result
 
-- **Conflicting inputs or constraints.** Define how representations combine, which source takes precedence, when to reject conflicts, and what takes effect atomically. Explain how to allocate scarce resources and handle infeasible requests. Reject designs that violate hard requirements. If none qualify, explore other approaches or revisit constraints with their owners.
-- **End-to-end budgets.** Check synchronous fan-out and timeouts against the response deadline, retry windows against deduplication retention, expiry against actual consumption time, and input scale against payload, memory, or context limits. Consider tail behavior and work shifted to other systems or people.
-- **A case that distinguishes the options.** Trace an input on which plausible strategies diverge, using only the information available at each decision. Show where a choice changes the outcome or cost. For a close call, identify the assumption that would reverse it.
-- **Cross-boundary dependencies.** Identify the runtime consumer of each new stored or validated construct. Check whether local adaptation can preserve an external contract. For a replacement, account for old and new producers, consumers, and stored data during transition.
-- **Uncertain premises.** Use bounded calculations, contract checks, or local probes where they could settle the choice. Keep dependent conclusions conditional when evidence is missing. Structural validity alone cannot establish domain correctness.
+Use a case where plausible approaches lead to different outcomes or costs. Show how the system reaches its decision with the information available at the time. A local choice can silently rule out a valid result elsewhere. Explain which options must remain open until the relevant constraints are known. For a close call, identify the premise that would reverse the choice.
 
-## Present the design
+Where several inputs govern the same state or compete for a resource, explain how the owner resolves conflicts, what takes effect atomically and what other callers observe. Account for cases where no result is feasible. If no approach satisfies the hard requirements, identify the conflict and what the responsible owner would need to reconsider. Trace new stored facts and validation results to the consumers whose behavior they change.
 
-Use this default outline within the requested scope. Localize headings. Open with the chosen approach, intended outcome, and any condition that could change the decision.
+Test a guarantee where and when it is owed. A service may be able to reply while still unsure whether a change took effect. That differs from a known result whose reply was lost. Tracking an attempt may support recovery without establishing the promised result. If a fallback weakens a guarantee, state exactly what is lost and leave that change to the contract owner.
 
-Present the three core sections first in this order.
+A mechanism can meet its own limits while breaking an end-to-end promise. Retries can outlive deduplication, links can expire before use, and fan-out or large inputs can exhaust a shared budget. Use relevant bounds or measurements to show whether the combined path works, including consequential tail behavior. Explain what evidence could distinguish success from a plausible failure, especially when a structurally valid result could be wrong.
 
-1. **Background and Goals** — Explain the starting situation, problem or opportunity, observable success criteria, constraints, and explicit scope boundaries. Highlight changes from current behavior that matter to the decision.
-2. **Overall Solution** — A reader stopping here should understand why the approach fits and how it works. In connected prose, follow a representative input through the available choices, how constraints narrow them, how the system decides or escalates, and what the recipient sees and can do. Point to the key designs for pivotal decisions. For multiple stages or modules, close with their responsibilities and shared contracts. A diagram may supplement the explanation.
-3. **Key Designs** — Give each consequential mechanism its own subsection. Explain how the rule produces its result, why it wins over the strongest viable alternative, and the implications for contracts, dependents, and failure handling. Include relevant source adaptations. Use worked examples, calculations, tables, schemas, or pseudocode to make difficult reasoning verifiable. Check worked examples against the proposed rules.
+## How the design changes over time
 
-Place each recommendation and its tradeoffs with the decision it informs. Include the sections below in order when they serve a distinct reader need. Omit recaps that only repeat earlier material.
+When a boundary is consequential, follow a credible change through it. Identify where the underlying decision changes and which consumers must adapt. Repeating the same decision in several places creates a coordination cost. Multiple outputs derived from one authoritative decision may serve distinct needs.
 
-- **Validation and Acceptance** — For nontrivial validation, specify discriminating checks for risky assumptions, failure and recovery, and domain fidelity. Separate completed checks from planned ones.
-- **Rollout, Migration, and Operations** — For live replacement, state or contract evolution, uncertain external effects, or operational risk, cover applicable coexistence and cutover steps, rollback limits, forward recovery, reconciliation, essential signals, and capacity guardrails. Name the owner and removal condition of any temporary path.
-- **Risks and Open Decisions** — Identify remaining risks, affected branches, and the evidence or authorized decision needed to proceed.
-- **Revision History** — Preserve existing records and placement. For cross-version revisions outside bounded edits, record what changed, why, and which contracts or mechanisms are affected. Use only verified metadata. Omit on first drafts and chat replies unless requested or required by convention.
-- **Appendix** — Place bulky supporting material last, such as complete wire schemas, DSL examples, prompt or tool templates, exhaustive checks, or a source index.
+Consider local adaptation before changing a shared contract. For a live replacement, account for how existing data and mixed versions behave through cutover. Explain how the responsible team will detect and recover from material failures, including when rollback ceases to be safe. Give temporary paths an owner and a removal condition.
+
+## Writing for the decision
+
+Background and goals, the overall solution and key design choices make a useful default outline. Organize the material around the problem when another form communicates it better. Readers should be able to follow the whole design, see why the important choices fit and understand any conditions on the recommendation.
+
+Keep evidence and tradeoffs close to the choices they inform. Use examples, diagrams or precise technical detail where they clarify a difficult mechanism. Preserve existing revision records and document consequential changes across versions with verified facts, respecting the scope of a bounded edit.
