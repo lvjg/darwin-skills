@@ -179,6 +179,11 @@ eval_targets.each do |skill_dir, evals|
         next unless match
 
         kind, path = match.captures
+        if skill_name == "system-designer" && kind == "artifact-markdown"
+          # The Codex transcript can omit patch writes. Give the judge the actual design and its edit scope.
+          case_config["context"]["git"] = { "init" => true }
+          case_config["judge"]["context"] = { "workspace_diff" => "include" }
+        end
         relative = Pathname.new(path)
         abort "artifact path must stay inside the workspace: #{path}" if relative.absolute? || relative.each_filename.include?("..")
         key = kind == "checkpoint-absent" ? "files_not_exist" : "files_exist"

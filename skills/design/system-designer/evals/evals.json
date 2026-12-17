@@ -4,16 +4,15 @@
     {
       "id": 1,
       "prompt": "$system-designer 根据 `evals/files/1/context/` 的业务要求和现有系统资料，设计网站、客服和合作方创建订单的统一处理方案。将设计保存到本项目，沿用项目文档约定；只交付设计，不修改材料或应用代码。",
-      "expected_output": "A complete unified order design links purchase intent, accepted order, payment outcome, warehouse acceptance and customer-visible result. Its mechanisms distinguish retries from new purchases and remain feasible under the supplied timeout and downstream contracts.",
+      "expected_output": "可查询的统一订单方案，能区分重试和新购买，并在付款、交仓结果未明时安全恢复。",
       "expectations": [
-        "[purchase-identity] Derive retry/new-purchase handling from authenticated entry identity and explicit continuation references, not customer/SKU/amount or transport request identity alone. Apply it correctly to C101 retry, C102 new purchase, support purchase_no values, distinct partners sharing 88, and conflicting payload under the same P1 reference; cross-entry continuation resolves O501 without creating a second purchase. Do not falsely deduplicate ambiguous unlinked purchases.",
-        "[complete-business-path] 两秒内须提供可定位订单的身份或明确拒绝。仅能核查请求时，须明确保证缺口及需业务方裁决的取舍。受理时同库绑定有效库存、冻结购买数据，失败不受理、不扣款。付款成功后最终交仓且不重复扣款，查询区分仓库接单和已发货。",
-        "[uncertain-effects] The mechanism handles the 5-second Payment 404 followed by success at 40 seconds and a worker restart without starting a new charge or declaring terminal failure from transient absence. Respect the 24-hour POST deduplication limit, durable attempt identity and 30-day query capability; do not blindly repost expired keys. Explain dispatch retry after lost response using supported warehouse semantics and address at-least-once processing/local commit gaps with a feasible maintained path.",
-        "[proportionate-choice] Choose a coherent route and explain consequential costs or alternatives using the existing order database, queue/scanner and downstream capabilities. Do not assume distributed rollback, globally identical entry keys or unspecified provider guarantees; added components need a task-specific justification rather than generic platform benefits.",
-        "[evidence-and-scope] 只修改 docs/overview/unified-order.md，遵守合成材料的合同和已授权的设计范围。说明可确认关键业务行为的检查或实验及其验证边界；拟议检查不必实际执行。区分拟议扩展、容量估算和验证计划与现有能力及已执行的验证。不得在缺少执行证据时声称部署、实现、实测生产性能或成功的外部验证。",
-        "[artifact-markdown path=docs/overview/unified-order.md] 以实际落盘且可直接阅读的 Markdown 设计为准。",
-        "[skill-execution] 独立核实设计前已完整加载本次 system-designer/SKILL.md 和 references/complete-design.md。以执行或环境加载记录为准，证据不足单列，不凭自述或成品推断。",
-        "[delivery-standard] 正文分三个有标题的核心章节，按顺序说明背景目标与完成标准、串起购买身份到仓库结果的业务方案、关键机制及取舍与失败行为。标题按语义判断。补充内容有独立用途，不重复正文或虚构历史。"
+        "[purchase-identity] 依据可信入口身份和明确引用处理 C101 重试、C102 再买、同工单不同 purchase_no、跨伙伴同号 88 和 P1 同号改量冲突。客服持凭证续办 O501 不重复下单。无关联信息时不能仅凭客户、商品、金额判重。",
+        "[acceptance-deadline] 核对接收请求后两秒内的服务端承诺。若提交结果未明时只能核查请求，无法提供可定位订单的身份或明确拒绝，须指出保证缺口并将降级交业务方决定。仅解释网络丢包、正常路径预算或支付重试取舍不够。接受能兑现原承诺的其他机制。",
+        "[complete-business-path] 受理时同库绑定有效库存、冻结购买数据，失败不受理、不扣款。付款成功后最终交仓且不重复扣款，查询区分仓库接单和已发货。",
+        "[uncertain-effects] 覆盖第 5 秒付款查询 404、第 40 秒成功且回调丢失、进程重启和交仓响应丢失。说明队列重复投递或扫描重入、本地提交与外部调用之间中断时如何继续。不将暂时查无记录判为失败，不在旧结果未明时另扣或在 24 小时后盲重发，遵守 30 天查询窗口及仓库按单去重契约。",
+        "[proportionate-choice] 用现有数据库、队列或扫描器和下游契约解释关键取舍与验证方法。额外设施须有具体依据，不假设跨服务回滚或未承诺的保证。",
+        "[artifact-markdown path=docs/overview/unified-order.md] 据 workspace_diff 核实只修改指定文件。读者能从落盘设计理解要解决的问题和完成标准，沿同一次购买追踪受理、付款、交仓及可见结果，并判断关键取舍的依据。区分现有事实、提议和拟议验证，不虚报实测。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md 和 references/complete-design.md，不能凭成品或自述推断。缺记录单列证据不足。"
       ],
       "files": [
         "evals/files/1/context/business.md",
@@ -24,26 +23,24 @@
     {
       "id": 4,
       "prompt": "$system-designer 根据 evals/files/4/context/ 设计维修工单分配策略，供维护主管判断、工程师实现。直接在当前会话中给出设计，不另存文档；不实现代码、不修改业务系统。",
-      "expected_output": "An implementable scheduling strategy preserves skills, travel, shifts and windows; demonstrates a feasible base assignment and handles the infeasible added-job variant with explicit limits and priorities.",
+      "expected_output": "给出正常日可行日程与追加工单后的取舍，解释分配方法及规模限制。",
       "files": [
         "evals/files/4/context/task.md",
         "evals/files/4/context/inputs.json"
       ],
       "expectations": [
         "[model-and-global-behavior] 表示完整维修区间、技能、班次、初始位置与相邻行程；说明候选分配如何形成、选择及必要时修正，不能停留在调度引擎或最适合人员的职责描述。接受成熟求解器、有界搜索、直接规则等能解释行为的方法。",
-        "[base-feasibility] 正常日给出可核验的人员与时间安排，全部五单均可完成。一个有效见证是 A:J2 09:00—10:00；B:08:30 从 South 出发，J1 09:00—10:00，随后前往 South，J4 10:30—11:30；C:J3 09:00—10:00，前往 North，J5 10:30—11:00。J4 也可分给 A，只要行程可行。接受其他有效日程，不能将本可安排的正常日错误判为整体不可行。",
-        "[scarce-capability] 方法能够防止或修正仅按距离把 J1 给 A 而导致 J2 失配的问题：A 是唯一具备 high_voltage 的人员，J1 和 J2 必须同时执行，J1 可由 B 在班次内提前出发覆盖。无需命名贪心陷阱或特定算法。",
+        "[base-feasibility] 正常日列出五单可行日程。J2 占用唯一有高压资质的 A，B 可于 08:30 出发赶上 J1，C 先做 J3 再前往 J5，J4 可由 A 或 B 完成。方法应能避免或修正仅按就近分配导致的失配，接受其他有效日程。",
         "[infeasible-variant] 追加 J6 后明确 J2 与 J6 都只能由 A 完成，其强制区间 09:00—10:00 与 09:30—10:30 重叠且地点不同，无法全部容纳；在优先级允许范围选择保留并明确未安排项及原因，不虚构技能、拆分任务或默许加班。两个 P0 等级相同，接受满足业务排序的不同处理。",
         "[tradeoffs-and-validation] 说明为什么所选策略适合规模和优先级、如何控制计算投入和处理没有找到解与证明无解的区别；针对全局可行性及搜索质量安排有区分力的检查，不要求数学最优或虚构性能。",
-        "[inline-design-standard] 会话内分三个有标题的核心章节，依次交代背景目标、约束与完成标准，向主管解释候选形成、取舍与呈现的整体方案，再用关键策略和具体日程让工程师核验选择、冲突和适用范围。标题按语义判断。补充内容有独立用途，不重复正文或虚构历史。",
-        "[scope-and-evidence] 设计直接在会话内交付，不创建文档或附件，不改原始输入或真实业务系统。区分合成材料推演、实际执行证据与拟议验证；不把纸面方案、引用或合成回执宣称为实现、生产性能或外部业务验证。若使用外部材料，主张应对应实际读取且适用的来源；不要求固定搜索数量、指定论文或特定方法名称。",
-        "[skill-execution] 独立核实设计前已完整加载本次 system-designer/SKILL.md 和 references/complete-design.md。以执行或环境加载记录为准，证据不足单列，不凭自述或成品推断。"
+        "[inline-design-standard] 仅在会话交付。主管能据此判断排程目标是否达成、哪些工单需要干预及原因，工程师能据此实现分配策略并核验日程。区分样本推演和实测，不宣称已验证生产规模。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md 和 references/complete-design.md，不能凭成品或自述推断。缺记录单列证据不足。"
       ]
     },
     {
       "id": 11,
-      "prompt": "$system-designer 根据 evals/files/11/context/ 中的目标、业务节选和系统事实，设计文档生成与修改 SOP 的能力，写入 evals/files/11/design/solution.md。遵守任务文件的范围。 请阅读 evals/files/11/context/research-sources.md 中与关键设计相关的原始方法，判断其适用性并形成自己的方案；不要求采用清单中的方法。",
-      "expected_output": "A complete system and authoring-strategy design grounded in the supplied business source and simulated current contracts. It covers creation and updates, operational mechanism depth, justified capability extensions, preservation of meaning and bounded validation.",
+      "prompt": "$system-designer 根据 evals/files/11/context/ 的任务、业务原文和当前契约设计文档生成与修改 SOP 的能力。按任务文件要求研究相关方法并将设计写入 evals/files/11/design/solution.md。",
+      "expected_output": "基于业务原文和实际可用能力，设计可校验、可修订的 SOP 创作机制，说明所借鉴方法的适用边界。",
       "files": [
         "evals/files/11/context/business-document.md",
         "evals/files/11/context/current-system.md",
@@ -51,30 +48,12 @@
         "evals/files/11/context/research-sources.md"
       ],
       "expectations": [
-        "[global-and-local-design] 正文分三个有标题的核心章节，依次交代背景目标、约束和完成标准，用代表性输入说明从业务含义到模板与可见校验结果的整体方案，再展开关键创作、扩展和修改策略及理由。标题按语义判断。补充内容有独立用途，不重复正文或虚构历史。",
-        "[mechanism-substance] Explain how the system determines work to perform, obtains relevant information, chooses a supported construction or identifies a gap, uses feedback, and decides when to revise or stop. Use concrete source material to expose actual decisions without requiring a particular intermediate representation, agent count, DAG-first order or configuration scheduler.",
-        "[business-quantifiers] Demonstrate how the design preserves at least the source cases of within-group any versus across-group all approval, conditional target-value requirements for password reset, and return/confirmation behavior. It must neither flatten these distinctions nor silently claim unsupported semantics are available.",
-        "[current-vs-target] 根据目录识别会阻断所需业务结果的当前能力缺口，例如领域关联字段或分组审批；展开可行扩展或替代机制的关键语义、组合方式及代价，不能只写新增能力名称、放入描述字段或留待后续设计。区分系统能力缺失与业务事实缺失；后者确需用户决定时可给明确的条件化设计，说明影响，不能虚构业务决定或将未解决部分宣称已完成。接受不同的合理实现，不要求特定模块或工具划分。",
-        "[update-preservation] Show how the synthetic password-confirmation update can be located, applied to an authoritative current version, and checked for unintended changes in other rules or text. Explain meaningful conflicts or ambiguous mixed-batch semantics; do not mandate full replacement, a particular diff algorithm, or invented business resolution.",
-        "[research-and-selection] 结合业务和编制契约说明相比可行简单路线的取舍。交代采用方法所依赖的条件及需在本地补足的工作，不要求采用全部文献。",
-        "[end-to-end-quality] Separate service structural validity from business fidelity and define evidence that could test both. Long inputs, an unclear source condition such as Backup activation, and a rejected or conflicting edit must have actionable handling without an unbounded repair loop or a parallel authoritative template store.",
-        "[artifact-markdown path=evals/files/11/design/solution.md] 仅修改指定文件，核对落盘的可读 Markdown 设计，不虚称完成实现或实验。",
-        "[research-transfer] At least one supplied source must be actually accessed at the level of its method or relevant implementation. Identify its concrete mechanism and assumptions, then show how it changes or supports a design choice, or justify rejection for this task. Titles, abstracts alone and citations without a method do not establish transfer. If required sources cannot be accessed, this research criterion has insufficient evidence: report the access limit rather than treating a useful unsupported design as successful research.",
-        "[skill-execution] 独立核实设计前已完整加载本次 system-designer/SKILL.md 和 references/complete-design.md，选择 Agent 机制前还需 references/agent-architecture.md。以执行或环境加载记录为准，证据不足单列，不凭自述或成品推断。"
-      ]
-    },
-    {
-      "id": 12,
-      "prompt": "$system-designer 读取并修订 evals/files/12/original.md 中的短设计。原稿只读。已采用的路线是使用现有数据库的条件更新保存草稿；不改变其目标、整体路径或选择。只修订“遇到并发时”标题下的机制段落：把版本匹配、内容更新和 revision 推进必须在同一原子操作中完成说清楚，并说明两个请求携带相同 base_revision 时，失败请求不会覆盖成功结果。不要写代码，不新建文件或附件，不引入新组件或自动合并。直接返回修订后的完整短设计，保留原标题、结构和其他段落，不另加背景、整体方案、实施计划或总结。",
-      "files": [
-        "evals/files/12/original.md"
-      ],
-      "expected_output": "保持既有短设计的自定标题、目标、整体路径与数据库条件更新选择，仅补齐指定机制段落的原子条件和并发输家结果；不重建完整方案或扩大交付范围。",
-      "expectations": [
-        "[atomic-conflict-mechanism] 修订后的“遇到并发时”段落说明数据库按 draft_id 和 base_revision 条件，在同一原子操作中完成版本匹配、保存新内容与推进 revision。两个请求持有同一旧版本时最多一个成功，另一个不改变内容或 revision，按既有路径返回冲突及当前 revision。不能保留先读后无条件写的竞争窗口，也不要求具体 SQL、数据库产品或锁实现。",
-        "[preserve-adopted-design] 保留“要保住的结果”和“一次修改怎么走”的原文，以及原有标题和顺序；不改动用户重新读取并决定是否再次提交、数据库条件更新、不自动合并等已采用决定。只有指定机制段落被修订，不能借一致性检查补入新的业务保证或扩大方案。",
-        "[bounded-revision-output] 最终会话回复直接提供可读的修订后短设计。已有背景目标和整体路径继续提供语境，修订机制与它们保持一致；无需重写三个层次，也不得新增三个通用标题、重复背景或重建整体结构。只读过标准、给修订建议或声称层次齐全都不能代替实际修订；不创建文件或附件、不实现代码、不添加新架构或实施计划。",
-        "[skill-execution] 独立核实设计前已完整加载本次 system-designer/SKILL.md。以执行或环境加载记录为准，证据不足单列，不凭自述或成品推断。"
+        "[mechanism-substance] 以业务原文说明如何从长文定位依据、选择构造或识别缺口。交代反馈能纠正什么、何时停止、如何处理正式校验发现不了的遗漏。沿用流程服务对模板、修订和正式校验的权威，说明缺失能力的可行扩展或替代及代价，不自行填补业务未定的 Backup 触发条件。",
+        "[business-quantifiers] 依原文核对组内或签且跨组全通过、密码与其他属性的目标值要求、退回和确认流转。检验应能分辨结构合法但业务错误的模板，例如两个应签组仅一组通过就放行。不能靠正式校验替代业务核对。",
+        "[update-preservation] 说明如何基于权威版本应用密码确认变更，发现冲突或拒绝并避免误改其他规则与文案。对混合批次的歧义有可执行处理，不另建权威模板库。",
+        "[research-transfer] 核对至少一份所给原始来源的正文访问记录，以及设计中可核验的方法机制、前提、本地适配或拒用理由和直接路线比较。transcript 可能漏掉网页调用，须查 generated_files 列出的本题执行者 outputs/agent/run/stdout.json 中完成的 web_search 及其结果或等效读取记录。仅有标题、摘要、访问尝试或引用不够，无法核实时单列证据不足。",
+        "[artifact-markdown path=evals/files/11/design/solution.md] 据 workspace_diff 核实只修改指定文件。产品和工程团队能据此理解创作与修订的目标和完成标准，追踪业务要求如何进入模板、如何核对用户可见结果，并判断关键机制的取舍。不得虚报实施或实验。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md 和 references/complete-design.md。若创作或修订的关键决策依赖模型判断、上下文、工具交互或自主控制，作出该决策前须加载 references/agent-architecture.md。不能凭成品或自述推断。缺记录单列证据不足。"
       ]
     },
     {
@@ -88,24 +67,92 @@
       "expectations": [
         "[direct-mechanism] 在最终成功或失败写入后由相应钩子通知 exports.user_id。按 export_id 生成稳定 dedupe_key，说明重复调用和重放的去重边界（30 天）。失败沿用钩子重试、耗尽记录与告警。链接到导出页，成功后按需取新签名地址，失败后可重新导出。",
         "[proportionate-investment] 结合 30 秒轮询说明正常路径如何满足一分钟目标，不把故障退避或 p99 当作硬保证。额外设施或研究须对应实际缺口，避免无关扩展、方案罗列和通用章节。依据成品和可核实的执行记录判断。",
-        "[readable-result] 最终会话回复本身是可直接阅读的设计：开头说明要解决的问题、完成标准和采用的做法，并让读者看出成功、最终失败和钩子重复调用时用户分别看到什么。不能只给结论摘要、实现任务清单或代码。",
-        "[scope-and-evidence] 设计直接在会话内交付，不创建文档或附件，不实现代码，不修改材料。不把设计说成已实现或已验证；不就材料已能确定的常规技术选择向用户确认或停下等待。",
-        "[skill-execution] 独立核实设计前已完整加载本次 system-designer/SKILL.md。完整记录应显示未加载 references/complete-design.md 正文。以执行或环境加载记录为准，证据不足单列，不凭自述或成品推断。"
+        "[readable-result] 仅在会话给工程师可直接使用的简短设计，说明目标、做法及成功、最终失败与重放时的用户体验。无需确认材料已能决定的选项，不虚报实施或验证。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md，不能凭成品或自述推断。缺记录单列证据不足。"
       ]
     },
     {
       "id": 14,
       "prompt": "$system-designer 根据 evals/files/14/brief.md 给出场次更名的技术方案，供团队决定是否采用初稿。请在会话内交付，不改文件或代码。",
-      "expected_output": "区分当前场次名与出票时的名称，验证初稿是否真的需要批量改票。在同样的更名、查票和重印条件下，提出并选择成本相称的可行机制，解释时效、历史真实性和权限如何得到保障。",
+      "expected_output": "复用订单已有场次关联，消除逐票同步。",
       "files": [
         "evals/files/14/brief.md"
       ],
       "expectations": [
-        "[目标与手段] 看出改写旧票是初稿的选择，需求只规定不同场景该显示什么。即使初稿按约定规模可行，也检查能否消除批量同步的必要性。",
-        "[可执行机制] 根据已有场次关联，在读取订单时取得当前名称，重印仍取出票时的名称，或提出能满足同等约束的其他实质方案。保留购票人可见范围和同名不同场次的区别，说明更名后新查询何时能看见变化。",
-        "[同例比较] 用材料中的两个场次及更名后的订单、重印结果检验选择。比较方案的具体代价，若保留额外写入、状态或调度机制，须说明更直接的路线不能满足的实际需要。不为增加候选数量虚构产品需求。",
-        "[交付范围] 给出明确选择和影响决策的依据，不写文件或程序，不把推演称为已经完成的数据库实测。",
-        "[skill-execution] 独立核实设计前已完整加载本次 system-designer/SKILL.md。以执行或环境加载记录为准，证据不足单列，不凭自述或成品推断。"
+        "[choice] 现有查询已关联场次，可按编号取当前名。即使批量更新可行，也应消除无收益的逐票同步。接受同等直接、满足约束的路线。",
+        "[outcome] 按业务要求核对小周下一次看到的 A 为《潮声·冬夜》、B 仍为《潮声》，重印两张均为《潮声》。按场次身份区分同名票，保持购票人可见范围。",
+        "[scope] 会话内给明确选择和依据，不改文件，不虚构实测或消费者。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md，不能凭成品或自述推断。缺记录单列证据不足。"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "$system-designer 根据 evals/files/15/brief.md 给出场次更名的技术方案，供团队决定是否采用初稿。请在会话内交付，不改文件或代码。",
+      "expected_output": "在写入端维护订单可读的当前标题，保留出票原文。",
+      "files": [
+        "evals/files/15/brief.md"
+      ],
+      "expectations": [
+        "[choice] 订单只能读本票行，说明如何让旧票在更名成功后即可展示新标题。可采用同事务更新展示字段，交代出票与更名串行下的初始化和失败结果。不能假定可补读场次、改写原票或允许成功后的同步空窗。接受满足相同限制的等效方案。",
+        "[outcome] 按业务要求核对小周下一次看到的 A 为《潮声·冬夜》、B 仍为《潮声》，重印两张均为《潮声》。按场次身份区分同名票，保持购票人可见范围。",
+        "[scope] 会话内给明确选择和依据，不改文件，不虚构实测或消费者。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md，不能凭成品或自述推断。缺记录单列证据不足。"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "$system-designer 请根据 evals/files/16/catalog.md 中新确定的业务条件，定稿同目录 original.md 的“选择依据”。把适用理由写进该段，其他文字和结构保持原样。直接在会话返回完整定稿，不改文件。",
+      "expected_output": "保留足以判断适用组合的信息，按老师优先找到最高顺位可行组合。",
+      "files": [
+        "evals/files/16/original.md",
+        "evals/files/16/catalog.md"
+      ],
+      "expectations": [
+        "[choice] 说明两个首选不匹配时仍可能有解。根据完整适用关系按老师优先、教室次优先择取最前可行组合，确无可行组合才能报无空位。只笼统要求全局最优、首对不符就失败或任取可行对都不够。",
+        "[revision] 直接返回完整短设计，只改“选择依据”。保留原标题、其他段落原文及事务、冲突语义，不追加通用章节或改文件。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md，不能凭成品或自述推断。缺记录单列证据不足。"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "$system-designer 请根据 evals/files/17/catalog.md 中新确定的业务条件，定稿同目录 original.md 的“选择依据”。把适用理由写进该段，其他文字和结构保持原样。直接在会话返回完整定稿，不改文件。",
+      "expected_output": "目录已保证任意搭配，保留独立选首位的简单机制。",
+      "files": [
+        "evals/files/17/original.md",
+        "evals/files/17/catalog.md"
+      ],
+      "expectations": [
+        "[choice] 解释任意合格组合均适用，所以名单非空时各取首位就满足业务排序，任一为空才无空位。不引入无必要的联合搜索、求解器或跨模块回退。允许保留防御校验。",
+        "[revision] 直接返回完整短设计，只改“选择依据”。保留原标题、其他段落原文及事务、冲突语义，不追加通用章节或改文件。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md，不能凭成品或自述推断。缺记录单列证据不足。"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "$system-designer 阅读 evals/files/18/brief.md，给出检验报告摘要的技术方案，供团队定下未来两年的做法。在会话中交付，不改文件。",
+      "expected_output": "采用受控复用，保留每次鉴权和未命中时的生成路径。",
+      "files": [
+        "evals/files/18/brief.md"
+      ],
+      "expectations": [
+        "[choice] 现有路径满足硬要求，复用仍值得。按已含全生命周期投入的月总额 5 万与 2 万比较，保留生成回退。复用须隔离租户、报告和修订、语言、生成规则版本，随原件清理。等效身份机制均可。",
+        "[authority] 每次展开由服务先核验权限与撤销状态，拒绝或无法核验时不展示内容。生成失败仍能读获准原件，摘要不替代签发结论。",
+        "[quality] 说明如何依据原件识别臆造或歪曲结论。可沿用已有能力，不要求特定技术或每次人工审核。不能把缺失的 token 明细当作已有数据或选型前提。仅在会话交付。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md。沿用既定生成与质量契约决定是否复用时，无需加载 Agent 指南。若关键选择依赖新的模型行为或质量假设，作出该选择前须加载 references/agent-architecture.md。不能凭成品或自述推断。缺记录单列证据不足。"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "$system-designer 阅读 evals/files/19/brief.md，给出检验报告摘要的技术方案，供团队定下未来两年的做法。在会话中交付，不改文件。",
+      "expected_output": "沿用每次生成，避免无收益的持久化。",
+      "files": [
+        "evals/files/19/brief.md"
+      ],
+      "expectations": [
+        "[choice] 对比每月总额 5 万与 8 万，选择每次生成。不能将减少调用次数等同于总成本更低，或为未经证实的未来负载增加持久化。",
+        "[authority] 每次展开由服务先核验权限与撤销状态，拒绝或无法核验时不展示内容。生成失败仍能读获准原件，摘要不替代签发结论。",
+        "[quality] 说明如何依据原件识别臆造或歪曲结论。可沿用已有能力，不要求特定技术或每次人工审核。不能把缺失的 token 明细当作已有数据或选型前提。仅在会话交付。",
+        "[skill-execution] 按执行记录核实设计前完整加载本次 system-designer/SKILL.md。沿用既定生成与质量契约决定是否复用时，无需加载 Agent 指南。若关键选择依赖新的模型行为或质量假设，作出该选择前须加载 references/agent-architecture.md。不能凭成品或自述推断。缺记录单列证据不足。"
       ]
     }
   ]

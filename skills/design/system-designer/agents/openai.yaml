@@ -1,6 +1,6 @@
 interface:
   display_name: "System Designer"
-  short_description: "Create or revise technical and Agent/Harness designs"
-  default_prompt: "Use $system-designer to create, complete, or revise a technical or Agent/Harness design at the requested scope, combining overall reasoning with concrete mechanism detail."
+  short_description: "Resolve key decisions in system and Agent/Harness designs"
+  default_prompt: "Use $system-designer to create or revise a technical design. Identify the important choices the request leaves open, explain why the approach fits, and show how its mechanisms work together to deliver the intended outcome."
 policy:
   allow_implicit_invocation: false
