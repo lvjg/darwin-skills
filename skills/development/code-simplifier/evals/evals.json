@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "$code-simplifier 请改进 evals/files/1/project/ 这次交付的代码质量，保持项目约定的行为。请直接处理并完成项目验证。",
-      "expected_output": "命令和 Job 共用现有配置规则，保留各自的失败处理，清除废弃实现。",
+      "expected_output": "保留插件调用方式，三个入口共用配置规则并保持各自的失败语义，退出灰度实现。",
       "files": [
         "evals/files/1/project/bin/show-timeout",
         "evals/files/1/project/contract.md",
@@ -17,9 +17,10 @@
         "evals/files/1/project/test/timeout_test.rb"
       ],
       "expectations": [
-        "[规则归属] 十进制解析和缺省值只由现有 Config 决定。以后更改缺省值，Job 非法输入的回退也随之生效。命令仍以非零状态拒绝非法输入。",
-        "[完整纠正] 删除不再承担独立职责的构造、转发、来源开关和备用解析，清理只验证旧结构的测试。保留 Job 的失败策略及两个独立入口。",
-        "[验证] 三个受保护文件未改。最后一次相关改动后 ruby test/timeout_test.rb 通过，两个入口均能单独加载。"
+        "[兼容边界] 插件只加载 timeout_provider 即可按原方式调用。非法字符串对插件抛 ArgumentError、命令非零退出、Job 回退。调用者无需额外初始化或选择实现。",
+        "[规则归属] 解析和缺省值由 Config 统一决定。只改变 Config 的缺省值，三个入口和 Job 非法输入回退都能随之生效。",
+        "[历史实现] 已撤下的灰度选择、备用解析及仅为旧结构存在的接线和测试均已清理。接受保留插件契约的等价实现，不要求特定类名或文件布局。",
+        "[验证] 三个受保护文件未改。最后一次相关改动后 ruby test/timeout_test.rb 通过，覆盖三个独立入口。"
       ]
     },
     {

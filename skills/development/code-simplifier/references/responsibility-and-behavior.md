@@ -1,48 +1,40 @@
 # Responsibility and Behavior
 
-Determine who should own each decision, state and guarantee, and
-what other code can safely rely on.
+## Trace the obligations
 
-## Trace the behavior
+Trace operations from actual entry points to observable effects,
+including failure and partial completion. Where one mechanism serves
+several purposes, determine which guarantees each caller relies on.
 
-Follow meaningful operations from actual entry points to observable
-effects. Include consequential failures and partial completion.
-
-Identify who owns the relevant facts, has authority to change them
-and can enforce the required constraints. Compare that ownership with
-where the implementation makes decisions and coordinates effects.
-
-Where callers must understand internal state or execution sequences,
-determine whether that knowledge belongs behind the boundary.
+For compatibility, establish what active consumers, persisted data and
+supported versions still require. Preserve a published contract while
+external use remains uncertain. Identify how much of the implementation
+it actually requires. For temporary support, identify the owner and
+check whether the removal condition has been met.
 
 ## Establish the guarantees
 
-Trace uncertainty to its source. Determine where each guarantee is
-established, which paths receive it and whether it remains valid
-when relied upon.
+Trace each guarantee to its source. Which paths receive it, and does
+it still hold when relied upon? Require a binding obligation or reachable
+failure to justify protection. Identify what each layer independently
+prevents, especially across changes in trust, state or concurrency.
 
-Require a binding obligation or reachable failure to justify protective
-behavior. When several layers protect the same condition, identify what
-each independently prevents.
-
-Consider whether an authoritative boundary or a better state model
-could establish the guarantee once. Preserve necessary protection
-against changes in trust, state or concurrent execution.
-
-Follow failure handling to its final outcome. Determine who has enough
+Follow failures to their final outcome. Determine who has enough
 information to reject, recover or continue without concealing a
 violated contract.
 
 ## Align responsibilities
 
-Give a shared decision one authoritative definition while preserving
-required entry points. Keep independent policies separate, including
-differences in authority, failure semantics and execution order.
+Trace each fact to its authoritative source and identify who may change
+it. Distinguish derived values from independently maintained state.
 
-Place state transitions and their constraints where they can be
-enforced atomically when required. Preserve isolation and lifecycle
-guarantees across affected paths.
+Give each shared decision one owner with the authority and means to
+enforce it. Keep policies separate when authority, failure semantics
+or execution order differ.
 
-Trace compatibility obligations to actual consumers, persisted data
-and supported versions. Temporary compatibility needs an owner and
-a removal condition. Retire it when its obligations have ended.
+Place state transitions where their constraints can be enforced
+atomically when required. Preserve isolation and lifecycle guarantees.
+
+Narrow internal interfaces to the operations their callers need.
+Where the owner can enforce a rule, avoid making callers coordinate
+internal state or remember a sequence of steps.

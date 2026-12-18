@@ -11,21 +11,19 @@ unchanged when the benefit does not justify the cost and risk.
 
 ## Establish the scope
 
-Identify the candidate, comparison base and authorized changes. Preserve
-unrelated work. Account for the whole candidate, including supporting
-changes outside the main execution path.
+Identify the candidate, comparison base and authorized changes. Include
+supporting changes outside the main execution path. Preserve unrelated work.
 
-Recover required outcomes, failure semantics, public entry points and
-constraints from the request and active contracts. Code, comments and
-tests can share an unsupported assumption. An absent local caller does
-not establish that a published surface is unused.
+Use the request and active contracts to establish required outcomes,
+entry points and failure semantics. Code, comments and tests may all
+inherit the same outdated assumption.
 
 ## Investigate before editing
 
 - [Solution and reuse](references/solution-and-reuse.md) — What work
-  could a better solution or an established capability eliminate?
+  could disappear if we revisited the choices that introduced it?
 - [Responsibility and behavior](references/responsibility-and-behavior.md)
-  — Where should decisions, state and guarantees belong?
+  — Which guarantees still matter, to whom, and who should enforce them?
 
 For changes that cross responsibility boundaries, use two independent
 read-only agents in parallel when permitted. Give each the same scope
@@ -39,18 +37,17 @@ visible even when they share a cause.
 ## Decide and implement
 
 One agent owns decisions and edits. Before editing, reconcile the
-findings into one plan. For each, identify what the proposed change
-will resolve or why it should remain. Reuse the identifiers through
-verification.
+findings into one plan. Record the proposed change or reason for
+retaining each item. Reuse the identifiers through verification.
 
-Compare alternatives under the same obligations. Choose the smallest
-complete change that removes the burden without transferring it to
-callers, tests or another abstraction. Update affected wiring and
-consumers together.
+Choose the smallest complete change that preserves required guarantees
+without shifting the burden to callers, tests or another abstraction.
+Update affected consumers and remove obsolete paths along with anything
+that served them alone.
 
-When a policy is unsettled, preserve it and still make improvements
-that do not depend on deciding it. Report contract changes, architectural
-decisions or independent repairs that require separate authorization.
+Preserve unsettled policies and continue with improvements independent
+of those decisions. Report contract changes, architectural decisions
+or independent repairs that require separate authorization.
 
 ## Check the result
 

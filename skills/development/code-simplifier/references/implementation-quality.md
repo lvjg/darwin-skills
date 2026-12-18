@@ -1,40 +1,34 @@
 # Implementation Quality
 
-Read the resulting code as a maintainer unfamiliar with its development.
-Identify what a reader must reconstruct, remember or coordinate to
-understand and safely change it.
+Read the result as a maintainer unfamiliar with its development.
 
 ## Express behavior directly
 
-Follow a meaningful decision from input to result. Consider how easily
-a reader can explain the rule, its precedence and its effects, even
-within a single function.
+Follow a meaningful decision from input to result. Can a reader explain
+the rule, its precedence and its effects, even within a single function?
 
-Use domain language and familiar project idioms. Choose representations
-that make valid states and relationships apparent. Arrange control flow
-and data flow so that readers can follow the operation without mentally
-reconstructing intermediate state.
+Use domain language and familiar project idioms. Make valid states and
+relationships apparent. Arrange control and data flow so readers can
+follow the operation without reconstructing intermediate state.
 
 Judge indirection by the understanding it saves. Use comments to
 preserve reasoning and constraints that the code cannot express.
 
-## Reduce maintenance effort
+## Rehearse a change
 
-Walk through a change grounded in actual usage, relevant history or
-an agreed requirement. Locate the source that maintainers edit and
-follow the work needed to make and verify the change.
+Choose a plausible change grounded in actual usage, history or an
+agreed requirement. Compare the work to make and verify it before
+and after simplification. Distinguish knowledge maintained by hand
+from generated representations and independent checks.
 
-Look for new obligations the simplification placed on maintainers.
-Can a caller follow the interface as written and still break a guarantee?
-
-Distinguish manually maintained knowledge from generated representations
-and independent verification. Improve the source where the maintenance
-work occurs.
+What must a maintainer now know or update elsewhere? Try changing
+one component within its stated contract. If another component breaks,
+make the hidden dependency explicit or eliminate it.
 
 ## Improve verification and diagnosis
 
-Consider a plausible incorrect implementation. Determine whether the
-tests would detect it and whether a maintainer could locate the failure.
+Consider a plausible incorrect implementation. Would the tests detect
+it and help a maintainer locate the failure?
 
 Keep tests with the responsibility they verify. Reuse established suites,
 real entry points and contract-checked fixtures where suitable. Preserve
