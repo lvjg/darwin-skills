@@ -18,27 +18,31 @@ Use the request and active contracts to establish required outcomes,
 entry points and failure semantics. Code, comments and tests may all
 inherit the same outdated assumption.
 
-## Investigate before editing
+## Investigate independently
 
-- [Solution and reuse](references/solution-and-reuse.md) — What work
-  could disappear if we revisited the choices that introduced it?
-- [Responsibility and behavior](references/responsibility-and-behavior.md)
-  — Which guarantees still matter, to whom, and who should enforce them?
+Before editing, launch three independent read-only agents in parallel.
+Give each the same candidate, scope and obligations, and one guide.
 
-For changes that cross responsibility boundaries, use two independent
-read-only agents in parallel when permitted. Give each the same scope
-and constraints and its own guide. Otherwise examine the questions
-separately yourself.
+- [Solution and implementation](references/solution-and-implementation.md)
+  — Reconstruct a simpler solution from the requirements.
+- [Responsibility and collaboration](references/responsibility-and-collaboration.md)
+  — Trace who makes each decision and enforces its guarantees.
+- [Clarity and evolution](references/clarity-and-evolution.md)
+  — Rehearse a realistic change and how to verify it.
 
-Give each finding a short identifier and connect the evidence to the
-maintenance burden and a possible remedy. Keep distinct consequences
-visible even when they share a cause.
+Ask each agent what justifies the work. Request a short identifier,
+evidence, maintenance cost and possible remedy for each finding.
+Flag uncertainty that affects the decision.
+
+If delegation is unavailable or prohibited, conduct the inquiries
+separately using the same guides.
 
 ## Decide and implement
 
-One agent owns decisions and edits. Before editing, reconcile the
-findings into one plan. Record the proposed change or reason for
-retaining each item. Reuse the identifiers through verification.
+The main agent alone decides and edits. Reconcile the findings into
+one plan before editing. Group by cause, keeping distinct consequences
+visible. Use each identifier to record the planned change or reason
+to retain the current behavior.
 
 Choose the smallest complete change that preserves required guarantees
 without shifting the burden to callers, tests or another abstraction.
@@ -51,22 +55,21 @@ or independent repairs that require separate authorization.
 
 ## Check the result
 
-Apply [Implementation quality](references/implementation-quality.md)
-to the resulting code and tests. Compare observable effects with the
-candidate as received. Where useful, run the same focused check against
-both versions.
+Check each finding against the result. Revisit the proposed maintenance
+scenario to compare effort before and after, including newly introduced
+work. Resolve remaining in-scope issues.
 
-If a caller would observe a changed outcome or guarantee, isolate the
-difference. When permitted, get an independent read-only review of that
-difference and its affected callers. Otherwise trace it directly.
-Justify any change from existing obligations independently of new tests.
-Restore unsupported differences while keeping independent improvements.
+Compare observable effects with the original candidate, using the same
+focused checks where useful. If a caller's outcome or guarantee changes,
+get an independent read-only review of that difference and its consumers.
+If unavailable or prohibited, trace it directly. Justify changes from
+existing obligations independently of new tests. Restore unsupported
+differences while keeping independent improvements.
 
-Check each finding against the final implementation. Fix remaining
-in-scope issues and give concrete reasons for what remains. Run focused
-checks after the last relevant edit, covering consequential failures
-and effects.
+After the last relevant edit, run focused checks covering observable
+effects and consequential failures. If an assertion changes, verify
+that errors it caught still fail the suite wherever its guarantee applies.
 
-Lead with what improved or why no change was warranted. Summarize the
-scope, behavior preserved, verification commands and results, and
-remaining limits.
+Lead with the improvement or why no change was warranted. Report scope,
+preserved behavior, verification commands and results, remaining limits
+and reasons for unresolved findings.

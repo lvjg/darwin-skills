@@ -1,4 +1,4 @@
-# Solution and Reuse
+# Solution and Implementation
 
 ## Reconstruct the solution
 
@@ -9,9 +9,8 @@ Imagine removing a mechanism and routing callers directly to the
 underlying capability. What would break? Which supporting work would
 lose its purpose?
 
-Where a new approach has replaced an earlier one, compare the two paths
-against the same outcomes. Identify any remaining contribution unique
-to the old path and whether the simpler solution can provide it.
+When two paths coexist after a replacement, identify what the old
+implementation still contributes. Could the simpler path provide it?
 
 ## Discover existing capabilities
 
@@ -26,7 +25,7 @@ reliably provide and what the application must still decide.
 
 ## Compare the alternatives
 
-Consider direct use of the capability while preserving required
-differences and intentional upstream parity. Weigh the work eliminated
-against integration, dependency, runtime and upgrade costs. A small
-local implementation may remain preferable.
+Hold behavioral and operational constraints constant, including
+intentional upstream parity and required differences. Weigh the work
+eliminated against integration, dependency, runtime and upgrade costs.
+A small local implementation may remain preferable.
