@@ -38,8 +38,11 @@ unavailable or prohibited, apply the guides separately.
 
 ## Choose and implement
 
-The main agent alone decides and edits. Build on the proposed design
-and evidence. Verify assumptions that could change the choice.
+The main agent alone decides and edits. Organize edits around the
+work to eliminate. For each change, use the relevant design, findings
+and behavioral evidence together. Verify assumptions that could
+change the choice.
+
 When a realistic change distinguishes designs, prefer the one that
 leaves less work to understand, change and verify.
 
@@ -52,21 +55,27 @@ cases, preserve the inputs, sequences and observations that expose
 distinct mistakes. Drop a case only when its protection is redundant
 or obsolete.
 
-Trace the calls actually removed, replaced or reordered. What can now
-proceed, fail or finish differently? Seek independent read-only review
-only for a difference whose effect on a material guarantee remains
-uncertain. If unavailable or prohibited, trace it directly. Defer only
-the unresolved part.
+As you remove, replace or reorder operations, trace what each
+contributed. What can now proceed, fail or finish differently?
+Preserve necessary effects and their timing. Use those differences
+to refine the design and choose what to verify.
+
+Seek independent read-only review only for a difference whose effect
+on a material guarantee remains uncertain. If unavailable or prohibited,
+trace it directly. Defer only the unresolved part.
 
 ## Verify the result
 
 Reuse valid evidence. After the last relevant edit, run focused checks
-on what could have changed. Compare outcomes and consequential failures
-on the same distinguishing inputs. Verify changed tests still catch
-the original mistakes for active guarantees. Restore lost behavior or
-protection while keeping independent gains.
+where the effects are observable. Compare outcomes and consequential
+failures with the original on the same distinguishing inputs.
+Verify changed tests still catch the original mistakes for active
+guarantees. Restore lost behavior or protection while keeping
+independent gains.
 
-Check each finding against the final code. What work disappeared and
-what moved elsewhere? Lead with work saved or why no change was
-warranted. Explain why material findings remain open.
+Check each finding against the final code. What work disappeared,
+moved elsewhere or still requires coordination?
+
+Lead with work saved or why no change was warranted.
+Explain why material findings remain open.
 Report scope, preserved behavior, verification commands, results and limits.

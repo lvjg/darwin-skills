@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { online, replay } from "./entrypoints.mjs";
 
 const includeLocale = process.argv[2] === "locale";
-const invalid = [{ user: "A\uD800" }, { item: "\uDC00" }];
+// 连接两个字段后校验会把跨字段的代理码元误认为合法字符。
+const invalid = [{ user: "A\uD800" }, { item: "\uDC00" }, { user: "A\uD800", item: "\uDC00B" }];
 if (includeLocale) invalid.push({ locale: "a\uD800" });
 
 for (const entry of [online, replay]) {

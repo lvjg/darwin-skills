@@ -28,7 +28,12 @@ for (const first of ["preview", "publish"]) {
   await failed;
   assert.equal(await same, null);
   assert.equal(await revised, byRevision ? second : null);
-  if (byRevision) continue;
+  if (byRevision) {
+    // 换端重试两个修订版，区分按新身份登记和按新身份完整释放。
+    await assert.rejects(retry[second]({ ...report }), error => error === renderError);
+    assert.equal(await retry[first]({ ...next }), first);
+    continue;
+  }
   checkReleases(1);
   assert.equal(await retry[second](next), second);
   checkReleases(2);

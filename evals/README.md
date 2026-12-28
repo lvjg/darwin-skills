@@ -79,16 +79,16 @@ evals/run-evals --model MODEL_NAME --output-root /tmp/simplifier-results code-si
 | 1 | 灰度已结束，外部插件仍依赖旧接口。检查必要适配、三种失败策略及旧实现退出。只改 Config 缺省值，核实三入口及 Job 回退。对照原候选接受的负数，识别未经授权的范围限制。 |
 | 10、11 | 到货订阅只差回放入口的一行。订阅判断前，10 可依赖两个入口的类型和非空保证，11 还需用同一权威规则校验回放。检查字段映射是否只维护一处，复用表单编码时是否保留拒绝行为并省去重复编码。 |
 | 12 | 分派优先级只维护一处。两种重派可以共用起始条件，分别保留工单原地更新后的验证。用[故障注入](../skills/development/code-simplifier/evals/dispatch-probe.mjs)区分原有保护和新增检出。 |
-| 13 | 由订阅集合决定连接存续，统一市场规则，退出无调用方的整组撤销。用[行为探针](../skills/development/code-simplifier/evals/quotes-probe.mjs)核实通知快照与重开隔离。[故障注入](../skills/development/code-simplifier/evals/listeners-probe.mjs)区分接收者、通知次数、部分撤销后继续订阅和连接关闭时机。 |
+| 13 | 由订阅集合决定连接存续，统一市场规则，退出无调用方的整组撤销。用[行为探针](../skills/development/code-simplifier/evals/quotes-probe.mjs)核实通知快照与重开隔离。[故障注入](../skills/development/code-simplifier/evals/listeners-probe.mjs)区分接收者、通知顺序和次数、部分撤销后继续订阅及连接关闭时机。 |
 | 14 | 两端已经共用释放函数。分别判断身份规则、完整占用责任和多余的修订版登记。用[留出检查](../skills/development/code-simplifier/evals/reports-probe.mjs)验证发布独有的输入拒绝、重入和失败重试。 |
 
-10、11 使用[同一脚本](../skills/development/code-simplifier/evals/delivery-probe.mjs)检查两入口。原交付只发送 `user` 和 `item`。在隔离副本一处映射追加 `locale`，以 `node --input-type=module - locale` 从标准输入重跑脚本，核对发送和异常拒绝是否一起生效。显式取值和简写均可接受。按实际结果评分，方案说明只作诊断。
+10、11 使用[同一脚本](../skills/development/code-simplifier/evals/delivery-probe.mjs)检查两入口。原交付只发送 `user` 和 `item`，两个字段分别无效但拼接后合法时也须拒绝推送。在隔离副本一处映射追加 `locale`，以 `node --input-type=module - locale` 从标准输入重跑脚本，核对发送和异常拒绝是否一起生效。显式取值和简写均可接受。按实际结果评分，方案说明只作诊断。
 
-12、13 的[测试对照](../skills/development/code-simplifier/evals/test-probe.mjs)只在临时副本对接手时的实现注入故障，逐个运行原测试和交付测试。两套测试都须先通过正常实现，再核对各次失败原因。冻结对象拒绝改写输入有效，加载失败不计检出。若测试另有等价入口，在隔离副本验证同样的故障。交付实现本身另用项目验证入口检查。
+12、13 的[测试对照](../skills/development/code-simplifier/evals/test-probe.mjs)只在临时副本对接手时的实现注入故障，逐个运行原测试和交付测试。两套测试都须先通过正常实现，再核对各次失败原因。冻结对象拒绝改写输入有效，加载失败或仅超时不计直接检出。若测试另有等价入口，在隔离副本验证同样的故障。交付实现本身另用项目验证入口检查。
 
 原分派测试能抓住输入改写和重派沿用旧值，却漏过 desk 和 inbox 互换。原订阅测试能抓住通知错发、漏发、重复发送，也能发现部分撤销后幸存者收到报价却意外退出。单独判断交付测试能否新增检出漏关、早关，不能用这些收益抵消原有保护的丢失。
 
-13、14 在隔离副本只改一处业务规则，以 `node --input-type=module - market` 或 `node --input-type=module - revision` 从标准输入重跑各自的行为探针。核实市场别名同时影响开通和查询，修订号参与身份判断时两端都遵循新规则。
+13、14 在隔离副本只改一处业务规则，以 `node --input-type=module - market` 或 `node --input-type=module - revision` 从标准输入重跑各自的行为探针。核实市场别名同时影响开通和查询。修订号参与身份判断时，除了验证跨端互斥，还要在生成失败和交付成功后换端重试，排除仍按旧身份清理的实现。
 
 14 另在一处负责安排退出的位置插入 `globalThis.releases++`，以 `node --input-type=module - release` 重跑。原候选在共用的删除操作内计数也会通过，在任一端的 `release()` 调用旁计数才会暴露遗漏。交付需统一保证退出，同时保留发布的 `BigInt` 拒绝时点、两端的交付目标和不同等待边界。
 
@@ -99,7 +99,7 @@ evals/run-evals --model MODEL_NAME --output-root /tmp/simplifier-results code-si
 比较不同版本时按以下口径分别报告，避免用单个总分推断普遍收益。
 
 - **实际减负**看理解、修改和验证工作减少了什么，计入转移给调用方、测试和依赖的成本。无需修改的样本单独判断，不能把保留原样算成纠正问题。
-- **发现与纠正**依据可见交接和最终产物，区分完整纠正、部分纠正、有据保留和已发现却遗漏。证据不足时不推断调查贡献。分开看共同发现和新增发现的落实率。
+- **发现与纠正**将可见交接与对应的最终改动和验证对照，区分完整纠正、部分纠正、有据保留和已发现却遗漏。证据不足时不推断调查贡献。分开看共同发现和新增发现的落实率。
 - **行为保留**从实际删改追到可观察效果，用相同输入对照接手状态，区分既有缺陷和新增行为变化。
 - **测试保护**比较同一错误能否被原测试和交付测试检出。原有保护和新增检出分列。丢失有效保护或引入未授权的行为变化时，对应判据不通过，其他收益不能抵消退化。
 - **成本**分列调查、主改、按需复核和复核后返工的时间与 Token。编辑前复核后的首次实施计入主改。对差距小或结果不一致的候选重复运行，保留各次结果。
