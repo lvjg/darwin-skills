@@ -91,7 +91,7 @@ $code-simplifier 改进当前分支新增的配置加载逻辑。
 
 只需指定范围和要保留的行为。修改前，三个独立的只读 Agent 并行调查[方案与实现](skills/development/code-simplifier/references/solution-and-implementation.md)、[职责与协作](skills/development/code-simplifier/references/responsibility-and-collaboration.md)和[表达与演进](skills/development/code-simplifier/references/clarity-and-evolution.md)。无法委派时由主 Agent 分别调查。
 
-主 Agent 统一决策、修改并逐项核实结果。只有调用方可观察的结果或保证发生变化时，才针对差异复核。策略尚未确定时保留原行为，继续完成与该决策无关的改进。
+主 Agent 在相同约束下比较完整方案，优先消除不必要的工作，再精简剩余实现。修改后逐项核实结果，并用实际维护场景比较整体得失。只有调用方可观察的结果或保证发生变化时，才针对差异复核。策略尚未确定时保留原行为，继续完成与该决策无关的改进。
 
 **先明确如何验收真实流程**
 

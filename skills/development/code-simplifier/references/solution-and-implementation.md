@@ -2,12 +2,10 @@
 
 ## Reconstruct the solution
 
-Start from current requirements. What simpler representation, algorithm
-or execution path would you choose if designing this today?
-
-Imagine removing a mechanism and routing callers directly to the
-underlying capability. What would break? Which supporting work would
-lose its purpose?
+Sketch a direct path from inputs to required effects. Which design
+choice creates work across several stages? Consider a simpler
+representation, algorithm or direct call to an existing capability.
+If you removed the original mechanism, what else could go? What would break?
 
 When two paths coexist after a replacement, identify what the old
 implementation still contributes. Could the simpler path provide it?

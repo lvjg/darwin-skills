@@ -9,12 +9,24 @@ function encode(value) {
   return text;
 }
 
+class Subscription {
+  constructor(event) {
+    this.user = event.user;
+    this.item = event.item;
+    this.active = event.subscribed === true;
+  }
+
+  body() {
+    return "user=" + encode(this.user) + "&item=" + encode(this.item);
+  }
+}
+
 export function deliver(event, client) {
   if (typeof event.user !== "string" || event.user.length === 0 ||
       typeof event.item !== "string" || event.item.length === 0) {
     throw new TypeError("event");
   }
-  if (event.subscribed !== true) return null;
-  const body = "user=" + encode(event.user) + "&item=" + encode(event.item);
-  return client.post(body);
+  const subscription = new Subscription(event);
+  if (!subscription.active) return null;
+  return client.post(subscription.body());
 }

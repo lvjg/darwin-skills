@@ -7,12 +7,13 @@ Read the candidate as a maintainer unfamiliar with its development.
 Follow a meaningful decision from input to result. Can a reader explain
 the rule, its precedence and its effects, even within a single function?
 
-Look for ways to express valid states and relationships through domain
-language and familiar project idioms. Can readers follow control and
-data flow without reconstructing intermediate state?
+Express valid states and relationships in familiar domain and project
+terms. Can readers follow control and data flow without reconstructing
+intermediate state?
 
-Judge indirection by the understanding it saves. Use comments to
-preserve reasoning and constraints that the code cannot express.
+Would inlining a helper or combining steps that change together
+make the rule easier to follow and change?
+Use comments for reasoning and constraints the code cannot express.
 
 ## Rehearse a change
 

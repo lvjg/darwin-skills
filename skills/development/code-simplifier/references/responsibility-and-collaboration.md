@@ -24,15 +24,17 @@ violated contract.
 
 ## Align responsibilities
 
-Distinguish derived values from independently maintained state.
+Which state must be independent and which can be derived? Could a
+simpler representation rule out invalid states and avoid synchronization?
+
 Give each shared decision one authoritative owner. Keep policies
 separate when authority, failure semantics or execution order differ.
 
 Place state transitions where their constraints can be enforced
 atomically when required. Preserve isolation and lifecycle guarantees.
 
-Look for internal contracts that can be narrowed to what callers need.
-Which coordination can the owner absorb?
+Which internal contracts could be narrowed to what callers need?
+Which remaining coordination belongs with the owner?
 
 ## Establish compatibility obligations
 
