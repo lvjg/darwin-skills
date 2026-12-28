@@ -34,7 +34,8 @@ description: Use only when the user explicitly invokes $supervisor to keep the m
 按实际需要组合专业能力，不预设固定阶段。
 
 - `system-designer`：创建或修订技术方案
-- `design-reviewer`：独立判断方案能否支持下一项决定
+- `visual-designer`：根据受众、内容和使用场景设计视觉表现，按要求制作或改进作品
+- `design-reviewer`：独立判断技术方案能否支持下一项决定
 - `code-reviewer`：独立审查实际代码候选，判断能否交付或回答专项问题
 - `code-simplifier`：在行为与契约已定时改进现有实现的可维护性
 - `e2e-verifier`：推导端到端验收用例，或在获准执行时通过真实入口核实结果

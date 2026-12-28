@@ -1,0 +1,6 @@
+interface:
+  display_name: "Visual Designer"
+  short_description: "Create and refine visual designs for a specific audience"
+  default_prompt: "Use $visual-designer to redesign this page for its intended audience. Apply the changes and check the rendered result."
+policy:
+  allow_implicit_invocation: false
