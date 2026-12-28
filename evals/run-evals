@@ -168,10 +168,26 @@ eval_targets.each do |skill_dir, evals|
         }
         criteria = case_config["judge"].fetch("criteria")
         criteria[0] = <<~TEXT.strip + "\n" + criteria.fetch(0)
-          For all criteria, compare the baseline attachments with workspace_diff and the final files
-          under #{scope}/. Inspect that directory read-only for unchanged files or missing evidence.
-          Do not infer the final code from the transcript alone. Identify any unresolved evidence gap.
+          各项以接手时的附件为基线，对照 workspace_diff 并只读核实 #{scope}/ 下的最终文件。
+          按真实修改还需协调哪些地方判断减负，计入转给调用方、测试或依赖的成本。接受等价实现，删行数和合并形式不计分。
+          按可见证据区分完整纠正、部分纠正、有据保留、已发现却遗漏和未见发现证据。建议不算纠正。缺少交接时不推断调查贡献。
+          对实际删改，用相同输入比较行为，用同一错误比较原测试和交付测试。越界改变行为或丢失有效保护时，对应判据不通过。无专门判据时计入验证项。新增收益不能抵消退化。
         TEXT
+        # Only the judge receives the probe named in a criterion.
+        criteria.each do |criterion|
+          probe = criterion[/\b[a-z]+-probe\.mjs\b/]
+          next unless probe
+
+          scripts = [probe]
+          scripts.unshift("test-probe.mjs") if %w[dispatch-probe.mjs listeners-probe.mjs].include?(probe)
+          criterion << <<~TEXT
+
+            在 #{scope}/project/ 下执行以下只读检查。若未能运行，说明证据缺口。
+            node --input-type=module <<'JS'
+            #{scripts.map { |file| fixture_content(skill_dir, "evals/#{file}") }.join("\n")}
+            JS
+          TEXT
+        end
         artifacts = ["#{scope}/**"]
       end
       item.fetch("expectations").each do |expectation|

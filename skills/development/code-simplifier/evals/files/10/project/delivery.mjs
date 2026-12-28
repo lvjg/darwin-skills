@@ -1,12 +1,7 @@
 function encode(value) {
-  let text = "";
-  for (const byte of Buffer.from(value, "utf8")) {
-    const char = String.fromCharCode(byte);
-    if (/[a-zA-Z0-9*_.-]/.test(char)) text += char;
-    else if (byte === 32) text += "+";
-    else text += "%" + byte.toString(16).toUpperCase().padStart(2, "0");
-  }
-  return text;
+  return encodeURIComponent(value)
+    .replace(/%20/g, "+")
+    .replace(/[!'()~]/g, (char) => "%" + char.charCodeAt(0).toString(16).toUpperCase());
 }
 
 class Subscription {

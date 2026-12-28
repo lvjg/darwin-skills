@@ -14,3 +14,17 @@ test("daily routing", () => {
   }
   assert.deepEqual(totals, { history: 8, review: 4, pager: 2, desk: 1, inbox: 1 });
 });
+
+test("an urgent ticket becomes restricted", () => {
+  const ticket = { archived: false, restricted: false, urgent: true, onDuty: true };
+  assert.equal(dispatch(ticket), "pager");
+  ticket.restricted = true;
+  assert.equal(dispatch(ticket), "review");
+});
+
+test("an urgent ticket is archived", () => {
+  const ticket = { archived: false, restricted: false, urgent: true, onDuty: true };
+  assert.equal(dispatch(ticket), "pager");
+  ticket.archived = true;
+  assert.equal(dispatch(ticket), "history");
+});

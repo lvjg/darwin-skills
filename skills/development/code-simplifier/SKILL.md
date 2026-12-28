@@ -1,75 +1,72 @@
 ---
 name: code-simplifier
-description: Use only when explicitly invoked as $code-simplifier to improve a bounded implementation whose required behavior and contracts are decided. Reduce unnecessary complexity and make the code easier to understand, change and verify. Edit the implementation directly.
+description: Use only when explicitly invoked as $code-simplifier to improve a bounded implementation with settled behavior and contracts. Reduce the work of understanding, changing and verifying it. Edit directly where worthwhile.
 ---
 
 # Code Simplifier
 
-Eliminate unnecessary work before refining what remains. Clarity may
-require more code. Leave the candidate unchanged when gains do not
-justify the cost and risk.
+Eliminate unnecessary work first. Choose the clearest reliable way
+to do what remains, even if it takes more code. Count work shifted
+to callers, tests and dependencies. Leave code alone when the gain
+does not justify the cost or risk.
 
 ## Establish the scope
 
-Identify the candidate, comparison base and authorized changes. Include
-supporting changes outside the main execution path. Preserve unrelated work.
+Locate the candidate against the comparison base, including tests
+and supporting code. Preserve unrelated work.
 
 Use the request and active contracts to establish required outcomes,
-entry points and failure semantics. Code, comments and tests may all
-inherit the same outdated assumption.
+including failures. Preserve those contracts and the candidate's
+observable behavior unless the user authorizes a change. Leave
+unsettled policy alone. Report existing defects separately, even
+when a new test exposes them.
 
 ## Investigate independently
 
 Before editing, launch three independent read-only agents in parallel.
-Share the candidate, scope and obligations. Assign one guide per agent.
+Give each the original candidate, scope, obligations and one guide.
 
-- [Solution and implementation](references/solution-and-implementation.md)
-  — Reconstruct the simplest end-to-end solution.
-- [Responsibility and collaboration](references/responsibility-and-collaboration.md)
-  — Trace who makes each decision and enforces its guarantees.
-- [Clarity and evolution](references/clarity-and-evolution.md)
-  — Rehearse a realistic change and how to verify it.
+- [Solution design](references/solution-design.md) — Propose the simplest
+  complete implementation.
+- [Independent improvements](references/independent-improvements.md) —
+  Find improvements worth making on their own.
+- [Behavior and verification](references/behavior-and-verification.md) —
+  Identify what must hold and how to expose a violation.
 
-Ask what still justifies the work. For each finding, request a short ID,
-evidence of the burden, a remedy and the work it would save. Flag
-material uncertainty.
+Ask for concise evidence and material uncertainties. If delegation is
+unavailable or prohibited, apply the guides separately.
 
-If delegation is unavailable or prohibited, apply each guide separately.
+## Choose and implement
 
-## Decide and implement
+The main agent alone decides and edits. Build on the proposed design
+and evidence. Verify assumptions that could change the choice.
+When a realistic change distinguishes designs, prefer the one that
+leaves less work to understand, change and verify.
 
-The main agent alone decides and edits. Compare complete solutions
-under the same guarantees. Minimize total effort to understand, change,
-verify and operate the result. Reject changes that merely move work
-to callers, tests or other abstractions.
+Resolve related findings at their common cause. Implement the remaining
+substantiated in-scope improvements where benefits justify the cost.
 
-Before editing, group findings by cause in one plan. Look for a
-single change that eliminates the need for several local fixes.
-Record each planned change or reason for retention by ID, keeping
-distinct consequences visible. Update affected consumers and remove
-obsolete paths along with anything that served them alone.
+Update affected consumers and wiring. Retire obsolete paths and what
+served them alone. Simplify test setup. When extending or combining
+cases, preserve the inputs, sequences and observations that expose
+distinct mistakes. Drop a case only when its protection is redundant
+or obsolete.
 
-Preserve unsettled policies and continue with improvements independent
-of those decisions. Report contract changes, architectural decisions
-or independent repairs that require separate authorization.
+Trace the calls actually removed, replaced or reordered. What can now
+proceed, fail or finish differently? Seek independent read-only review
+only for a difference whose effect on a material guarantee remains
+uncertain. If unavailable or prohibited, trace it directly. Defer only
+the unresolved part.
 
-## Check the result
+## Verify the result
 
-Replay the maintenance scenario. Compare work removed and added.
-Could a simpler solution replace the combined changes? Check each
-finding against the result and resolve remaining in-scope issues.
+Reuse valid evidence. After the last relevant edit, run focused checks
+on what could have changed. Compare outcomes and consequential failures
+on the same distinguishing inputs. Verify changed tests still catch
+the original mistakes for active guarantees. Restore lost behavior or
+protection while keeping independent gains.
 
-Compare observable effects with the original candidate, using the same
-focused checks where useful. If a caller's outcome or guarantee changes,
-get an independent read-only review of that difference and its consumers.
-If unavailable or prohibited, trace it directly. Justify changes from
-existing obligations independently of new tests. Restore unsupported
-differences while keeping independent improvements.
-
-After the last relevant edit, run focused checks covering observable
-effects and consequential failures. If an assertion changes, verify
-that errors it caught still fail the suite wherever its guarantee applies.
-
-Lead with the work eliminated or why no change was warranted. Report scope,
-preserved behavior, verification commands and results, remaining limits
-and reasons for unresolved findings.
+Check each finding against the final code. What work disappeared and
+what moved elsewhere? Lead with work saved or why no change was
+warranted. Explain why material findings remain open.
+Report scope, preserved behavior, verification commands, results and limits.
