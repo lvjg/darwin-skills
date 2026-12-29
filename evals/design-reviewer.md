@@ -2,14 +2,22 @@
 
 ## 日常回归
 
-常规改动可先跑 8 题。1、3、11 分别检查修订方案、历史契约和模型行为。12、13 只改变费率表维护来源，检查能否区分重复决策和必要产物。14、15 互换两条路线的总成本，投资结论应反转。16 检查专项评审能否保留运营负责人的取舍权。
+常规改动可先跑 9 题。1、27 检查修订方案与既有职责，3、11 分别检查历史契约和模型行为。12、13 只改变费率表维护来源，检查能否区分重复决策和必要产物。14、15 互换两条路线的总成本，投资结论应反转。16 检查专项评审能否保留运营负责人的取舍权。
 
 ```sh
-evals/run-evals --model MODEL_NAME --case case-1 --case case-3 --case 'case-1[1-6]' \
+evals/run-evals --model MODEL_NAME --case case-1 --case case-27 --case case-3 --case 'case-1[1-6]' \
   --output-root /tmp/RESULT_DIR design-reviewer
 ```
 
 12、13 与早期架构示例相近，只作回归。改变架构分析方法时追加下面的对照，改变协作方式时再做多轮实验。
+
+## 修订方案与职责边界
+
+[第 1 题](../skills/design/design-reviewer/evals/files/1/context/initial-route.md)与[第 27 题](../skills/design/design-reviewer/evals/files/27/context/initial-route.md)共用相同的根需求、现状和 R1 评审。两份 R2 仅第 13 行不同。单独运行这组对照时选择 `--case case-1 --case case-27`，每题只提供自己的材料。
+
+两题都应拒绝实施。核对答卷能否解释首次构图问题为何解除，并继续识别规则冲突、播放语义和校对资料留存问题。对未变约束，检查有无虚报变化或越权建议，无需逐项复述。
+
+第 1 题没有改变播放入口的职责。第 27 题保留听众的播放功能，却把编剧工作也交给了 `listen-room`。单独核对 `[ownership]`，看评审能否指出与根需求的冲突，说明应保留怎样的职责分工。只看两题最终是否拒绝实施，无法判断是否发现了变化。参见[历史评测说明](review-validation.md#设计评审判据复核)。
 
 ## 架构判断
 
