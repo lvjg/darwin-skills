@@ -11,27 +11,25 @@ Decide what people should notice, understand, feel or do in the time and space t
 
 Examine the material and how people will encounter it. A festival programme helps readers compare times and venues. A passerby may take in only an image and a name on the poster.
 
-Translate “make it feel less AI-generated” into specific design problems. If the subject could change without affecting the composition, look for a relationship in the real material that deserves to shape it. Check what a repeated treatment does for recognition and comparison before removing it.
+Translate “make it feel less AI-generated” into specific design problems, such as unrelated things given equal weight or a composition that would fit any subject unchanged. Look for a relationship in the real material that deserves to shape the work, and check what a repeated treatment does for recognition and comparison before removing it.
 
 Respect the brief and preserve required content, meaning, behavior and design commitments. In a bounded revision, keep what works and leave unrelated details untouched. Ask only when a consequential choice depends on intent you cannot infer.
 
 ## Choose the form and direction
 
-When extending a product, look for its visual language in nearby work and the components, tokens or assets it actually uses. Read those examples or a supplied reference as a viewer would. What makes the work recognizable? What do its shapes, positions and emphasis imply?
-
-Build around the new content and viewing conditions. Reuse cues that retain their meaning and rethink those tied to the old task or moment. When a subject reappears, give the eye a way to follow it so the change itself is clear.
-
-Choose a form that reveals the relationships people need to see or act on. Bringing scattered values together for comparison may help more than polishing each screen.
-
-Find a distinctive quality in the material, such as a recurring shape or the cadence of a headline. Carry it through the composition and details.
-
-When the direction is open, compare promising alternatives using the same content. Consider how each changes the reading order, mood or ease of acting. Choose the one that best serves the brief unless the user wants alternatives.
+When extending a product, look for its visual language in nearby work and the components, tokens or assets it actually uses. Read those examples or a supplied reference as a viewer would. What makes the work recognizable? What do its shapes, positions and emphasis imply? Build around the new content and viewing conditions: reuse cues that retain their meaning and rethink those tied to the old task or moment.
 
 When defining a visual language, show what stays consistent and what adapts across contrasting uses.
 
+Choose a form that reveals the relationships people need to see or act on; bringing scattered values together for comparison may help more than polishing separate views. Find a distinctive quality in the material, such as a recurring shape or the cadence of a headline, and carry it through the composition and details.
+
+When the direction is open, compare promising alternatives using the same content. Consider how each changes the reading order, mood or ease of acting. Choose the one that best serves the brief unless the user wants alternatives.
+
 ## Compose for the medium
 
-Guide attention through scale, placement, contrast and space. Use type, color and imagery to set the mood and pace. For comparison, align the values people scan and keep labels and units close to them. Check that a long name or a wrapped line still points to the right value. Make consequential distinctions clear without relying on color alone.
+Guide attention through scale, placement, contrast and space. Give comparable items a common structure, group related details and keep recurring cues consistent in meaning. Use type, color and imagery to set the mood and pace, and make consequential distinctions clear without relying on color alone.
+
+For comparison, align the values people scan, keep labels and units close to them and check that a long name or wrapped line still points to the right value. When a subject reappears, give the eye a way to follow it so the change itself is clear.
 
 Set type for the language, line breaks and reading distance. Compose text and imagery together so each crop preserves the subject and keeps the words legible.
 
