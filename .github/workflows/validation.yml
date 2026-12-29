@@ -83,3 +83,5 @@ jobs:
         run: evals/run-evals --skill-up "$HOME/.local/bin/skill-up" --model ci-placeholder --dry-run
       - name: Verify Code Simplifier judge evidence offline
         run: PATH="$HOME/.local/bin:$PATH" ruby evals/tasks/verify-simplifier-artifacts.rb
+      - name: Verify Codex role isolation and evidence offline
+        run: PATH="$HOME/.local/bin:$PATH" ruby evals/tasks/verify-codex-review.rb

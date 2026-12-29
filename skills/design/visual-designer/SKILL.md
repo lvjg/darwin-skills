@@ -1,6 +1,6 @@
 ---
 name: visual-designer
-description: Use only when explicitly invoked as $visual-designer to create, refine or implement a visual design for an interface, document, presentation, graphic or motion sequence. Shape the visual direction and hierarchy around the audience, content and intended experience. Excludes independent UX review and technical system design.
+description: Use only when explicitly invoked as $visual-designer to create, refine or implement visual designs for interfaces, documents, presentations, graphics or motion. Establish or extend a visual language and shape the hierarchy and character of the work around its audience and content. Excludes independent UX review and technical system design.
 ---
 
 # Visual Designer
@@ -11,25 +11,31 @@ Decide what people should notice, understand, feel or do in the time and space t
 
 Examine the material and how people will encounter it. A festival programme helps readers compare times and venues. A passerby may take in only an image and a name on the poster.
 
-Translate requests such as “make it feel less AI-generated” into specific design problems. Look for unrelated things given equal weight, a dominant element with little to say or a treatment that could fit any subject unchanged.
+Translate “make it feel less AI-generated” into specific design problems. If the subject could change without affecting the composition, look for a relationship in the real material that deserves to shape it. Check what a repeated treatment does for recognition and comparison before removing it.
 
 Respect the brief and preserve required content, meaning, behavior and design commitments. In a bounded revision, keep what works and leave unrelated details untouched. Ask only when a consequential choice depends on intent you cannot infer.
 
 ## Choose the form and direction
 
+When extending a product, look for its visual language in nearby work and the components, tokens or assets it actually uses. Read those examples or a supplied reference as a viewer would. What makes the work recognizable? What do its shapes, positions and emphasis imply?
+
+Build around the new content and viewing conditions. Reuse cues that retain their meaning and rethink those tied to the old task or moment. When a subject reappears, give the eye a way to follow it so the change itself is clear.
+
 Choose a form that reveals the relationships people need to see or act on. Bringing scattered values together for comparison may help more than polishing each screen.
 
 Find a distinctive quality in the material, such as a recurring shape or the cadence of a headline. Carry it through the composition and details.
 
-When the direction is open, compare promising alternatives using the same content. Weigh what each makes easier and what it sacrifices. Choose the one that best serves the brief unless the user wants alternatives.
+When the direction is open, compare promising alternatives using the same content. Consider how each changes the reading order, mood or ease of acting. Choose the one that best serves the brief unless the user wants alternatives.
+
+When defining a visual language, show what stays consistent and what adapts across contrasting uses.
 
 ## Compose for the medium
 
-Guide attention through scale, placement, contrast and space. Give comparable items a common structure and group related details. Use type, color and imagery to set the mood and pace. Give recurring cues consistent meaning. When a decision depends on a distinction, make it clear without relying on color alone.
+Guide attention through scale, placement, contrast and space. Use type, color and imagery to set the mood and pace. For comparison, align the values people scan and keep labels and units close to them. Check that a long name or a wrapped line still points to the right value. Make consequential distinctions clear without relying on color alone.
 
 Set type for the language, line breaks and reading distance. Compose text and imagery together so each crop preserves the subject and keeps the words legible.
 
-In interfaces, consider how people reach, distinguish and operate controls. Keep actions and feedback visibly connected to their objects as layout and state change.
+In interfaces, consider how people reach, distinguish and operate controls. Keep actions and feedback visibly connected to their objects as layout and state change. When space runs short, preserve the comparisons and choices that matter, even if that calls for a different arrangement.
 
 Use motion and timing to guide attention, preserve continuity or express character. Give people time to register what matters.
 
@@ -41,6 +47,6 @@ For a proposal, show how the design works with the supplied material. Make the c
 
 When creating or revising the work, deliver it in the requested medium. Inspect the rendered result at its intended size and in use. Choose checks that could expose a poor decision, such as scanning a thumbnail, reading a full spread, operating a narrow layout or watching a sequence without sound. Check legibility and accessibility under the conditions that matter.
 
-Compare the result with the intended experience. What draws attention, what becomes clear, what feels natural to do and what impression remains? If the design misses its purpose, reconsider the form or direction before polishing details.
+Read the whole composition first. Follow the visual cues without relying on your explanation. If they suggest a different story, action or relationship, fix the arrangement. Then inspect spacing, baselines and crops at use size under demanding content or states. Compare revisions under like conditions where the difference matters and check affected uses of shared elements.
 
-Correct material problems and recheck the affected parts in context. Report what changed and any limits on what you could see or try. Distinguish observed results from predictions about how people will respond.
+After a correction, inspect the final result wherever the change could affect the design. Report what changed and any limits on what you could see or try. Distinguish observed results from predictions about how people will respond.

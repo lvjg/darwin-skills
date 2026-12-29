@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>河岸调度 · 今日靠泊</title>
+<style>
+  body { max-width: 28rem; margin: 1rem auto; padding: 0 1rem; color: #183349; font: 1rem/1.5 system-ui }
+  h1 { border-bottom: 5px double; font: bold 1.25rem/2 serif }
+  summary { cursor: pointer }
+  article { border-top: 1px solid #acb6bc; padding-block: .75rem }
+  strong { display: block; font-size: 2rem; color: #116854 }
+  small { display: block; font-size: .75rem }
+  select { font: inherit }
+</style>
+<h1>河岸调度 · 今日靠泊</h1>
+<details>
+  <summary>北岸 · 晚班安排</summary>
+  <article><strong>准点</strong><small>北岸 18:30 · 2 号口</small></article>
+  <article><strong>临时调整</strong><small>北岸 18:35 · 5 号口改至 3 号口</small></article>
+  <p>更换值班人会立即保存并通知本人。</p>
+  <label>晚班值班人 <select><option>邓芸</option><option>陈伟</option></select></label>
+  <output></output>
+</details>
+<script>
+  document.querySelector('select').onchange = () => {
+    document.querySelector('output').textContent = '已通知'
+  }
+</script>
+</html>

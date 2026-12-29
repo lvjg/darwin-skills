@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸船博物馆 · 航海笔记</title>
+<style>
+body { margin: 4vw auto; width: min(92vw,900px); background: #faf7eb; color: #173842; font: 21px system-ui }
+button,input { padding: 14px; font: inherit; border: 1px solid #aec9bd; border-radius: 12px; color: inherit }
+button { background: #dcefea }
+#book button { display: block; margin-bottom: 10px; width: 100%; text-align: left }
+</style>
+<main id="book"><h1>航海笔记</h1></main>
+<section id="lesson" hidden>
+  <button onclick="back()">‹ 返回手册</button>
+  <h2 id="title"></h2>
+  <p id="question"></p>
+  <label>我的答案 <input id="answer" inputmode="numeric"></label>
+</section>
+<script src="lessons.js"></script>
+<script>
+const book = document.querySelector('#book'), lesson = document.querySelector('#lesson');
+function back() {
+  lesson.hidden = true;
+  book.hidden = false;
+}
+function show(item) {
+  book.hidden = true;
+  lesson.hidden = false;
+  document.querySelector('#title').textContent = item.group + ' · 画帆室';
+  document.querySelector('#question').textContent = item.clue + '。' + item.ask;
+  document.querySelector('#answer').value = item.draft;
+}
+for (const group of ['再练一次', '还没走完']) {
+  const heading = document.createElement('h2');
+  heading.textContent = group;
+  book.append(heading);
+  for (const item of bookmarks.filter(b => b.group === group)) {
+    const button = document.createElement('button');
+    button.textContent = '画帆室　　　　　　读线索，算一算　▶';
+    button.onclick = () => loadLesson(item.id).then(show);
+    book.append(button);
+  }
+}
+</script>
+</html>

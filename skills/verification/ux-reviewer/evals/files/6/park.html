@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸船博物馆 · 一年级</title>
+<style>
+body { margin:4vw; background:#f7f6ed; color:#143240; font:20px/1.5 system-ui }
+h1 { font-size:28px }
+button,summary { cursor:pointer; font:inherit }
+button { border:0; padding:12px; border-radius:12px; background:#fcbb44; color:#143240; font-weight:bold }
+.map { position:relative; aspect-ratio:2; border-radius:24px 24px 0 0; overflow:hidden; background:#c9e2df }
+svg { position:absolute; width:100%; height:100% }
+.map button { position:absolute; color:white; background:#143240; border:3px solid white }
+.map button:first-of-type { background:#fcbb44; color:#143240 }
+.map button b { color:#143240; background:#fcbb44; border-radius:6px; padding:0 4px }
+.map button:first-of-type b { background:white }
+aside { display:flex; align-items:center; justify-content:space-between; background:#143240; color:white; border-radius:0 0 24px 24px; padding:20px }
+aside strong { display:block; font-size:27px }
+small { font-size:16px }
+#guide>summary { color:#146653; font-weight:bold; padding:16px 0 }
+nav { display:grid; gap:18px; grid-template-columns:1fr 1fr }
+article { background:white; border-radius:16px; overflow:hidden }
+h2 { font-size:22px; margin:0; padding:16px; color:white; background:#28594a }
+article summary { color:#146653; padding:15px }
+article p { padding:0 15px }
+</style>
+<h1>纸船博物馆　/　海岸探索地图</h1>
+<section class="map">
+  <svg viewBox="0 0 700 350" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="545" cy="88" r="58" fill="#fff1ae"/>
+    <path fill="#729c8d" d="M0 125L120 42 218 150 332 5 520 175 680 50 700 78V350H0Z"/>
+    <path fill="#306252" d="M0 180Q150 72 330 216T700 110V350H0Z"/>
+    <path fill="none" stroke="#fee8ad" stroke-width="18" d="M0 340Q240 272 250 140T426 255T700 88"/>
+  </svg>
+  <button style="top:63%;left:6%"><b>✓</b> 蓝鲸港</button>
+  <button style="top:21%;left:26%"><b>✓</b> 海边工坊</button>
+  <button style="top:68%;left:51%"><b>✓</b> 风帆岛</button>
+  <button style="top:14%;left:75%"><b>✓</b> 白石滩</button>
+</section>
+<aside><div><small>画海图，辨方向　·　已完成 4 / 4 站</small><strong>岸边的贝壳信</strong></div><button>出发 →</button></aside>
+<p><small>点地标、出发或篇名就会开始阅读，自动换成这篇的续读书签。</small></p>
+<details id="guide">
+  <summary>故事图鉴</summary>
+  <nav></nav>
+</details>
+<script>
+const stories = [
+  ['灯塔的颜色','岸边的贝壳信','还没读过'],
+  ['彩珠去哪儿了','退潮以后','已读完'],
+  ['小船靠岸','沙滩脚印','还没读过'],
+  ['潮水的钟','云里的岛','已读完']
+];
+function start(title) {
+  localStorage.setItem('bookmark',title);
+  document.body.textContent = '正在阅读 · ' + title;
+}
+document.querySelectorAll('.map button').forEach((button,i) => {
+  const [main,again,status] = stories[i];
+  button.onclick = () => start(again);
+  const card = document.createElement('article');
+  card.innerHTML = '<h2>✓ '+main+'</h2><details><summary>'+button.textContent.slice(1)+' · 回访资料</summary><p>'+status+'<br><button>'+again+' →</button></p></details>';
+  card.querySelector('button').onclick = () => start(again);
+  document.querySelector('nav').append(card);
+});
+document.querySelector('aside button').onclick = () => start(stories[0][1]);
+</script>
+</html>

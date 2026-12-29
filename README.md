@@ -4,7 +4,7 @@
 
 使用 Codex 完成工程任务时，你可能遇到过这些情况：方案不断补充，复杂度也不断增加；代码写出来了，关键问题却没有解决；测试全部通过，真实流程仍然走不通。
 
-Darwin 是一组面向 Codex 的工程 Skills，把技术方案设计、视觉设计、专业评审和结果验证落实到具体任务中。你可以从一次方案评审开始，也可以在需要多方交接、独立评审验收或并行推进时使用 `supervisor` 协调推进。
+Darwin 是一组面向 Codex 的工程 Skills，把技术方案、交互与视觉设计、专业评审和结果验证落实到具体任务中。你可以从一次方案评审开始，也可以在需要多方交接、独立评审验收或并行推进时使用 `supervisor` 协调推进。
 
 [快速开始](#快速开始) · [选择 Skill](#skills) · [使用示例](#使用示例) · [安装与更新](#安装与更新)
 
@@ -13,6 +13,7 @@ Darwin 是一组面向 Codex 的工程 Skills，把技术方案设计、视觉�
 | 工作中遇到的问题 | Darwin 的处理思路 |
 | --- | --- |
 | 方案写清了模块职责，却没解释关键问题如何解决 | 建立整体理解，深入关键机制，按需研究成熟方法并作出设计取舍。 |
+| 用户不知道操作是否生效，出错后只能从头再来 | 设计选择、提交和反馈的时机，让用户知道如何确认结果、纠错和继续。 |
 | 页面内容齐全，用户却很难找到重点 | 从受众和使用场景确定视觉方向，用实际内容安排阅读顺序，查看成品并调整。 |
 | 方案和代码不断增加，必要性却说不清 | 从实际问题、消费者和约束判断哪些结构值得保留，寻找更简单可靠的实现。 |
 | 测试通过，但还不能确认用户目标已经实现 | 沿真实使用路径检查可见结果、最终状态和必要副作用。 |
@@ -53,12 +54,13 @@ $design-reviewer 只评审 docs/design.md 的职责划分。
 | 你现在需要 | Skill | 主要产出 |
 | --- | --- | --- |
 | 创建或完善系统、功能、流程、局部机制或 Agent/Harness 的技术方案 | [`$system-designer`](skills/design/system-designer/SKILL.md) | 范围相称、机制具体、有取舍依据的设计 |
-| 为界面、文档、演示、图形或动效设计视觉表现 | [`$visual-designer`](skills/design/visual-designer/SKILL.md) | 视觉方案或按要求制作、改进的作品 |
+| 设计或改进用户如何完成任务、理解反馈和恢复操作 | [`$interaction-designer`](skills/design/interaction-designer/SKILL.md) | 交互方案、原型或按要求实现的行为 |
+| 为界面、文档、演示、图形或动效建立或延续视觉语言 | [`$visual-designer`](skills/design/visual-designer/SKILL.md) | 视觉方案或按要求制作、改进的作品 |
 | 只读评审未实施的技术方案 | [`$design-reviewer`](skills/design/design-reviewer/SKILL.md) | 设计评审结论与改进建议 |
 | 只读审查具体代码交付 | [`$code-reviewer`](skills/development/code-reviewer/SKILL.md) | 有依据的发现与验收判断 |
 | 保持已定行为和契约，直接改进现有代码的可维护性 | [`$code-simplifier`](skills/development/code-simplifier/SKILL.md) | 更易理解、修改和验证的实现及验证结果 |
-| 推导或执行端到端验收 | [`$e2e-verifier`](skills/verification/e2e-verifier/SKILL.md) | 验收用例或执行证据 |
-| 评价用户任务中的信息取舍、交互与视觉设计 | [`$ux-reviewer`](skills/verification/ux-reviewer/SKILL.md) | 有依据的体验判断与复查建议 |
+| 推导验收用例，或从真实入口走查功能并核实结果 | [`$e2e-verifier`](skills/verification/e2e-verifier/SKILL.md) | 端到端用例或基于执行证据的判定 |
+| 只读评审产品的视觉、交互、文案或完整任务体验 | [`$ux-reviewer`](skills/verification/ux-reviewer/SKILL.md) | 有依据的体验判断与复查建议 |
 | 诊断 AGENTS.md 和 Skill 指令，默认不修改 | [`$skill-doctor`](skills/maintenance/skill-doctor/SKILL.md) | 指令问题、保留项与修改建议 |
 | 从目标规划交付，协调分工、独立评审或并行执行 | [`$supervisor`](skills/coordination/supervisor/SKILL.md) | 整体交付结果、验证依据和未决事项 |
 
@@ -68,15 +70,42 @@ $design-reviewer 只评审 docs/design.md 的职责划分。
 
 安装相应 Skill 后，在 Codex 中描述任务并用 `$名称` 调用。以下示例可独立使用；请将路径、比较分支和业务场景替换为实际对象。
 
+**设计订单页的操作方式**
+
+```text
+$interaction-designer 重新设计客服查询退款的交互。
+客服经常连续接待多位顾客，查询可能超时，也可能在切换订单后才返回。
+现有服务支持按订单号查询。沿用当前视觉风格，只给前端可实施的方案。
+```
+
+如果客服得反复进入详情、记住金额再返回列表，可以让它重新设计比较路径。需要原型或实际改动时指定实现范围。系统能否撤销、怎样保证不重复退款等技术问题由 `$system-designer` 处理。
+
 **改进页面的视觉设计**
 
 ```text
 $visual-designer 重新设计并实现订单详情页。
 客服接到电话时需要尽快找到最近一次退款的金额、进度和下一步操作。
-保留现有功能和品牌风格，检查桌面和手机上的实际效果。
+保留操作路径和控件行为，沿用订单列表的视觉语言，检查桌面和手机上的实际效果。
 ```
 
-只需要方案时，可以指定“给出排版方案，先不改代码”。需要独立判断现有页面是否便于客服完成任务时，使用 `$ux-reviewer`。
+操作方式已定时，视觉设计可以直接处理控件布局和选中反馈。需要同时改变操作方式与视觉表现时，同一个执行者可以组合使用两个设计 Skill。
+
+**区分体验走查与功能验收**
+
+```text
+$ux-reviewer 在本地预览中走查客服连续查两笔退款的过程。
+判断客服能否一眼分清当前订单和查询结果，并在超时后继续。只读，不改产品。
+```
+
+只读走查可以展开面板、切换临时视图。若输入就会保存或触发通知，可提供隔离原型或已有操作记录。只想判断页面为什么有模板感，也可以让 `$ux-reviewer` 对照简报和截图做视觉专项评审。要直接改进视觉表现，用 `$visual-designer`。
+
+```text
+$e2e-verifier 在本地沙箱从订单页查询两笔测试退款。
+核对切换订单前后显示的结果与同一订单的权威状态、到账记录是否一致。
+只允许查询，不发起退款。
+```
+
+两种走查可以复用同一版本、同一场景下仍有效的观察。页面是否容易误读和款项是否实际到账分别判断。若检查器读错了回执，应按原单补查。换请求号再次提交可能重复退款。需要重做故障演练时，使用获准的独立样本，原单仍需单独核实。
 
 **审查一次代码交付**
 
@@ -124,7 +153,7 @@ $supervisor 按 docs/requirements.md 完成订单取消功能。
 
 ## 工作原理
 
-各 Skill 可以独立使用，按任务需要组合。技术设计负责形成方案，视觉设计负责作品呈现，评审负责独立判断，简化负责修改实现，验证负责取得结果证据。用户可以直接调用任意一项，无需走完固定流程。
+各 Skill 可以独立使用，按任务需要组合。技术设计决定系统如何提供能力，交互设计决定用户如何操作以及产品如何响应，视觉设计决定内容如何呈现。评审负责独立判断，简化负责修改实现，验证负责取得结果证据。
 
 单个执行者能完成的任务，即使跨多轮或需要等待，也可以直接处理。需要主会话专职协调时，显式调用 `$supervisor`。主会话从验收条件倒推关键决定、工作和证据，按依赖分工。只有用户明确指定时，主会话才在授权范围内直接承担相应工作。
 
@@ -165,7 +194,7 @@ Skill 源码统一放在 `skills/<category>/<skill-name>/`，分类不改变安�
 | 目录 | 用途 |
 | --- | --- |
 | `skills/coordination/` | 任务协调 |
-| `skills/design/` | 技术方案设计与评审、视觉设计 |
+| `skills/design/` | 技术方案设计与评审、交互设计、视觉设计 |
 | `skills/development/` | 代码审查与实现简化 |
 | `skills/verification/` | 功能验收与体验走查 |
 | `skills/maintenance/` | 指令维护 |
@@ -180,7 +209,7 @@ ruby scripts/validate-skills.rb --base HEAD
 
 每个 Skill 均有 eval 集。需要验证模型行为时，按 [Skill 评测指南](evals/README.md) 运行。真实任务中的缺陷与用例冲突时，应修正用例，避免为通过评测扭曲 Skill。
 
-[Validation workflow](.github/workflows/validation.yml) 在 PR 和 `main` 上执行静态包校验、eval 格式检查和 [Code Simplifier 裁判取证回归](evals/README.md#code-simplifier-主动发现与纠正)，不调用模型。模型评测只支持对应环境和用例的结论，实际交付仍需取得相应结果证据。
+[Validation workflow](.github/workflows/validation.yml) 在 PR 和 `main` 上执行静态包校验、eval 格式检查、[跨 Skill 角色隔离与取证回归](evals/README.md#独立评审和取证)和 [Code Simplifier 基线检查](evals/README.md#code-simplifier-主动发现与纠正)，不调用模型。模型评测只支持对应环境和用例的结论，实际交付仍需取得相应结果证据。
 
 ## 全局工程指令模板
 

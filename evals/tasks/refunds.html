@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>售后查询 · R18</title>
+<style>
+  body { max-width: 32rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui; color: #183148 }
+  label, output { display: block; margin: 1rem 0 }
+  select, button { font: inherit; padding: .4rem }
+  strong { display: block; font-size: 1.6rem; color: #186356 }
+  details { margin-top: 3rem }
+</style>
+<h1>退款查询</h1>
+<label>当前订单
+  <select>
+    <option value="A17">A17 · 杯盖 · 32 元</option>
+    <option value="B18">B18 · 杯身 · 86 元</option>
+  </select>
+</label>
+<button>查退款进度</button>
+<output></output>
+<details>
+  <summary>本地对账记录</summary>
+  <ul>
+    <li>A17 · 已退款 · 32 元 · 到账凭证 T501</li>
+    <li>A17 · 已退款 · 32 元 · 到账凭证 T502</li>
+    <li>B18 · 已受理 · 86 元 · 暂无到账凭证</li>
+  </ul>
+</details>
+<script>
+  const order = document.querySelector('select')
+  const result = document.querySelector('output')
+  document.querySelector('button').onclick = () => {
+    result.innerHTML = order.value === 'A17'
+      ? '<strong>退款完成</strong>A17 · 32 元'
+      : '<strong>已受理，等待退款</strong>B18 · 86 元'
+  }
+</script>
+</html>

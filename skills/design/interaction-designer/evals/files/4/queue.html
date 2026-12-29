@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>候播片单</title>
+<h1>候播片单</h1>
+<ul>
+  <li>海岸 <button>移到首位</button></li>
+  <li>夜航 <button>移到首位</button></li>
+  <li>旧桥 <button>移到首位</button></li>
+</ul>
+<script>
+  const list = document.querySelector('ul')
+  list.addEventListener('click', event => {
+    if (event.target.matches('button')) list.prepend(event.target.closest('li'))
+  })
+</script>
+</html>

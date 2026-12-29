@@ -1,0 +1,6 @@
+/* 前一页「分彩珠」的材料。木盘为条纹浅底，布袋为深色袋口。 */
+:root { --paper:#f6f4e9; --ink:#153442; --fir:#1c6653; --honey:#f4ba53 }
+body { color:var(--ink); background:var(--paper); font: 20px/1.5 system-ui }
+.tray { background:repeating-linear-gradient(10deg,#f7d597 0 6px,#f4c782 6px 9px); border:4px solid #bd7336; border-radius:12px 12px 32px 32px }
+.pouch { background:#43281b; color:white; border:5px solid #97603b; border-radius:45% }
+i { display:inline-block; background:radial-gradient(ellipse at 29% 36%,#efab78,transparent 27%),linear-gradient(#16699c,#77cede); width:32px; height:31px; border:1px solid #692e19; border-radius:50% }

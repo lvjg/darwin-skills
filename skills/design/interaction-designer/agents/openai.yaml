@@ -1,0 +1,6 @@
+interface:
+  display_name: "Interaction Designer"
+  short_description: "Design task flows, controls, feedback and recovery"
+  default_prompt: "Use $interaction-designer to redesign how people complete this task, including how they can change a choice and tell when it takes effect."
+policy:
+  allow_implicit_invocation: false

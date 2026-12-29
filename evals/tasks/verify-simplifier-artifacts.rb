@@ -18,6 +18,7 @@ Dir.mktmpdir("simplifier-artifacts-") do |tmp|
     project = Dir["evals/files/*/project"].fetch(0)
     if prompt.include?("## Criteria")
       abort "missing baseline comparison" unless prompt.include?("接手时的附件为基线")
+      abort "missing review diff" unless prompt.include?(".skill-up/judge/context/workspace.diff")
       if project == "evals/files/1/project"
         abort "judge cannot read final code" unless File.read("#{project}/lib/new.rb") == "added\n"
         abort "judge sees deleted code" if File.exist?("#{project}/lib/timeout_service.rb")
@@ -41,9 +42,25 @@ Dir.mktmpdir("simplifier-artifacts-") do |tmp|
       if project == "evals/files/1/project"
         File.write("#{project}/bin/show-timeout", "changed\n")
         File.write("#{project}/lib/new.rb", "added\n")
+        File.write("#{project}/lib/新 文件.rb", "unicode path\n")
         File.delete("#{project}/lib/timeout_service.rb")
       end
+      require "securerandom"
+      require "fileutils"
+      id = SecureRandom.uuid
+      puts JSON.generate(type: "thread.started", thread_id: id)
+      puts JSON.generate(type: "item.completed", item: { id: "load", type: "command_execution" })
       message = "done"
+      dir = File.join(ENV.fetch("CODEX_HOME"), "sessions")
+      FileUtils.mkdir_p(dir)
+      skill = ".agents/skills/code-simplifier/SKILL.md"
+      read = { type: "CommandExecution", command: ["cat", skill], exit_code: 0, aggregated_output: File.read(skill) }
+      events = [{type: "session_meta", payload: {id: id}},
+                {type: "event_msg", payload: {type: "task_started", turn_id: "1"}},
+                {type: "event_msg", payload: {type: "item_completed", turn_id: "1", thread_id: id, item: read}},
+                {type: "event_msg", payload: {type: "task_complete", turn_id: "1", last_agent_message: message}}]
+      events.each_with_index { |event, i| event[:ordinal] = i }
+      File.write("#{dir}/rollout-test-#{id}.jsonl", events.map(&:to_json).join("\n"))
     end
     File.write(ARGV.fetch(ARGV.index("--output-last-message") + 1), message)
     puts JSON.generate(type: "item.completed", item: { id: "0", type: "agent_message", text: message })
@@ -71,9 +88,10 @@ Dir.mktmpdir("simplifier-artifacts-") do |tmp|
       abort "missing judge probe for #{id}" unless judge.include?(File.read(path))
     end
   end
-  prompt = File.read(File.join(tmp, "1"))
-  %w[+changed +added].each { |line| abort "missing diff line #{line}" unless prompt.include?("\n#{line}\n") }
-  abort "missing deleted file" unless prompt.include?("lib/timeout_service.rb\ndeleted file mode")
+  diff = File.read("#{tmp}/code-simplifier/iteration-1/case-1/with_skill/outputs/judge/review/workspace.diff")
+  abort "missing Unicode path" unless diff.include?("新 文件.rb") && diff.include?("+unicode path")
+  %w[+changed +added].each { |line| abort "missing diff line #{line}" unless diff.include?("\n#{line}\n") }
+  abort "missing deleted file" unless diff.include?("lib/timeout_service.rb\ndeleted file mode")
   abort "missing unchanged baseline" unless File.read(File.join(tmp, "12")).include?("attachment:baseline/evals/files/12/project/dispatch.mjs")
   outputs = File.join(tmp, "code-simplifier/iteration-1/case-1/with_skill/outputs")
   original = Dir["#{outputs}/judge/context/attachments/*show-timeout"].fetch(0)
