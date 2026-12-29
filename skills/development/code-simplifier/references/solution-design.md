@@ -1,7 +1,7 @@
 # Solution Design
 
 Trace the required outcome across entry points and consumers.
-Give the main agent an implementable design. Show the control flow,
+Return an implementable design. Show the control flow,
 who makes each decision and what work disappears.
 
 ## Eliminate work

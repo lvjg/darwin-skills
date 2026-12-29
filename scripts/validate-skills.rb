@@ -58,7 +58,7 @@ skill_files.each do |file|
     check!(metadata["name"] == name, "name must equal directory #{name.inspect}")
     check!(name.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) && name.length <= 64, "invalid Skill name")
     description = metadata["description"]
-    check!(description.is_a?(String) && description.length.between?(1, 1024), "description must contain 1..1024 characters")
+    check!(nonempty_text?(description) && description.length <= 1024, "description must be nonblank and at most 1024 characters")
 
     agent = read_mapping(file.parent.join("agents/openai.yaml"))
     interface = agent["interface"]
@@ -98,18 +98,6 @@ skill_files.each do |file|
     end
   rescue ArgumentError => e
     errors << "skills/#{name}: #{e.message}"
-  end
-end
-
-if skill_names.include?("supervisor")
-  supervisor_doc = skill_files.find { |file| file.parent.basename.to_s == "supervisor" }
-  begin
-    names = supervisor_doc.read.scan(/^- `([a-z0-9]+(?:-[a-z0-9]+)*)`：/).flatten
-    expected = skill_names - %w[supervisor skill-doctor]
-    check!(!names.empty? && names.uniq == names, "#{supervisor_doc.relative_path_from(ROOT)}: must contain a non-empty list of unique specialist candidates")
-    check!(names.sort == expected.sort, "#{supervisor_doc.relative_path_from(ROOT)}: specialist candidates #{names.inspect} must match #{expected.inspect}")
-  rescue Errno::ENOENT, ArgumentError => e
-    errors << e.message
   end
 end
 

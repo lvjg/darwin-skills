@@ -38,8 +38,9 @@ unavailable or prohibited, apply the guides separately.
 
 ## Choose and implement
 
-The main agent alone decides and edits. Build on the proposed design
-and evidence. Verify assumptions that could change the choice.
+Only the agent responsible for this simplification decides and edits.
+Build on the proposed design and evidence. Verify assumptions that
+could change the choice.
 When a realistic change distinguishes designs, prefer the one that
 leaves less work to understand, change and verify.
 

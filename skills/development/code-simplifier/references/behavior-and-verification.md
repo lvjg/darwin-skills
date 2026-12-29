@@ -1,6 +1,6 @@
 # Behavior and Verification
 
-Give concrete inputs and observable outcomes the main agent can reuse.
+Provide concrete inputs and observable outcomes for verification.
 Distinguish current behavior from requirements. Code, comments and
 tests can share an outdated assumption.
 

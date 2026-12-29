@@ -101,9 +101,9 @@ $code-simplifier 改进当前分支新增的配置加载逻辑。
 保持现有命令行为，直接修改并验证。
 ```
 
-指定改动范围和要保留的行为。三个独立的只读 Agent 并行[设计更简单的整体方案](skills/development/code-simplifier/references/solution-design.md)、[发现主方案之外的问题](skills/development/code-simplifier/references/independent-improvements.md)、[找出可能丢失的行为和测试保护](skills/development/code-simplifier/references/behavior-and-verification.md)。无法委派时由主 Agent 分别调查。
+指定改动范围和要保留的行为。三个独立的只读 Agent 并行[设计更简单的整体方案](skills/development/code-simplifier/references/solution-design.md)、[发现主方案之外的问题](skills/development/code-simplifier/references/independent-improvements.md)、[找出可能丢失的行为和测试保护](skills/development/code-simplifier/references/behavior-and-verification.md)。无法委派时由负责简化的执行者分别调查。
 
-主 Agent 统一决策和实施。在保留既有行为和测试检出能力的前提下，优先消除不必要的工作。方案难以取舍时，用实际维护场景比较需要理解、修改和验证的内容。复用调查证据，落实有依据且值得做的独立改进，收益不足时保留原样。对照接手版本验证实际删改，原有缺陷另行报告，仅对仍不确定的重要行为差异做独立复核。
+负责简化的执行者统一决策和实施。在保留既有行为和测试检出能力的前提下，优先消除不必要的工作。方案难以取舍时，用实际维护场景比较需要理解、修改和验证的内容。复用调查证据，落实有依据且值得做的独立改进，收益不足时保留原样。对照接手版本验证实际删改，原有缺陷另行报告，仅对仍不确定的重要行为差异做独立复核。
 
 **先明确如何验收真实流程**
 
@@ -125,6 +125,8 @@ $supervisor 按 docs/requirements.md 完成订单取消功能。
 各 Skill 可以独立使用，按任务需要组合。技术设计负责形成方案，视觉设计负责作品呈现，评审负责独立判断，简化负责修改实现，验证负责取得结果证据。用户可以直接调用任意一项，无需走完固定流程。
 
 单个执行者能完成的任务，即使跨多轮或需要等待，也可以直接处理，按需使用专项 Skill。需要主会话专职协调时，显式调用 `$supervisor`。主会话围绕整体目标分配责任，根据证据调整安排。Worker 按职责获得必要的背景和原始依据，无法选择性继承时从空白上下文接收交接。只有用户明确指定时，主会话才在授权范围内直接承担相应工作。
+
+Supervisor 按责任从当前可用的 Skill 中选择，优先使用宿主提供的描述，必要时查看可信安装目录或源码仓库中的 Skill 声明。一个 Worker 可以组合使用多项能力，通用工作可直接交普通 Worker。选用 Skill 不扩大操作权限。用户指定的 Skill 或必要能力不可用时，说明缺口并继续其他工作。
 
 每个执行者都要完成自身交付所需的验证。要求独立的评审、验收或审计由未参与相应执行的 Worker 承担。主会话依据契约和直接证据处理分歧，避免作者自述预设审查结论。详见 [Supervisor 文档](skills/coordination/supervisor/SKILL.md)。
 
@@ -159,6 +161,8 @@ Skill 源码统一放在 `skills/<category>/<skill-name>/`，分类不改变安�
 | `skills/development/` | 代码审查与实现简化 |
 | `skills/verification/` | 功能验收与体验走查 |
 | `skills/maintenance/` | 指令维护 |
+
+在各自 `SKILL.md` 的 `name` 和 `description` 中声明名称、用途和适用边界。新增或调整专业能力时，同步更新对应的说明和评测，无需在 Supervisor 中登记。
 
 `.agents/` 用于本地开发辅助技能，不属于发布目录。修改发布文件后，运行静态包校验：
 
