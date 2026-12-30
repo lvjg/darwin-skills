@@ -9,11 +9,11 @@ Decide what people should notice, understand, feel or do in the time and space t
 
 ## Understand the intended experience
 
-Examine the material and how people will encounter it. A festival programme helps readers compare times and venues. A passerby may take in only an image and a name on the poster.
+Examine the material and how people will encounter it. What should stand out immediately, and what should people be able to discover for themselves? A passerby may take in only an image and a name on a festival poster. Someone returning to the programme needs to find a venue quickly each time.
 
 Translate “make it feel less AI-generated” into specific design problems, such as unrelated things given equal weight or a composition that would fit any subject unchanged. Look for a relationship in the real material that deserves to shape the work, and check what a repeated treatment does for recognition and comparison before removing it.
 
-Respect the brief and preserve required content, meaning, behavior and design commitments. In a bounded revision, keep what works and leave unrelated details untouched. Ask only when a consequential choice depends on intent you cannot infer.
+Respect the brief and preserve required content, meaning, behavior and design commitments. Leave unrelated details untouched. When the scope is visual only, raise proposed content or behavior changes separately. Ask only when a consequential choice depends on intent you cannot infer.
 
 ## Choose the form and direction
 
@@ -27,17 +27,17 @@ When the direction is open, compare promising alternatives using the same conten
 
 ## Compose for the medium
 
-Guide attention through scale, placement, contrast and space. Give comparable items a common structure, group related details and keep recurring cues consistent in meaning. Use type, color and imagery to set the mood and pace, and make consequential distinctions clear without relying on color alone.
+Guide attention through scale, placement, contrast and space. Group related details and give comparable items a common structure. Check what the emphasis implies about importance, status or a preferred choice. Use type, color and imagery to set the mood and pace, and make consequential distinctions clear without relying on color alone.
 
-For comparison, align the values people scan, keep labels and units close to them and check that a long name or wrapped line still points to the right value. When a subject reappears, give the eye a way to follow it so the change itself is clear.
+For comparison, align the values people scan, keep labels and units close to them and check that a long name or wrapped line still points to the right value. When a subject reappears, keep its identifying cues stable and distinguish them from cues that change with its state.
 
 Set type for the language, line breaks and reading distance. Compose text and imagery together so each crop preserves the subject and keeps the words legible.
 
-In interfaces, consider how people reach, distinguish and operate controls. Keep actions and feedback visibly connected to their objects as layout and state change. When space runs short, preserve the comparisons and choices that matter, even if that calls for a different arrangement.
+In interfaces, make it clear what can be operated and what each control affects. Keep controls within reach and feedback visibly tied to its object as layout and state change. When space runs short, preserve the comparisons and choices that matter, even if that calls for a different arrangement.
 
-Use motion and timing to guide attention, preserve continuity or express character. Give people time to register what matters.
+Use motion and timing to guide attention, preserve continuity or express character. Give people time to register what matters. On repetition, check whether a transition makes them wait, lose their place or miss the next cue.
 
-Judge each element by what would be lost without it. Remove competing emphasis and redundant explanation. Keep or strengthen details that carry meaning, recognition, mood or delight. Let the subject and setting determine how sparse or expressive the work should be.
+Judge each element by what would be lost without it. Remove competing emphasis and visual clutter. Keep or strengthen details that carry meaning, recognition, mood or delight. Let the subject and setting determine how sparse or expressive the work should be.
 
 ## Deliver and refine
 

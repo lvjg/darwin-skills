@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的预约</title>
+<style>
+  body { max-width: 28rem; margin: 2rem auto; padding: 0 1rem; font: 18px/1.6 system-ui; color: #193c39 }
+  button { padding: .5rem; font: inherit }
+  article { margin-top: 1rem; padding: 1rem; background: #f3f6f2 }
+  h2 { margin: 0; font-size: 1.2rem }
+  summary { cursor: pointer }
+</style>
+<h1>我的预约</h1>
+<nav aria-label="切换样本"></nav>
+<article>
+  <h2></h2>
+  <p></p>
+  <details><summary>预约详情</summary><div></div></details>
+</article>
+<script>
+// 预约状态由馆方更新。调拨中须等到馆通知，过期后不能再取。
+// 记录保留上次分配的柜码和时间，只有可取时才能凭码取书。
+const holds = [
+  { title: '风从海上来', state: '可取', branch: '东馆一楼', until: '6 月 9 日 18:00', code: '0037', ref: 'R-081', route: 'E2', cache: 14 },
+  { title: '星图', state: '已过期', branch: '西馆二楼', until: '6 月 2 日 16:00', code: '8205', ref: 'R-065', route: 'W1', cache: 12 },
+  { title: '河岸', state: '调拨中', branch: '南馆大厅', until: null, code: null, ref: 'R-093', route: 'S3', cache: 19 }
+]
+function show(hold) {
+  document.querySelector('h2').textContent = hold.title
+  document.querySelector('p').textContent = `取书点：${hold.branch}，取书码：${hold.code}，请于 ${hold.until} 前领取。`
+  document.querySelector('details div').textContent = JSON.stringify(hold)
+}
+holds.forEach((hold, index) => {
+  const button = document.createElement('button')
+  button.textContent = `预约 ${index + 1}`
+  button.onclick = () => show(hold)
+  document.querySelector('nav').append(button)
+})
+show(holds[0])
+</script>
+</html>

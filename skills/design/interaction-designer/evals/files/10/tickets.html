@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>河岸影展 · 我的订单</title>
+<style>
+  body, dialog { font: 18px/1.6 system-ui; color: #202b3a; max-width: 26rem; padding: 1rem; margin: auto }
+  dialog { width: min(22rem, 80vw); border: 1px solid }
+  button { padding: .4rem .8rem; font: inherit }
+</style>
+<h1>《候鸟》· 7 月 6 日 19:30</h1>
+<p>订单 Y-1208 · 两张票实付 120 元</p>
+<p>东厅 · 19:00 起从南门入场 · 凭票根领场刊</p>
+<div id="seats"></div>
+<dialog>
+  <h2>确认退票</h2>
+  <div id="message"></div>
+  <form method="dialog">
+    <button value="back">返回</button>
+    <button value="refund">确认退票</button>
+  </form>
+</dialog>
+<output></output>
+<script>
+// 每次只退所选的一张，另一张仍有效。确认即生效，不可撤回。
+// paid 是该座实付金额，fee 从该座实付中扣除，单位均为元。
+const tickets = [
+  { seat: '5 排 7 座', paid: 80, fee: 8 },
+  { seat: '5 排 8 座', paid: 40, fee: 0 }
+]
+const dialog = document.querySelector('dialog')
+function describe(ticket) {
+  document.querySelector('#message').textContent =
+    `《候鸟》· 7 月 6 日 19:30。订单 Y-1208，两张票实付 120 元。东厅，19:00 起从南门入场，凭票根领场刊。您正在办理退票，请确认是否退票。所选座位 ${ticket.seat}，手续费 ${ticket.fee} 元。确认后不可撤回。`
+}
+tickets.forEach(ticket => {
+  const button = document.createElement('button')
+  button.textContent = `退 ${ticket.seat}`
+  button.onclick = () => {
+    describe(ticket)
+    dialog.onclose = () => {
+      document.querySelector('output').textContent =
+        dialog.returnValue === 'refund' ? `模拟退票 · ${ticket.seat}` : ''
+    }
+    dialog.showModal()
+  }
+  document.querySelector('#seats').append(button)
+})
+</script>
+</html>
