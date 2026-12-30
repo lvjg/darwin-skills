@@ -255,7 +255,7 @@ evals/run-evals --model MODEL_NAME --iteration 2 --case 'case-1[4-9]' \
 
 ## 四项能力的新旧对照
 
-最近一次[三个设计 Skill 的真实模型对照](design-comparison.md)记录了相册、听辨和盘点的同题结果，以及盘点判据的匿名复评。该轮未重跑 E2E。
+最近一次[交互、视觉与体验评审的真实模型对照](design-comparison.md)记录了相册、听辨和盘点的同题结果、盘点判据的匿名复评，以及随后对盘点修订题、信息设计与 Supervisor 32 的补测修复。该轮未重跑 E2E。
 
 先在仓库外保留待修改的 Skill 运行文件。用同一份当前评测目录和运行器准备两组隔离副本，仅替换旧组对应的 `SKILL.md`、`agents/` 和其他运行资料。不要用旧题测旧版、新题测新版。比较前确认旧版存在该 Skill。
 

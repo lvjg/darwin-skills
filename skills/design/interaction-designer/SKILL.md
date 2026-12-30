@@ -19,7 +19,7 @@ In a bounded revision, preserve existing visual language and unrelated flows. As
 
 Trace the task from where someone would look first. Use their terms and group things by how they relate. Help people distinguish different views of one object from separate, related objects so they can predict what a change affects and what stays intact.
 
-If you started with a blank page, what would answer this person's question at this step? Bring facts together so people can decide in context without carrying values between views. Keep supporting details within reach and remove what serves no purpose here. Check what someone might wrongly infer from a detail and what they could miss or no longer verify without it.
+If you started with a blank page, what would answer this person's question at this step? Bring facts together so people can decide in context without carrying values between views. Keep supporting details within reach and remove what serves no purpose here—translating internal terms or stacking overlapping statuses still leaves clutter. Check what someone might wrongly infer from a detail and what they could miss or no longer verify without it.
 
 Reconsider the content as the audience, object or state changes. Preserve exact values people must match or share, and respect access rules.
 
